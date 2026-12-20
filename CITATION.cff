@@ -6,12 +6,12 @@ authors:
   - family-names: "Jang"
     given-names: "Jinu"
     alias: "Kairose_master"
-version: "0.1.0"
+version: "0.2.0"
 date-released: "2026-12-21"
 license: MIT
 repository-code: "https://github.com/Kairose-master/agent-messaging-architecture"
 url: "https://github.com/Kairose-master/agent-messaging-architecture"
-abstract: "Bilingual (English/Korean) research wiki and monograph on the architecture and security of multi-principal agent messaging: information flow control, joint observation, declassification, attribution and evidence records."
+abstract: "Bilingual (English/Korean) research wiki and monograph on the architecture and security of multi-principal agent messaging: information flow control, joint observation, declassification, attribution and evidence records. Version 0.2.0 is a 125-page built HTML site (62 Korean, 62 English, plus the root index) covering the AC-1 to AC-6 pillars, Lean theorem traceability, the AML-001 empirical report with the §14.6 statistical wording, and the ac-kernel production bindings (NDJSON CLI and C-ABI FFI)."
 keywords:
   - "agent communication"
   - "information flow control"
