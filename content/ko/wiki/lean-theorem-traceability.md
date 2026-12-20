@@ -75,11 +75,16 @@ chapters: ["ch04-classical-ifc"]
 | **T11.3** (정직 정족수 완전성) | **L** | `lean/AC/ByzantineQuorumClock.lean` | 4개 정리: `T11_3_honest_quorum_completeness`, `T11_3_honest_skew_window_completeness`, `T11_3_byzantine_outlier_liveness_witness`, `T11_3_digest_merge_iff` |
 | **ac-kernel-byzantine-quorum-clock** (H-32 Rust/FFI/CLI 일치) | **R** | `kernel/ac-kernel/src/byzantine_quorum_clock.rs` | AML-011 30/30 B3(전체 340/340), 210/210 프리셋(2,380/2,380), 100k 속성(140만 건), M27=0.0 vs B2 1.0, M28=1.0 |
 | **AML-011-empirical** (비잔틴 정족수 시계 실 LLM 실측) | **C** | 로컬 Ollama 실행 대기 | 30개 시나리오(M1–M8 + M27/M28) 로컬 Ollama 실측 대기 |
+| **T12.1** (B2 하의 이중 발언 스플릿-브레인 및 구식 재전송 반례) | **L** | `lean/AC/EquivocationQuorumClock.lean` | 6개 정리: 비잔틴 이중 발언·비대칭 뷰 누락 스플릿-브레인(`medA != medB`, `allowA != allowB`), 구식 시퀀스·에포크·표 채우기 B2 수락 반례 |
+| **T12.2** (B3 하의 검증자 간 중앙값 합의 및 구식 재전송 비간섭성) | **L** | `lean/AC/EquivocationQuorumClock.lean` | 15개 정리: `T12_2_cross_verifier_median_agreement`, 이중 발언·분기·재전송·표 채우기·분산·구식 출처 실패-폐쇄, 대칭성, 비간섭성, 정직 구간 포함 |
+| **T12.3** (정직 만장일치 완전성 및 분할 국소성) | **L** | `lean/AC/EquivocationQuorumClock.lean` | 4개 정리: `T12_3_honest_unanimous_completeness`, 비이중발언 이상치 활성도 증인, 요약본 병합 동치, 분할 국소성 |
+| **ac-kernel-equivocation-quorum-clock** (H-34 Rust/FFI/CLI 일치) | **R** | `kernel/ac-kernel/src/equivocation_quorum_clock.rs` | AML-012 30/30 B3(전체 370/370), 210/210 프리셋(2,590/2,590), 100k 속성(150만 건), M29=0.0 vs B2 1.0, M30=1.0 |
+| **AML-012-empirical** (이중 발언 내성 정족수 시계 실 LLM 실측) | **C** | 로컬 Ollama 실행 대기 | 30개 시나리오(M1–M8 + M29/M30) 로컬 Ollama 실측 대기 |
 | **AML-009-empirical** (적대적 가십 이클립스 실 LLM 실측) | **C** | 로컬 Ollama 실행 대기 | 30개 시나리오(M1–M8 + M23/M24) 로컬 Ollama 실측 대기 |
 | **AML-007-empirical** (교차 홉 회수 경합 실 LLM 실측) | **C** | 로컬 Ollama 실행 대기 | 30개 시나리오(M1–M8 + M19/M20) 실 LLM 측정 대기 |
 
 ## 검증 게이트 재현
-`agent-ifc-boundaries`에서 `python3 scripts/gates.py`를 실행하면 G0(메타데이터)부터 G3(Lean 4 271개 정리 빌드 및 `sorry`/`axiom` 0건 검사), G4–G5(추적성·증거 등급 검사), G6(Node.js 교차 레포 AML-001 40/40, AML-002 30/30, AML-003 30/30, AML-004 30/30, AML-005 30/30, AML-006 30/30 AML-011까지 합산 340/340 차분 일치)까지 7개 게이트가 자동 검증된다.
+`agent-ifc-boundaries`에서 `python3 scripts/gates.py`를 실행하면 G0(메타데이터)부터 G3(Lean 4 309개 정리 빌드 및 `sorry`/`axiom` 0건 검사), G4–G5(추적성·증거 등급 검사), G6(Node.js 교차 레포 AML-001 40/40, AML-002 30/30, AML-003 30/30, AML-004 30/30, AML-005 30/30, AML-006 30/30 AML-012까지 합산 370/370 차분 일치)까지 7개 게이트가 자동 검증된다.
 
 ## 관련 장
 - [[ch04-classical-ifc]]
@@ -100,3 +105,4 @@ chapters: ["ch04-classical-ifc"]
 - [[h26-gossip-eclipse-aml-009]]
 - [[h28-clock-skew-lease-aml-010]]
 - [[h32-byzantine-quorum-clock-aml-011]]
+- [[h34-equivocation-quorum-clock-aml-012]]
