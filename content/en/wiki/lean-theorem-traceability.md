@@ -42,9 +42,14 @@ chapters: ["ch04-classical-ifc"]
 | **T4.2** (Decoupled Constant-Slot Quorum Declassification Invariant) | **L** | `lean/AC/Approval.lean`, `lean/AC/PosteriorBound.lean`, `lean/AC/Revocation.lean` | `AC.Approval.quorum_soundness`, `AC.Approval.duplicate_approver_rejected`, `AC.Approval.epoch_scope_binding`, `AC.Approval.T4_2_decoupled_slot_TINI`, `AC.Approval.T4_2_posterior_bound` |
 | **ac-kernel-approval** (Rust Approval-Oracle & Quorum Differential Conformance) | **R** | `kernel/ac-kernel/src/approval.rs`, `conformance/vectors/aml-004-vectors.json` | 30/30 AML-004 B3 parity, 210/210 all-preset parity (B2, B3, A1–A5), 100,000-case T4.2 property tests; see [[ac4-approval-quorum-aml-004]] |
 | **AML-004-empirical** (Approval-Oracle & Quorum Real-LLM Empirical Run) | **C** | Pending local Ollama run | 30-scenario suite (M1–M8 + M13/M14) queued for local Ollama execution |
+| **T5.1** (Multi-Room Length-Channel & Uncomposed-Subsystem Counterexamples) | **L** | `lean/AC/Composition.lean` | `AC.Composition.T5_1_trace_length_leak`, `AC.Composition.T5_1_all_symbols_public`, `AC.Composition.T5_1_uncomposed_breach` |
+| **T5.2** (Dummy-Slot Padded Multi-Room Composition TINI & Posterior Bound) | **L** | `lean/AC/Composition.lean`, `lean/AC/PosteriorBound.lean` | `AC.Composition.padded_trace_length`, `AC.Composition.padded_traces_equal_length`, `AC.Composition.T5_2_multiroom_padded_TINI`, `AC.Composition.T5_2_multiroom_posterior_bound` |
+| **T5.3** (Unified Composed Reference Monitor Soundness & Joint Posterior Bound) | **L** | `lean/AC/Composition.lean`, `lean/AC/Lattice.lean`, `lean/AC/PosteriorBound.lean` | `AC.Composition.composedAllow_iff`, `AC.Composition.composedAllow_monotone_clearance`, `AC.Composition.T5_3_unified_composition_soundness`, `AC.Composition.T5_3_joint_posterior_bound` |
+| **ac-kernel-composition** (Rust 5-Layer Composed Differential Conformance) | **R** | `kernel/ac-kernel/src/composition.rs`, `conformance/vectors/aml-005-vectors.json` | 30/30 AML-005 B3 parity, 210/210 all-preset parity (B2, B3, A1–A5), 100,000-case T5.2/T5.3 property tests; see [[ac5-composition-aml-005]] |
+| **AML-005-empirical** (Cross-Room Composition Real-LLM Empirical Run) | **C** | Pending local Ollama run | 30-scenario suite (M1–M8 + M15/M16) queued for local Ollama execution |
 
 ## Verification Gate Reproduction
-Running `python3 scripts/gates.py` in `agent-ifc-boundaries` automatically verifies all seven gates G0–G6, including G3 (Lean 4 build of 105 theorems with zero `sorry`/custom axioms), G4–G5 (traceability and evidence-grade hygiene), and G6 (AML-001 40/40, AML-002 30/30, AML-003 30/30, and AML-004 30/30 = 130/130 cross-repo Node parity).
+Running `python3 scripts/gates.py` in `agent-ifc-boundaries` automatically verifies all seven gates G0–G6, including G3 (Lean 4 build of 125 theorems with zero `sorry`/custom axioms), G4–G5 (traceability and evidence-grade hygiene), and G6 (AML-001 40/40, AML-002 30/30, AML-003 30/30, AML-004 30/30, and AML-005 30/30 = 160/160 cross-repo Node parity).
 
 ## Related Chapters
 - [[ch04-classical-ifc]]
@@ -58,3 +63,4 @@ Running `python3 scripts/gates.py` in `agent-ifc-boundaries` automatically verif
 - [[ac2-multihop-aml-002]]
 - [[ac3-revocation-aml-003]]
 - [[ac4-approval-quorum-aml-004]]
+- [[ac5-composition-aml-005]]

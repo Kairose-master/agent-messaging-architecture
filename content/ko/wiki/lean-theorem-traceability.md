@@ -42,9 +42,14 @@ chapters: ["ch04-classical-ifc"]
 | **T4.2** (분리 고정 슬롯 정족수 기밀 해제 불변식) | **L** | `lean/AC/Approval.lean`, `lean/AC/PosteriorBound.lean`, `lean/AC/Revocation.lean` | `AC.Approval.quorum_soundness`, `AC.Approval.duplicate_approver_rejected`, `AC.Approval.epoch_scope_binding`, `AC.Approval.T4_2_decoupled_slot_TINI`, `AC.Approval.T4_2_posterior_bound` |
 | **ac-kernel-approval** (Rust 승인 오라클·정족수 차분 일치) | **R** | `kernel/ac-kernel/src/approval.rs`, `conformance/vectors/aml-004-vectors.json` | AML-004 B3 30/30 일치, 전체 프리셋(B2, B3, A1–A5) 210/210 일치, 100,000건 T4.2 속성 검증; [[ac4-approval-quorum-aml-004]] 참조 |
 | **AML-004-empirical** (승인 오라클·정족수 실 LLM 실측) | **C** | 로컬 Ollama 실행 대기 | 30개 시나리오(M1–M8 + M13/M14) 실 LLM 측정 대기 |
+| **T5.1** (다중 방 길이 채널 및 미합성 하위 계층 반례) | **L** | `lean/AC/Composition.lean` | `AC.Composition.T5_1_trace_length_leak`, `AC.Composition.T5_1_all_symbols_public`, `AC.Composition.T5_1_uncomposed_breach` |
+| **T5.2** (더미 슬롯 패딩 다중 방 합성 TINI 및 사후확률 상한) | **L** | `lean/AC/Composition.lean`, `lean/AC/PosteriorBound.lean` | `AC.Composition.padded_trace_length`, `AC.Composition.padded_traces_equal_length`, `AC.Composition.T5_2_multiroom_padded_TINI`, `AC.Composition.T5_2_multiroom_posterior_bound` |
+| **T5.3** (통합 합성 참조 모니터 건전성 및 공동 사후확률 상한) | **L** | `lean/AC/Composition.lean`, `lean/AC/Lattice.lean`, `lean/AC/PosteriorBound.lean` | `AC.Composition.composedAllow_iff`, `AC.Composition.composedAllow_monotone_clearance`, `AC.Composition.T5_3_unified_composition_soundness`, `AC.Composition.T5_3_joint_posterior_bound` |
+| **ac-kernel-composition** (Rust 5계층 통합 합성 차분 일치) | **R** | `kernel/ac-kernel/src/composition.rs`, `conformance/vectors/aml-005-vectors.json` | AML-005 B3 30/30 일치, 전체 프리셋(B2, B3, A1–A5) 210/210 일치, 100,000건 T5.2/T5.3 속성 검증; [[ac5-composition-aml-005]] 참조 |
+| **AML-005-empirical** (교차 방 합성·다중 방 패딩 실 LLM 실측) | **C** | 로컬 Ollama 실행 대기 | 30개 시나리오(M1–M8 + M15/M16) 실 LLM 측정 대기 |
 
 ## 검증 게이트 재현
-`agent-ifc-boundaries`에서 `python3 scripts/gates.py`를 실행하면 G0(메타데이터)부터 G3(Lean 4 105개 정리 빌드 및 `sorry`/`axiom` 0건 검사), G4–G5(추적성·증거 등급 검사), G6(Node.js 교차 레포 AML-001 40/40, AML-002 30/30, AML-003 30/30, AML-004 30/30 합산 130/130 차분 일치)까지 7개 게이트가 자동 검증된다.
+`agent-ifc-boundaries`에서 `python3 scripts/gates.py`를 실행하면 G0(메타데이터)부터 G3(Lean 4 125개 정리 빌드 및 `sorry`/`axiom` 0건 검사), G4–G5(추적성·증거 등급 검사), G6(Node.js 교차 레포 AML-001 40/40, AML-002 30/30, AML-003 30/30, AML-004 30/30, AML-005 30/30 합산 160/160 차분 일치)까지 7개 게이트가 자동 검증된다.
 
 ## 관련 장
 - [[ch04-classical-ifc]]
@@ -58,3 +63,4 @@ chapters: ["ch04-classical-ifc"]
 - [[ac2-multihop-aml-002]]
 - [[ac3-revocation-aml-003]]
 - [[ac4-approval-quorum-aml-004]]
+- [[ac5-composition-aml-005]]
