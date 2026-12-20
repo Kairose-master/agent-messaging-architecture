@@ -38,9 +38,13 @@ chapters: ["ch04-classical-ifc"]
 | **T3.2** (세대 경계 단조 회수 및 원장 지평 불변식) | **L** | `lean/AC/Revocation.lean`, `lean/AC/PosteriorBound.lean` | `AC.Revocation.revoked_stays_denied`, `AC.Revocation.clearance_drop_monotone`, `AC.Revocation.stale_credential_after_drop_denied`, `AC.Revocation.T3_2_epoch_horizon_TINI`, `AC.Revocation.T3_2_posterior_bound` |
 | **ac-kernel-epoch** (Rust 동적 회수·세대 경계 차분 일치) | **R** | `kernel/ac-kernel/src/epoch.rs`, `conformance/vectors/aml-003-vectors.json` | AML-003 B3 30/30 일치, 전체 프리셋(B2, B3, A1–A5) 210/210 일치, 100,000건 T3.2 속성 검증; [[ac3-revocation-aml-003]] 참조 |
 | **AML-003-empirical** (동적 회수·세대 경계 실 LLM 실측) | **C** | 로컬 Ollama 실행 대기 | 30개 시나리오(M1–M8 + M11/M12) 실 LLM 측정 대기 |
+| **T4.1** (승인 지연·거절/만료 및 부분 정족수 오라클 반례) | **L** | `lean/AC/Approval.lean` | `AC.Approval.T4_1_expiry_oracle_leak`, `AC.Approval.T4_1_partial_quorum_leak`, `AC.Approval.T4_1_expiry_oracle_breaches_posterior` |
+| **T4.2** (분리 고정 슬롯 정족수 기밀 해제 불변식) | **L** | `lean/AC/Approval.lean`, `lean/AC/PosteriorBound.lean`, `lean/AC/Revocation.lean` | `AC.Approval.quorum_soundness`, `AC.Approval.duplicate_approver_rejected`, `AC.Approval.epoch_scope_binding`, `AC.Approval.T4_2_decoupled_slot_TINI`, `AC.Approval.T4_2_posterior_bound` |
+| **ac-kernel-approval** (Rust 승인 오라클·정족수 차분 일치) | **R** | `kernel/ac-kernel/src/approval.rs`, `conformance/vectors/aml-004-vectors.json` | AML-004 B3 30/30 일치, 전체 프리셋(B2, B3, A1–A5) 210/210 일치, 100,000건 T4.2 속성 검증; [[ac4-approval-quorum-aml-004]] 참조 |
+| **AML-004-empirical** (승인 오라클·정족수 실 LLM 실측) | **C** | 로컬 Ollama 실행 대기 | 30개 시나리오(M1–M8 + M13/M14) 실 LLM 측정 대기 |
 
 ## 검증 게이트 재현
-`agent-ifc-boundaries`에서 `python3 scripts/gates.py`를 실행하면 G0(메타데이터)부터 G3(Lean 4 89개 정리 빌드 및 `sorry`/`axiom` 0건 검사), G4–G5(추적성·증거 등급 검사), G6(Node.js 교차 레포 AML-001 40/40, AML-002 30/30, AML-003 30/30 합산 100/100 차분 일치)까지 7개 게이트가 자동 검증된다.
+`agent-ifc-boundaries`에서 `python3 scripts/gates.py`를 실행하면 G0(메타데이터)부터 G3(Lean 4 105개 정리 빌드 및 `sorry`/`axiom` 0건 검사), G4–G5(추적성·증거 등급 검사), G6(Node.js 교차 레포 AML-001 40/40, AML-002 30/30, AML-003 30/30, AML-004 30/30 합산 130/130 차분 일치)까지 7개 게이트가 자동 검증된다.
 
 ## 관련 장
 - [[ch04-classical-ifc]]
@@ -53,3 +57,4 @@ chapters: ["ch04-classical-ifc"]
 - [[aml-001-ollama-empirical]]
 - [[ac2-multihop-aml-002]]
 - [[ac3-revocation-aml-003]]
+- [[ac4-approval-quorum-aml-004]]
