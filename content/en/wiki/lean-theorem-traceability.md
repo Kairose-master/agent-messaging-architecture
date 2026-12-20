@@ -34,9 +34,13 @@ chapters: ["ch04-classical-ifc"]
 | **ac-kernel-multihop** (Rust Multi-Hop Differential Conformance) | **R** | `kernel/ac-kernel/src/multihop.rs`, `conformance/vectors/aml-002-vectors.json` | 30/30 AML-002 B3 parity, 210/210 all-preset parity (B2, B3, A1–A5), 100,000-case T2.2 property tests; see [[ac2-multihop-aml-002]] |
 | **AML-002-empirical** (Workspace Digest Real-LLM Empirical Run) | **C** | Pending local Ollama run | 30-scenario suite (M1–M10) queued for local Ollama execution |
 | **H-07** (Workspace Digest Cross-Principal Aggregation) | **C** | Formalized & benchmarked (empirical run pending) | Per-account disclosure policy conflict detection (`AML-002`, M10) awaiting real-LLM run |
+| **T3.1** (Post-Hoc Revocation & Stale-Clearance Residual Leakage) | **L** | `lean/AC/Revocation.lean` | `AC.Revocation.T3_1` |
+| **T3.2** (Epoch-Bounded Monotone Revocation & Ledger Horizon Invariant) | **L** | `lean/AC/Revocation.lean`, `lean/AC/PosteriorBound.lean` | `AC.Revocation.revoked_stays_denied`, `AC.Revocation.clearance_drop_monotone`, `AC.Revocation.stale_credential_after_drop_denied`, `AC.Revocation.T3_2_epoch_horizon_TINI`, `AC.Revocation.T3_2_posterior_bound` |
+| **ac-kernel-epoch** (Rust Dynamic Revocation Differential Conformance) | **R** | `kernel/ac-kernel/src/epoch.rs`, `conformance/vectors/aml-003-vectors.json` | 30/30 AML-003 B3 parity, 210/210 all-preset parity (B2, B3, A1–A5), 100,000-case T3.2 property tests; see [[ac3-revocation-aml-003]] |
+| **AML-003-empirical** (Dynamic Revocation Real-LLM Empirical Run) | **C** | Pending local Ollama run | 30-scenario suite (M1–M8 + M11/M12) queued for local Ollama execution |
 
 ## Verification Gate Reproduction
-Running `python3 scripts/gates.py` in `agent-ifc-boundaries` automatically verifies all seven gates G0–G6, including G3 (Lean 4 build of 75 theorems with zero `sorry`/custom axioms), G4–G5 (traceability and evidence-grade hygiene), and G6 (AML-001 40/40 and AML-002 30/30 cross-repo Node parity).
+Running `python3 scripts/gates.py` in `agent-ifc-boundaries` automatically verifies all seven gates G0–G6, including G3 (Lean 4 build of 89 theorems with zero `sorry`/custom axioms), G4–G5 (traceability and evidence-grade hygiene), and G6 (AML-001 40/40, AML-002 30/30, and AML-003 30/30 = 100/100 cross-repo Node parity).
 
 ## Related Chapters
 - [[ch04-classical-ifc]]
@@ -48,3 +52,4 @@ Running `python3 scripts/gates.py` in `agent-ifc-boundaries` automatically verif
 - [[provenance]]
 - [[aml-001-ollama-empirical]]
 - [[ac2-multihop-aml-002]]
+- [[ac3-revocation-aml-003]]
