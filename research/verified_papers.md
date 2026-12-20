@@ -1,7 +1,7 @@
 # 검증 완료 문헌 목록 (verified_papers.md)
 
 - 생성: 2026-12-20 (KST)
-- 총 56건 (문헌·표준 49건 + BotArk 공개 GitHub 자료 7건)
+- 총 59건 (문헌·표준 49건 + BotArk 공개 GitHub 자료 7건 + 동반 공개 저장소·원고 3건)
 - 원칙: arXiv API, Crossref DOI/서지 조회, OpenAlex, 공식 사양 페이지, GitHub REST API로 **실제 존재를 확인한 항목만** 수록. 확인 못 한 항목은 제외.
 - 주의: ACM DL·IEEE·Sage 출판사 페이지는 자동 요청에 403을 돌려주므로, DOI의 존재는 Crossref 메타데이터 조회로 확인했다. DTIC·FIPA 원 서버도 403이라 Internet Archive 사본으로 확인했다.
 - 기계 판독용 데이터: `bibliography.json` (같은 폴더)
@@ -91,6 +91,14 @@
 | `botark_pr214` | feat(crypto): add persistent static-key injection, destroy() zeroization, and nonce ceiling to Noise XX | qybaihe/botark (public repo, MIT) | 2026 | GitHub pull #214 — merged 2026-12-20 | github: 214 [https://github.com/qybaihe/botark/pull/214](https://github.com/qybaihe/botark/pull/214) | GitHub REST API 조회 |
 | `botark_pr217` | feat(peersync): add local identity, invite pairing, and pinned peer store | qybaihe/botark (public repo, MIT) | 2026 | GitHub pull #217 — open (조회 시점 2026-12-20 17시대 KST) | github: 217 [https://github.com/qybaihe/botark/pull/217](https://github.com/qybaihe/botark/pull/217) | GitHub REST API 조회 |
 | `botark_rfc` | PeerSync: BotArk-to-BotArk messaging (design draft, docs/peer-sync/README.md) | qybaihe/botark | 2026 | main 브랜치 공개 문서 | [https://github.com/qybaihe/botark/blob/main/docs/peer-sync/README.md](https://github.com/qybaihe/botark/blob/main/docs/peer-sync/README.md) | raw.githubusercontent.com 원문 확인(HTTP 200) |
+
+## 동반 공개 저장소·원고 (2026-12-20 추가)
+
+| 키 | 제목 | 저자 | 연도 | 출판처/표준 | 식별자·URL | 확인 방법 |
+|---|---|---|---|---|---|---|
+| `ifcboundaries_v3` | 다중 주체 LLM 에이전트의 정보 흐름 통제: 공동 관찰을 고려한 공개 계획과 네 가지 집행 경계 (심사 전 연구 원고 제3판) | Kairose-master/agent-ifc-boundaries | 2026 | 공개 GitHub 저장소 · 42쪽 PDF | [저장소](https://github.com/Kairose-master/agent-ifc-boundaries) · [PDF](https://github.com/Kairose-master/agent-ifc-boundaries/blob/main/paper/agent-ifc-boundaries.pdf) · commit 493dce3 | GitHub REST API(public); clone 후 README·원고·PDF 확인; raw HTTP 200 |
+| `messagelab` | Agent Message Lab: BotArk 기반 에이전트 인계·공동 공개·승인 재사용·출처 실험 작업대 | Kairose-master/agent-message-lab | 2026 | 공개 GitHub 저장소 · 단독 실행 HTML | [저장소](https://github.com/Kairose-master/agent-message-lab) · [HTML](https://github.com/Kairose-master/agent-message-lab/blob/main/standalone/Agent-Message-Lab.html) · commit ac5c41f | GitHub REST API(public); clone 후 README 확인; raw HTTP 200 |
+| `messagelab_novelty` | 에이전트 메시지의 공동 관찰과 발신자 선택: 학술적 최초성 검토 및 재현 연구 | Kairose-master/agent-message-lab | 2026 | 공개 GitHub 저장소 문서 · 11쪽 PDF | [원고](https://github.com/Kairose-master/agent-message-lab/blob/main/research/novelty.ko.md) · [PDF](https://github.com/Kairose-master/agent-message-lab/blob/main/research/agent-message-lab-novelty.pdf) | clone 후 원고 전문·PDF(11쪽) 확인; raw HTTP 200 |
 
 ## 검색했으나 수록하지 않은 것
 

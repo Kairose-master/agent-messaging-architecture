@@ -16,6 +16,9 @@ chapters: ["ch06-declassification-and-causal-logs"]
 ## 아키텍처 트레이드오프와 실전 함정
 기밀 해제가 없으면 협업이 불가능하고, 반대로 기밀 해제 조건(특히 Who 차원)이 느슨하면 IFC 전체가 우회된다. 봇 스스로 기밀 해제를 승인해서는 안 된다.
 
+## 동반 연구
+동반 제3판 원고는 요약을 기밀 해제가 아닌 변환으로 다룬다. 생성 출력의 레이블은 보이는 모든 의존성 레이블을 합류한 값이며, 레이블을 낮추는 일은 여전히 권한 있는 행위로 남는다([@ifcboundaries_v3]).
+
 ## 관련 장
 - [[ch06-declassification-and-causal-logs]]
 
@@ -26,4 +29,4 @@ chapters: ["ch06-declassification-and-causal-logs"]
 - [[decentralized-label-model]]
 
 ## 출처
-[@sabelfeld2009], [@myers2000]
+[@sabelfeld2009], [@myers2000], [@ifcboundaries_v3]

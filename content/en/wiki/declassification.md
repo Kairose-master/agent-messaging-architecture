@@ -16,6 +16,9 @@ Formally anchors Chapter 6's design of [[t2-approval-gate|T2]] and [[owner-appro
 ## Architectural Trade-Offs and Practical Pitfalls
 Without declassification, strict IFC halts collaboration; with lax authority rules (especially letting a bot self-declassify), IFC collapses completely.
 
+## Companion Research
+The companion third-edition manuscript treats summarization as a transformation rather than declassification: a generated output's label joins all visible dependency labels, and lowering a label remains an authorized act ([@ifcboundaries_v3]).
+
 ## Related Chapters
 - [[ch06-declassification-and-causal-logs]]
 
@@ -26,4 +29,4 @@ Without declassification, strict IFC halts collaboration; with lax authority rul
 - [[decentralized-label-model]]
 
 ## References
-[@sabelfeld2009], [@myers2000]
+[@sabelfeld2009], [@myers2000], [@ifcboundaries_v3]

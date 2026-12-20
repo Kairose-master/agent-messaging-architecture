@@ -1,7 +1,7 @@
 {
  "generated": "2026-12-20 KST",
  "policy": "실제 API/페이지로 메타데이터 확인한 항목만 수록. ACM/IEEE/Sage 출판사 페이지는 자동 요청에 403을 반환하므로 DOI 해석 대신 Crossref 메타데이터로 존재를 확인함.",
- "count": 56,
+ "count": 59,
  "entries": [
   {
    "key": "brooks1975",
@@ -1221,6 +1221,72 @@
    "verified_via": [
     "raw.githubusercontent.com 원문 확인(HTTP 200)"
    ]
+  },
+  {
+   "key": "ifcboundaries_v3",
+   "area": "F",
+   "type": "github-repo",
+   "title": "다중 주체 LLM 에이전트의 정보 흐름 통제: 공동 관찰을 고려한 공개 계획과 네 가지 집행 경계 (Enforcing Information Flow in Multi-Principal LLM Agents: Release Planning under Joint Observation), 심사 전 연구 원고 제3판",
+   "authors": [
+    "Kairose-master/agent-ifc-boundaries"
+   ],
+   "year": 2026,
+   "venue": "공개 GitHub 저장소 · 42쪽 PDF (paper/agent-ifc-boundaries.pdf, 원고 paper/manuscript.ko.md), 2026-12-20",
+   "ids": {
+    "commit": "493dce31c14fed94bbc4635a56e5108d44ebc8de",
+    "pdf": "https://github.com/Kairose-master/agent-ifc-boundaries/blob/main/paper/agent-ifc-boundaries.pdf"
+   },
+   "url": "https://github.com/Kairose-master/agent-ifc-boundaries",
+   "verified_via": [
+    "GitHub REST API 조회(visibility=public, 2026-12-20 KST)",
+    "저장소 shallow clone 후 README·원고·PDF 메타데이터(42쪽) 확인",
+    "raw.githubusercontent.com에서 원고·PDF HTTP 200 확인"
+   ],
+   "note": "심사 전 원고. 후속 최초성 검토(messagelab_novelty)는 명제 4의 독립된 수학적 최초성 주장을 철회함."
+  },
+  {
+   "key": "messagelab",
+   "area": "F",
+   "type": "github-repo",
+   "title": "Agent Message Lab: BotArk 기반 에이전트 인계·공동 공개·승인 재사용·출처 실험 작업대",
+   "authors": [
+    "Kairose-master/agent-message-lab"
+   ],
+   "year": 2026,
+   "venue": "공개 GitHub 저장소 · 단독 실행 HTML (standalone/Agent-Message-Lab.html), BotArk 고정 커밋 9bd34df 코드 재사용",
+   "ids": {
+    "commit": "ac5c41f8ff087068468b334407f0a0ae7a2a7cc3",
+    "standalone": "https://github.com/Kairose-master/agent-message-lab/blob/main/standalone/Agent-Message-Lab.html"
+   },
+   "url": "https://github.com/Kairose-master/agent-message-lab",
+   "verified_via": [
+    "GitHub REST API 조회(visibility=public, 2026-12-20 KST)",
+    "저장소 shallow clone 후 README·research 자료 확인",
+    "raw.githubusercontent.com에서 README·단독 HTML HTTP 200 확인"
+   ],
+   "note": "피어·승인·영수증은 모의 동작. 실제 사람의 동의, 원격 피어 교환, 실서비스 권한 집행은 범위 밖."
+  },
+  {
+   "key": "messagelab_novelty",
+   "area": "F",
+   "type": "github-doc",
+   "title": "에이전트 메시지의 공동 관찰과 발신자 선택: 학술적 최초성 검토 및 재현 연구 (Agent Message Lab)",
+   "authors": [
+    "Kairose-master/agent-message-lab"
+   ],
+   "year": 2026,
+   "venue": "공개 GitHub 저장소 문서 · 11쪽 PDF (research/agent-message-lab-novelty.pdf, 원고 research/novelty.ko.md), 2026-12-20",
+   "ids": {
+    "pdf": "https://github.com/Kairose-master/agent-message-lab/blob/main/research/agent-message-lab-novelty.pdf",
+    "manuscript": "https://github.com/Kairose-master/agent-message-lab/blob/main/research/novelty.ko.md"
+   },
+   "url": "https://github.com/Kairose-master/agent-message-lab/blob/main/research/novelty.ko.md",
+   "verified_via": [
+    "저장소 shallow clone 후 검토 원고 전문 확인",
+    "PDF 메타데이터(11쪽) 확인",
+    "raw.githubusercontent.com에서 원고·PDF HTTP 200 확인"
+   ],
+   "note": "공개 자료로 주장을 반박해 본 기술 검토이며 동료 심사 판정은 아니라고 스스로 밝힘."
   }
  ]
 }

@@ -16,6 +16,9 @@ chapters: ["ch06-declassification-and-causal-logs"]
 ## 아키텍처 트레이드오프와 실전 함정
 모델의 자가 보고가 아니라 호스트 계층에서 결정론적으로 기록해야 신뢰할 수 있다. 로그 자체가 민감한 로컬 출처 메타데이터를 담으므로, 로그 저장소의 접근 통제와 프라이버시 보존 검증이 필요하다.
 
+## 동반 연구
+동반 원고는 감사 기록 자체가 유출될 수 있다고 경고한다. 운영자 추적에 모델 입력·출력 전체를 복제하면 독자 정책이 무너지고, 후보 상태가 적으면 원문 해시만으로도 비밀이 드러날 수 있다([@ifcboundaries_v3]).
+
 ## 관련 장
 - [[ch06-declassification-and-causal-logs]]
 
@@ -25,4 +28,4 @@ chapters: ["ch06-declassification-and-causal-logs"]
 - [[confinement-problem]]
 
 ## 출처
-[@pasquier2017], [@sequeira2026], [@shah2026]
+[@pasquier2017], [@sequeira2026], [@shah2026], [@ifcboundaries_v3]

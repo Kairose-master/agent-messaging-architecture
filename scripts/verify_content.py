@@ -71,7 +71,7 @@ missing_ko = expected_diags - set(diagrams_found["ko"].keys())
 missing_en = expected_diags - set(diagrams_found["en"].keys())
 print(f"4. Diagrams D1-D6: KO={sorted(diagrams_found['ko'].items())}, EN={sorted(diagrams_found['en'].items())}")
 print(f"   Missing diagrams: KO={missing_ko}, EN={missing_en}")
-print(f"   Unique bibliography keys cited: KO={len(used_bib_keys['ko'])}/56, EN={len(used_bib_keys['en'])}/56")
+print(f"   Unique bibliography keys cited: KO={len(used_bib_keys['ko'])}/{len(valid_bib_keys)}, EN={len(used_bib_keys['en'])}/{len(valid_bib_keys)}")
 print(f"   Uncited keys (KO): {sorted(valid_bib_keys - used_bib_keys['ko'])}")
 
 print("\n5. Chapter & Preface length summary (excluding frontmatter):")

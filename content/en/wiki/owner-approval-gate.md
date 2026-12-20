@@ -16,6 +16,9 @@ Grounded in the BotArk PeerSync PR 3b design consensus (Chapters 6 and 8) as the
 ## Architectural Trade-Offs and Practical Pitfalls
 Must remain non-ambient (per-message or tightly scoped) to preserve security; pairing with [[peer-room-isolation|context-free sessions]] keeps human review focused on genuine context crossings.
 
+## Companion Research
+The companion manuscript binds an approval to the exact outbound bytes, final recipients and visibility, validity window, and a one-use nonce, noting that expiry alone cannot prevent reuse within the validity window ([@ifcboundaries_v3]).
+
 ## Related Chapters
 - [[ch06-declassification-and-causal-logs]]
 - [[ch08-case-study-peersync]]
@@ -27,4 +30,4 @@ Must remain non-ambient (per-message or tightly scoped) to preserve security; pa
 - [[botark-peersync]]
 
 ## References
-[@botark_i195]
+[@botark_i195], [@ifcboundaries_v3]

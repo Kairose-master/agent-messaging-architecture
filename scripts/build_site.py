@@ -29,7 +29,7 @@ AREA_TITLES = {
         "C": "C. LLM 에이전트 프롬프트 인젝션·IFC·런타임 격리",
         "D": "D. 감사 가능한 인과 로그·기밀 해제·세션 분리",
         "E": "E. 에이전트 통신 프로토콜·암호학적 신원·전송 계층",
-        "F": "F. 실전 구현 사례 (BotArk PeerSync, 공개 GitHub)",
+        "F": "F. 실전 구현 사례와 동반 연구 (BotArk PeerSync · Agent IFC Boundaries · Agent Message Lab, 공개 GitHub)",
     },
     "en": {
         "A": "A. Collaboration Bottlenecks, Organizational Communication & AI Slop",
@@ -37,7 +37,7 @@ AREA_TITLES = {
         "C": "C. LLM Agent Prompt Injection, IFC & Runtime Isolation",
         "D": "D. Auditable Causal Logs, Declassification & Session Separation",
         "E": "E. Agent Communication Protocols, Cryptographic Identity & Transport",
-        "F": "F. Open-Source Case Study (BotArk PeerSync, Public GitHub)",
+        "F": "F. Open-Source Case Study and Companion Research (BotArk PeerSync · Agent IFC Boundaries · Agent Message Lab, Public GitHub)",
     },
 }
 
@@ -48,7 +48,7 @@ UI = {
         "nav_chapters": "목차",
         "nav_wiki": "위키 (40)",
         "nav_diagrams": "도식 (6)",
-        "nav_refs": "참고문헌 (56)",
+        "nav_refs": "참고문헌 (59)",
         "search_ph": "장·위키·개념 검색...",
         "toc_title": "이 페이지 목차",
         "sidebar_book": "본문",
@@ -65,7 +65,7 @@ UI = {
         "wiki_index_desc": "본문에서 사용하는 40개 핵심 개념·보안 모델·프로토콜을 독립 레퍼런스 카드로 정리했다.",
         "diagrams_title": "아키텍처 도식 모음 (D1–D6)",
         "diagrams_desc": "한국어판 전용 벡터 SVG 6종. 다크/라이트 모드에 자동 대응한다.",
-        "refs_title": "참고문헌 (실측 검증 56건)",
+        "refs_title": "참고문헌 (실측 검증 59건)",
         "refs_desc": "모든 항목은 arXiv API, Crossref, OpenAlex, 공식 사양 페이지, 또는 공개 GitHub REST API로 실측 확인한 1차 문헌과 표준이다.",
         "read_ch": "해당 장 읽기 →",
         "home_cta": "머리말부터 읽기",
@@ -73,7 +73,7 @@ UI = {
         "home_wiki": "위키 색인 (40)",
         "home_tagline": "단일 주체 오케스트레이션을 넘어: 다중 주체 에이전트 시대의 정보 흐름 제어, 암호학적 귀속, 그리고 격리 아키텍처",
         "home_lead": "한 사람이 여러 서브에이전트를 지휘하는 단일 주체 오케스트레이션은 기본기가 되었다. 다음 병목은 서로 다른 소유자와 신뢰 경계를 가진 에이전트들이 맥락을 왜곡 없이 동기화하는 에이전틱 메시징이며, 그 바닥을 지탱하는 것은 프롬프트 요령이 아니라 Bell–LaPadula·Biba·DIFC·명시적 기밀 해제·감사 가능한 인과 로그·Noise XX 같은 정통 시스템 보안이다.",
-        "home_stats": [("9장 + 머리말", "완결 모노그래프"), ("40개 위키", "개념·프로토콜 카드"), ("6종 SVG", "KO/EN 아키텍처 도식"), ("56건 실측", "1차 문헌·표준 검증")],
+        "home_stats": [("9장 + 머리말", "완결 모노그래프"), ("40개 위키", "개념·프로토콜 카드"), ("6종 SVG", "KO/EN 아키텍처 도식"), ("59건 실측", "1차 문헌·표준 검증")],
         "chapters_heading": "전체 장 구성",
         "theme_label": "테마 전환",
     },
@@ -83,7 +83,7 @@ UI = {
         "nav_chapters": "Chapters",
         "nav_wiki": "Wiki (40)",
         "nav_diagrams": "Diagrams (6)",
-        "nav_refs": "References (56)",
+        "nav_refs": "References (59)",
         "search_ph": "Search chapters & wiki...",
         "toc_title": "On This Page",
         "sidebar_book": "Monograph",
@@ -100,7 +100,7 @@ UI = {
         "wiki_index_desc": "Forty standalone reference cards covering the formal security models, agent defenses, protocols, and design primitives used throughout this monograph.",
         "diagrams_title": "Architecture Diagrams (D1–D6)",
         "diagrams_desc": "Six custom vector SVG diagrams rendered natively in English with full light/dark theme support.",
-        "refs_title": "References (56 Verified Primary Sources)",
+        "refs_title": "References (59 Verified Primary Sources)",
         "refs_desc": "Every entry was directly verified via the arXiv API, Crossref, OpenAlex, official specification pages, or the public GitHub REST API.",
         "read_ch": "Read chapter →",
         "home_cta": "Start with Preface",
@@ -108,7 +108,7 @@ UI = {
         "home_wiki": "Browse Wiki (40)",
         "home_tagline": "Beyond Single-Principal Orchestration: Information Flow Control, Cryptographic Attribution, and Isolation for Multi-Principal Agents",
         "home_lead": "Single-principal orchestration—one user directing sub-agents inside one trust boundary—is now table stakes. The next bottleneck is agentic messaging across distinct human and organizational trust boundaries, grounded not in prompt admonitions but in Bell–LaPadula, Biba, DIFC, explicit declassification, auditable causal logs, and Noise XX.",
-        "home_stats": [("9 Chapters + Preface", "Complete Monograph"), ("40 Wiki Cards", "Cross-Linked Concepts"), ("6 Custom SVGs", "Bilingual Diagrams"), ("56 Verified Refs", "Primary Papers & Specs")],
+        "home_stats": [("9 Chapters + Preface", "Complete Monograph"), ("40 Wiki Cards", "Cross-Linked Concepts"), ("6 Custom SVGs", "Bilingual Diagrams"), ("59 Verified Refs", "Primary Papers & Specs")],
         "chapters_heading": "Table of Contents",
         "theme_label": "Toggle theme",
     },
@@ -379,7 +379,7 @@ def page_shell(lang, rel_path, page_title, main_html, toc=None, nav_prev=None, n
     <main class="content" id="mainContent">
       <article class="prose">{main_html}{footnotes_html}</article>
       {pager_html}
-      <footer class="site-footer"><span>Agent Messaging Architecture · 『에이전트 메시징 아키텍처』</span><span>56 Verified Primary Sources · Bilingual Wiki Edition</span></footer>
+      <footer class="site-footer"><span>Agent Messaging Architecture · 『에이전트 메시징 아키텍처』</span><span>59 Verified Primary Sources · Bilingual Wiki Edition</span></footer>
     </main>
     {toc_html}
   </div>

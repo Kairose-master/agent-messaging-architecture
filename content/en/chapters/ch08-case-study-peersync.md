@@ -84,3 +84,10 @@ Three practical engineering lessons stand out from PeerSync's staged rollout:
 - **Track design–code deltas explicitly:** Documenting where the RFC specifies `IKpsk2` while the first shared crypto module ships `XX` prevents silent architectural drift.
 
 [[ch09-principles-and-open-problems|Chapter 9]] distills the entire monograph into ten engineering principles and maps the open research problems that remain unsolved.
+
+
+## 8.8 Companion Workbench: Agent Message Lab
+
+**Agent Message Lab** ([@messagelab]) is a public local workbench built on BotArk room code. It reuses BotArk's room parser, mentions, tool-request classification, and isolated-context generation, and runs PeerSync identity, invite, invite-replay guard, and peer-store code inside one process. It needs no accounts, API keys, external LLMs, or outbound sends; peers, approvals, and receipts are simulated, and the local Ed25519 approvals cover only fixed notices from one synthetic owner. It offers six scenarios across 17 settings: joint observation (shared, separated, or pre-assigned ledgers), a third message (joint vs. pairwise checks), summaries and labels (input join vs. summarizer inheritance), agent handoff (automatic, via administrator, or manual), approval reuse (replay, recipient, body, expiry, roster), and delayed delivery confirmation (keeping vs. immediately releasing the observation reservation).
+
+These scenarios exercise the same design questions as this chapter—room classification, handoff markers, invite replay, and peer revocation—together with the joint-observation questions of [[ch06-declassification-and-causal-logs|Chapter 6]] §6.8. The lab states its limits explicitly: real human consent, remote peer exchange, production authorization enforcement, distributed ledgers, and remote MCP connections are out of scope.

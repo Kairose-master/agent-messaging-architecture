@@ -89,3 +89,41 @@ Resilient information-flow security in agentic messaging combines three layers:
 - **Accountability (ex-post):** [[causal-log|auditable causal logs]] and counterfactual replay ([@pasquier2017], [@sequeira2026], [@shah2026]).
 
 All three layers presuppose one remaining foundation: knowing *cryptographically* which peer sent a frame, which owner authorized a bot, and how to guarantee that autonomous peers do not trap each other in infinite reply loops. [[ch07-transport-and-identity|Chapter 7]] turns to transport, identity, protocols, and termination.
+
+
+## 6.8 Companion Research: Joint Observation and Four Enforcement Boundaries
+
+The companion pre-review manuscript *Enforcing Information Flow in Multi-Principal LLM Agents: Release Planning under Joint Observation* (third edition, 2026-12-20; [@ifcboundaries_v3]) revisits this chapter's boundaries and asks a further question: **what can several individually permitted answers reveal once the same observer pools them?** Its opening example is simple. If an eastern and a western depot each disclose only their own shipment time slot, and the slots are independent and equally likely, neither answer alone reveals whether the two shipments overlap—yet a dispatch system that stores both answers can settle that fact. Both signatures can be valid and the inference still stands.
+
+### Binding Approvals to One Release (§3)
+
+The manuscript defines *label laundering* as removing a constraint from all later uses on the strength of a single approval or transformation, and maps Sabelfeld and Sands's four dimensions onto what the approver must see and what the executor must prove. Its approval record binds the exact outbound bytes (after fixed normalization), the final recipients and visibility, a trusted-clock validity window, and a nonce of at least 128 bits that is consumed together with the execution intent and audit evidence in one transaction. It notes that expiry alone cannot stop reuse inside the validity window, and that one approval procedure issuing two different nonces can still cause a double send unless the business identifier and allowed slot are also unique. This directly supports the destination and expiry binding raised in community review of this chapter.
+
+### Summaries Are Transformations, Not Declassification (§4)
+
+The manuscript proposes that a `MODEL_GEN` output label is at least the join of the program-counter, session, and all visible dependency labels (prompt, retrieval, tool results, memory, and cache state), and that a model's own claim to have read only part of its input is no reason to shrink that set. It also notes that a constant message body can leak one bit through whether or when it is sent, so checking body bytes alone misses the leak.
+
+### Who Attests Provenance (§5)
+
+It distinguishes observation from self-reporting: a signed self-report proves only who made the statement. It also warns that audit records can themselves leak—replicating full model inputs and outputs into an operator trace breaks the original reader policy, and even a bare content hash can reveal a secret when only two candidate states exist. Its proposed record keeps a keyed tag and a random evidence reference in the hash chain, with the encoded evidence sealed separately.
+
+### MCP and the Confused Deputy (§6)
+
+The manuscript separates the principal that chooses a tool name from the principal whose authority the tool exercises, and distinguishes what MCP specifies from what deployers must decide, proposing per-call delegated authority checked by the final executor.
+
+### Joint-Observation Release Planning (§§9–14)
+
+The proposed planner fixes the answers a task truly needs, checks each observer coalition's pooled history and candidate releases *before* reading the private state, reserves release functions (not realized values) in a shared ledger, and re-checks reservation, signed body, recipient, and roster generation when the effect is committed. If the required answers alone already exceed the bound, no representation that preserves them removes the violation (Proposition 2).
+
+Reported finite-model results (synthetic; not estimates of real-world incident rates):
+
+| Check | Result |
+|---|---|
+| 114,688 label states for two owners (§8) | Omitting control dependencies wrongly allows 14,735; requiring only one owner's approval wrongly allows 43,362 |
+| Triples from 70 individually safe binary functions on 8 states (§12) | Of 54,740 triples, 9,928 pass every pairwise check, and 192 of those fail jointly; 192 = 2 × (4!)² / 3! |
+| 164,220 placements of three functions on two sites (§13) | Cross-boundary minimal-conflict criterion disagreed with direct checking in 0 cases; pairwise-only checking missed 576 risky placements |
+| Partitioned operation (§13) | When the east and west notices cannot both be released, disconnected operation must hold back either the east task or both west tasks; with seven equally weighted request types the total task value is 24 vs. 20, against 33 when every request can be chosen centrally |
+
+The follow-up novelty and reproduction study ([@messagelab_novelty]) **withdraws any claim that Proposition 4 is an independent mathematical first**: the condition follows from an existing fact about joins of abstract simplicial complexes (Dao et al., Proposition 4.27 and the preceding sentence). It treats Propositions 2 and 3 as applications of existing properties, finds substantial overlap with prior work on cumulative inference across recipients, and reproduced the 192 and 576 counts. It recommends framing the contribution around *which execution records must be grouped as one observation for a policy to hold*, and found no basis for a world-first claim.
+
+The same study adds a sender-selection experiment: across 618,240 combinations, 15,360 passed the checks on sender alone and on body alone but violated the joint check; in 6,336 of those, the two original answers were also safe together and the body was identical in every state to the case where one fixed agent always sent. The Agent Message Lab shows one such case: sender alone or body alone gives a maximum guessing probability of 50%, together 100% for certain observations, and 50% again when the sender is fixed to one agent ([@messagelab]). The study confines this case to settings where the assignment reads information beyond the pre-planned answers.
