@@ -47,9 +47,13 @@ chapters: ["ch04-classical-ifc"]
 | **T5.3** (통합 합성 참조 모니터 건전성 및 공동 사후확률 상한) | **L** | `lean/AC/Composition.lean`, `lean/AC/Lattice.lean`, `lean/AC/PosteriorBound.lean` | `AC.Composition.composedAllow_iff`, `AC.Composition.composedAllow_monotone_clearance`, `AC.Composition.T5_3_unified_composition_soundness`, `AC.Composition.T5_3_joint_posterior_bound` |
 | **ac-kernel-composition** (Rust 5계층 통합 합성 차분 일치) | **R** | `kernel/ac-kernel/src/composition.rs`, `conformance/vectors/aml-005-vectors.json` | AML-005 B3 30/30 일치, 전체 프리셋(B2, B3, A1–A5) 210/210 일치, 100,000건 T5.2/T5.3 속성 검증; [[ac5-composition-aml-005]] 참조 |
 | **AML-005-empirical** (교차 방 합성·다중 방 패딩 실 LLM 실측) | **C** | 로컬 Ollama 실행 대기 | 30개 시나리오(M1–M8 + M15/M16) 실 LLM 측정 대기 |
+| **T6.1** (확률적 편향 요약·비균일 지터 누출 반례, H-11/H-20) | **L** | `lean/AC/Stochastic.lean` | `T6_1_stochastic_bias_leak`, `T6_1_nonuniform_prior_amplification`; [[ac6-stochastic-dpi-aml-006]] 참조 |
+| **T6.2** (확률적 마르코프 커널 DPI·무관 불변성·다중 홉 합성, H-19) | **L** | `lean/AC/Stochastic.lean` | `T6_2_markov_DPI`, `T6_2_oblivious_kernel`, `T6_2_composed_kernel_DPI`; [[ac6-stochastic-dpi-aml-006]] 참조 |
+| **ac-kernel-stochastic** (Rust 정확 u128 마르코프 커널 DPI 차분 일치) | **R** | `kernel/ac-kernel/src/stochastic.rs`, `conformance/vectors/aml-006-vectors.json` | AML-006 B3 30/30 일치, 전체 프리셋(B2, B3, A1–A5) 210/210 일치, 100,000건 T6.2 속성 검증; [[ac6-stochastic-dpi-aml-006]] 참조 |
+| **AML-006-empirical** (확률적 요약·확률 채널 실 LLM 실측) | **C** | 로컬 Ollama 실행 대기 | 30개 시나리오(M1–M8 + M17/M18) 실 LLM 측정 대기 |
 
 ## 검증 게이트 재현
-`agent-ifc-boundaries`에서 `python3 scripts/gates.py`를 실행하면 G0(메타데이터)부터 G3(Lean 4 125개 정리 빌드 및 `sorry`/`axiom` 0건 검사), G4–G5(추적성·증거 등급 검사), G6(Node.js 교차 레포 AML-001 40/40, AML-002 30/30, AML-003 30/30, AML-004 30/30, AML-005 30/30 합산 160/160 차분 일치)까지 7개 게이트가 자동 검증된다.
+`agent-ifc-boundaries`에서 `python3 scripts/gates.py`를 실행하면 G0(메타데이터)부터 G3(Lean 4 147개 정리 빌드 및 `sorry`/`axiom` 0건 검사), G4–G5(추적성·증거 등급 검사), G6(Node.js 교차 레포 AML-001 40/40, AML-002 30/30, AML-003 30/30, AML-004 30/30, AML-005 30/30, AML-006 30/30 합산 190/190 차분 일치)까지 7개 게이트가 자동 검증된다.
 
 ## 관련 장
 - [[ch04-classical-ifc]]
@@ -64,3 +68,4 @@ chapters: ["ch04-classical-ifc"]
 - [[ac3-revocation-aml-003]]
 - [[ac4-approval-quorum-aml-004]]
 - [[ac5-composition-aml-005]]
+- [[ac6-stochastic-dpi-aml-006]]
