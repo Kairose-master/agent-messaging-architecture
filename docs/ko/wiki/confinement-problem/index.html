@@ -49,6 +49,8 @@
 <h2 id="공동-관찰-하의-전달-지연-부채널과-고정-주기-불변식">공동 관찰 하의 전달 지연 부채널과 고정 주기 불변식</h2>
 <p>다중 피어 공동 관찰 환경에서는 <strong>본문 단독, 지연 단독, 피어별 검사가 모두 상한(τ = 1/2)을 통과해도</strong> 서로 다른 채널을 합치면 비밀이 100% 드러날 수 있다(<code>agent-message-lab</code> · <code>agent-ifc-boundaries</code> 실측 검증).</p>
 <ul><li><strong>4-세계 최소 반례:</strong> 동부 피어가 본문으로 1비트(오전/오후)를 공개하고 서부 피어가 상수 본문(<code>&quot;ok&quot;</code>)만 보내더라도, 서부의 전달·ACK 재시도 슬롯이 비밀 비트에 따라 분기(<code>fast</code> vs <code>retry_slot</code>)하면 본문 단독(0.5)·지연 단독(0.5)·피어별(0.5) 검사는 모두 통과하지만 내용+지연 공동 사후확률은 <strong>1.0</strong>이 된다. 4-세계 개별 안전 쌍 36개 중 8개가 교차 누출을 일으켰고, 8-세계 패리티 균형 함수 70개에서도 쌍별 안전 삼중쌍 29,784개 중 <strong>576건</strong>이 3자 결합에서 위반했다.</li><li><strong>최소 스케줄링 불변식(고정 주기, <code>fixed_cadence</code>):</strong> 모든 공개 작업의 전달·재시도 슬롯을 세계와 무관한 상수 슬롯(<code>slot_fixed</code>)으로 정렬할 때만 임의의 안전한 본문 계획에 대해 본문 안전성과 지연 포함 안전성이 동치(<code>Safe(P) ⇔ TimedSafe(P)</code>)가 된다. 전수 조사에서 고정 주기 4-세계 12쌍과 8-세계 2,646건 모두 누출 <strong>0건</strong>이었고, 상태머신 검증에서도 대칭 차단(<code>timed_gate</code>, 양 지점 전달 불가)과 달리 <code>fixed_cadence</code>는 안전성(위반 0건)과 양 지점 가용성을 동시에 달성했다.</li></ul>
+<h3 id="인계-토폴로지-및-침묵-신호-부채널-h-06">인계 토폴로지 및 침묵 신호 부채널 (H-06)</h3>
+<p>메시지 본문을 상수로 고정해 본문 엔트로피를 0으로 만들고 고정 주기 불변식(H-01)을 적용하더라도, 다중 에이전트 방의 라우팅 메타데이터—다음 발화자 활성화(<code>[HANDOFF]</code>)와 조기 종료·침묵(<code>[FINAL]</code>)—가 결합하면 수동 관찰자의 사후확률이 <code>1/2</code>에서 <code>1/1</code>로 붕괴한다. <code>agent-ifc-boundaries</code>와 <code>agent-message-lab</code>의 교차 언어 전수 조사 결과 4-세계 순수 메타데이터 쌍 36개 중 8건, 부분 완화(<code>silence_suppressed</code>, <code>speaker_masked_only</code>) 각 72개 중 16건, 8-세계 패리티 쌍별 안전 삼중쌍 67,576개 중 1,152건에서 누출이 발생했다. 반면 발화자 순서와 라운드 길이를 모두 세계 독립적 상수로 고정하는 <strong>비의존 턴 스케줄링 불변식(<code>oblivious_turn_schedule</code>)</strong>은 평균 라운드 +33.3% 오버헤드로 누출 0건과 전 세계 작업 완료(활성)를 동시에 달성한다.</p>
 <h2 id="관련-장">관련 장</h2>
 <ul><li><a class="chapter-link" href="/agent-messaging-architecture/ko/chapters/ch04-classical-ifc/">4장. 고전 정보 흐름 제어의 부활</a></li></ul>
 <h2 id="관련-위키-문서">관련 위키 문서</h2>
@@ -58,7 +60,7 @@
       
       <footer class="site-footer"><span>Agent Messaging Architecture · 『에이전트 메시징 아키텍처』</span><span>59 Verified Primary Sources · Bilingual Wiki Edition</span></footer>
     </main>
-    <aside class="toc-rail" aria-label="이 페이지 목차"><div class="toc-title">이 페이지 목차</div><ul><li class="toc-l2"><a href="#이-책에서의-역할">이 책에서의 역할</a></li><li class="toc-l2"><a href="#아키텍처-트레이드오프와-실전-함정">아키텍처 트레이드오프와 실전 함정</a></li><li class="toc-l2"><a href="#공동-관찰-하의-전달-지연-부채널과-고정-주기-불변식">공동 관찰 하의 전달 지연 부채널과 고정 주기 불변식</a></li><li class="toc-l2"><a href="#관련-장">관련 장</a></li><li class="toc-l2"><a href="#관련-위키-문서">관련 위키 문서</a></li><li class="toc-l2"><a href="#출처">출처</a></li></ul></aside>
+    <aside class="toc-rail" aria-label="이 페이지 목차"><div class="toc-title">이 페이지 목차</div><ul><li class="toc-l2"><a href="#이-책에서의-역할">이 책에서의 역할</a></li><li class="toc-l2"><a href="#아키텍처-트레이드오프와-실전-함정">아키텍처 트레이드오프와 실전 함정</a></li><li class="toc-l2"><a href="#공동-관찰-하의-전달-지연-부채널과-고정-주기-불변식">공동 관찰 하의 전달 지연 부채널과 고정 주기 불변식</a></li><li class="toc-l3"><a href="#인계-토폴로지-및-침묵-신호-부채널-h-06">인계 토폴로지 및 침묵 신호 부채널 (H-06)</a></li><li class="toc-l2"><a href="#관련-장">관련 장</a></li><li class="toc-l2"><a href="#관련-위키-문서">관련 위키 문서</a></li><li class="toc-l2"><a href="#출처">출처</a></li></ul></aside>
   </div>
   <script src="/agent-messaging-architecture/assets/app.js" defer></script>
 </body></html>
