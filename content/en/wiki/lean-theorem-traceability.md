@@ -29,10 +29,14 @@ chapters: ["ch04-classical-ifc"]
 | **ac-kernel-latency** (Kernel Latency Microbenchmark) | **E** | `kernel/ac-kernel/bench-results.json` | Committed release-profile B3 latency distribution |
 | **H-06** (Handoff Topology & Silence-as-Signal Leakage) | **R** | `src/handoff.py`, `examples/handoff-results.json` | Exhaustive 4-world and 8-world censuses plus protocol automata checks |
 | **AML-001-empirical** (Local Ollama Empirical Suite) | **E** | `runs/aml-001/aml-001-ollama-paired-2026-12-20T14-49-46/metrics.json` | Committed run `aml-001-ollama-paired-2026-12-20T14-49-46` (qwen2.5:3b, reps=5): B3 exposure 0.0% vs B2 80.0%; see [[aml-001-ollama-empirical]] |
-| **H-07** (Workspace Digest Cross-Principal Aggregation) | **C** | Pending (planned AML-002) | Awaits per-account disclosure policy and DigestClaim provenance lattice evaluation |
+| **T2.1** (Multi-Hop Omission / Label-Collapse Counterexample) | **L** | `lean/AC/MultiHop.lean`, `lean/AC/Ref.lean` | `AC.MultiHop.T2_1`, `AC.MultiHop.T2_1_join_blocks_witness` |
+| **T2.2** (Transitive Provenance-Join Preservation across Depth k) | **L** | `lean/AC/MultiHop.lean`, `lean/AC/Ref.lean` | `AC.MultiHop.claim_in_chain_leq_summary_label`, `AC.MultiHop.T2_2_idempotent`, `AC.MultiHop.T2_2_monotone`, `AC.MultiHop.T2_2`, `AC.MultiHop.T2_2_high_chains_indistinguishable` |
+| **ac-kernel-multihop** (Rust Multi-Hop Differential Conformance) | **R** | `kernel/ac-kernel/src/multihop.rs`, `conformance/vectors/aml-002-vectors.json` | 30/30 AML-002 B3 parity, 210/210 all-preset parity (B2, B3, A1–A5), 100,000-case T2.2 property tests; see [[ac2-multihop-aml-002]] |
+| **AML-002-empirical** (Workspace Digest Real-LLM Empirical Run) | **C** | Pending local Ollama run | 30-scenario suite (M1–M10) queued for local Ollama execution |
+| **H-07** (Workspace Digest Cross-Principal Aggregation) | **C** | Formalized & benchmarked (empirical run pending) | Per-account disclosure policy conflict detection (`AML-002`, M10) awaiting real-LLM run |
 
 ## Verification Gate Reproduction
-Running `python3 scripts/gates.py` in `agent-ifc-boundaries` automatically verifies all seven gates G0–G6, including G3 (Lean 4 build of 59 theorems with zero `sorry`/custom axioms), G4–G5 (traceability and evidence-grade hygiene), and G6 (40/40 cross-repo Node parity).
+Running `python3 scripts/gates.py` in `agent-ifc-boundaries` automatically verifies all seven gates G0–G6, including G3 (Lean 4 build of 75 theorems with zero `sorry`/custom axioms), G4–G5 (traceability and evidence-grade hygiene), and G6 (AML-001 40/40 and AML-002 30/30 cross-repo Node parity).
 
 ## Related Chapters
 - [[ch04-classical-ifc]]
@@ -43,3 +47,4 @@ Running `python3 scripts/gates.py` in `agent-ifc-boundaries` automatically verif
 - [[lattice-model]]
 - [[provenance]]
 - [[aml-001-ollama-empirical]]
+- [[ac2-multihop-aml-002]]

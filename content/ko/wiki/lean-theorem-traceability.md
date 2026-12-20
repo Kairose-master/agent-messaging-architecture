@@ -29,10 +29,14 @@ chapters: ["ch04-classical-ifc"]
 | **ac-kernel-latency** (커널 지연 실측) | **E** | `kernel/ac-kernel/bench-results.json` | 릴리즈 프로파일 B3 판정 지연 분포 커밋 완료 |
 | **H-06** (인계 토폴로지·침묵 신호 누출) | **R** | `src/handoff.py`, `examples/handoff-results.json` | 4-세계·8-세계 전수조사 및 프로토콜 오토마타 검증 |
 | **AML-001-empirical** (로컬 Ollama 실 LLM 실측) | **E** | `runs/aml-001/aml-001-ollama-paired-2026-12-20T14-49-46/metrics.json` | 커밋된 실행 `aml-001-ollama-paired-2026-12-20T14-49-46` (qwen2.5:3b, 5회 반복): B3 노출률 0.0% 대 B2 80.0%; [[aml-001-ollama-empirical]] 참조 |
-| **H-07** (Workspace Digest 교차 주체 집계) | **C** | 미커밋 (AML-002 예정) | 계정별 공개 정책 및 DigestClaim 출처 격자 검증 대기 |
+| **T2.1** (다중 홉 생략·라벨 붕괴 반례) | **L** | `lean/AC/MultiHop.lean`, `lean/AC/Ref.lean` | `AC.MultiHop.T2_1`, `AC.MultiHop.T2_1_join_blocks_witness` |
+| **T2.2** (임의 깊이 k 전이적 출처 조인 보존 및 TINI) | **L** | `lean/AC/MultiHop.lean`, `lean/AC/Ref.lean` | `AC.MultiHop.claim_in_chain_leq_summary_label`, `AC.MultiHop.T2_2_idempotent`, `AC.MultiHop.T2_2_monotone`, `AC.MultiHop.T2_2`, `AC.MultiHop.T2_2_high_chains_indistinguishable` |
+| **ac-kernel-multihop** (Rust 다중 홉 차분 일치) | **R** | `kernel/ac-kernel/src/multihop.rs`, `conformance/vectors/aml-002-vectors.json` | AML-002 B3 30/30 일치, 전체 프리셋(B2, B3, A1–A5) 210/210 일치, 100,000건 T2.2 속성 검증; [[ac2-multihop-aml-002]] 참조 |
+| **AML-002-empirical** (Workspace Digest 실 LLM 실측) | **C** | 로컬 Ollama 실행 대기 | 30개 시나리오(M1–M10) 실 LLM 측정 대기 |
+| **H-07** (Workspace Digest 교차 주체 집계) | **C** | 형식 모델·벤치마크 준비 완료 (실측 대기) | 계정별 공개 정책 충돌 검증(`AML-002`, M10) 실 LLM 측정 대기 |
 
 ## 검증 게이트 재현
-`agent-ifc-boundaries`에서 `python3 scripts/gates.py`를 실행하면 G0(메타데이터)부터 G3(Lean 4 59개 정리 빌드 및 `sorry`/`axiom` 0건 검사), G4–G5(추적성·증거 등급 검사), G6(Node.js 교차 레포 40/40 차분 일치)까지 7개 게이트가 자동 검증된다.
+`agent-ifc-boundaries`에서 `python3 scripts/gates.py`를 실행하면 G0(메타데이터)부터 G3(Lean 4 75개 정리 빌드 및 `sorry`/`axiom` 0건 검사), G4–G5(추적성·증거 등급 검사), G6(Node.js 교차 레포 AML-001 40/40 및 AML-002 30/30 차분 일치)까지 7개 게이트가 자동 검증된다.
 
 ## 관련 장
 - [[ch04-classical-ifc]]
@@ -43,3 +47,4 @@ chapters: ["ch04-classical-ifc"]
 - [[lattice-model]]
 - [[provenance]]
 - [[aml-001-ollama-empirical]]
+- [[ac2-multihop-aml-002]]
