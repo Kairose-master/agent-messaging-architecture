@@ -57,10 +57,15 @@ chapters: ["ch04-classical-ifc"]
 | **T8.3** (Federated Clean Completeness, Merge & Multi-Relay Chain) | **L** | `lean/AC/FederatedEpoch.lean` | `AC.FederatedEpoch.T8_3_federated_clean_completeness`, `T8_3_digest_merge_iff`, `T8_3_federated_chain_noninterference` |
 | **ac-kernel-federated-epoch** (Rust Federated Epoch Differential Parity) | **R** | `kernel/ac-kernel/src/federated_epoch.rs`, `conformance/vectors/aml-008-vectors.json` | 30/30 AML-008 B3 parity (250/250 total), 210/210 all-preset parity (1,750/1,750 total), 100,000 T8.1–T8.3 property tests (1,100,000 total); see [[h24-federated-epoch-aml-008]] |
 | **AML-008-empirical** (Federated Split-Brain Real-LLM Empirical Run) | **C** | Pending local Ollama run | 30-scenario suite (M1–M8 + M21/M22) queued for local Ollama execution |
+| **T9.1** (Lease-Bounded Freshness & Anti-Replay Monotonicity) | **L** | `lean/AC/GossipEclipse.lean` | `AC.GossipEclipse.eclipse_replay_naive_leak`, `T9_1_leaseFresh_iff`, `T9_1_lease_expired_false`, `T9_1_replay_state_monotone`, `T9_1_effectiveEclipseView_dominates` |
+| **T9.2** (Eclipse-Resistant Stale-Replay Noninterference) | **L** | `lean/AC/GossipEclipse.lean` | `AC.GossipEclipse.T9_2_expired_watermark_fail_closed`, `T9_2_expired_heartbeat_fail_closed`, `T9_2_watermark_replay_rollback_fail_closed`, `T9_2_eclipse_noninterference`, `T9_2_refines_federated` |
+| **T9.3** (Clean Heartbeat Liveness, Merge & Chain Composition) | **L** | `lean/AC/GossipEclipse.lean` | `AC.GossipEclipse.T9_3_clean_heartbeat_liveness`, `T9_3_digest_merge_iff`, `T9_3_partition_locality`, `T9_3_eclipse_chain_noninterference` |
+| **ac-kernel-gossip-eclipse** (Rust Gossip Eclipse Differential Parity) | **R** | `kernel/ac-kernel/src/gossip_eclipse.rs`, `conformance/vectors/aml-009-vectors.json` | 30/30 AML-009 B3 parity (280/280 total), 210/210 all-preset parity (1,960/1,960 total), 100,000 T9.1–T9.3 property tests (1,200,000 total); see [[h26-gossip-eclipse-aml-009]] |
+| **AML-009-empirical** (Adversarial Gossip Eclipse Real-LLM Empirical Run) | **C** | Pending local Ollama run | 30-scenario suite (M1–M8 + M23/M24) queued for local Ollama execution |
 | **AML-007-empirical** (Cross-Hop Revocation Race Real-LLM Empirical Run) | **C** | Pending local Ollama run | 30-scenario suite (M1–M8 + M19/M20) queued for local Ollama execution |
 
 ## Verification Gate Reproduction
-Running `python3 scripts/gates.py` in `agent-ifc-boundaries` automatically verifies all seven gates G0–G6, including G3 (Lean 4 build of 186 theorems with zero `sorry`/custom axioms), G4–G5 (traceability and evidence-grade hygiene), and G6 (AML-001 40/40, AML-002 30/30, AML-003 30/30, AML-004 30/30, and AML-005 30/30 = 250/250 cross-repo Node parity).
+Running `python3 scripts/gates.py` in `agent-ifc-boundaries` automatically verifies all seven gates G0–G6, including G3 (Lean 4 build of 206 theorems with zero `sorry`/custom axioms), G4–G5 (traceability and evidence-grade hygiene), and G6 (AML-001 40/40, AML-002 30/30, AML-003 30/30, AML-004 30/30, and AML-005 30/30 through AML-009 = 280/280 cross-repo Node parity).
 
 ## Related Chapters
 - [[ch04-classical-ifc]]
@@ -78,3 +83,4 @@ Running `python3 scripts/gates.py` in `agent-ifc-boundaries` automatically verif
 - [[ac6-stochastic-dpi-aml-006]]
 - [[h13-cross-hop-revocation-aml-007]]
 - [[h24-federated-epoch-aml-008]]
+- [[h26-gossip-eclipse-aml-009]]

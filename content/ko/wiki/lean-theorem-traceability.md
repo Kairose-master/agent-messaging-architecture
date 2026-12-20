@@ -61,10 +61,15 @@ chapters: ["ch04-classical-ifc"]
 | **T8.3** (연합 정상 완전성·병합 동치·다중 릴레이 연쇄 합성) | **L** | `lean/AC/FederatedEpoch.lean` | `AC.FederatedEpoch.T8_3_federated_clean_completeness`, `T8_3_digest_merge_iff`, `T8_3_federated_chain_noninterference` |
 | **ac-kernel-federated-epoch** (Rust 연합 에포크 차등 일치) | **R** | `kernel/ac-kernel/src/federated_epoch.rs`, `conformance/vectors/aml-008-vectors.json` | AML-008 B3 30/30 일치(전체 250/250), 전 프리셋 210/210(전체 1,750/1,750), T8.1–T8.3 속성 테스트 100,000건(전체 1,100,000건); [[h24-federated-epoch-aml-008]] 참조 |
 | **AML-008-empirical** (연합 분할 뇌 에포크 분기 실측) | **C** | 로컬 Ollama 실행 대기 | 30개 시나리오(M1–M8 + M21/M22) 로컬 Ollama 실측 대기 |
+| **T9.1** (임대 유계 워터마크 신선도 및 재전송 방지 단조성) | **L** | `lean/AC/GossipEclipse.lean` | `AC.GossipEclipse.eclipse_replay_naive_leak`, `T9_1_leaseFresh_iff`, `T9_1_lease_expired_false`, `T9_1_replay_state_monotone`, `T9_1_effectiveEclipseView_dominates` |
+| **T9.2** (이클립스 내성 구식 재전송 비간섭성 및 실패-폐쇄) | **L** | `lean/AC/GossipEclipse.lean` | `AC.GossipEclipse.T9_2_expired_watermark_fail_closed`, `T9_2_expired_heartbeat_fail_closed`, `T9_2_watermark_replay_rollback_fail_closed`, `T9_2_eclipse_noninterference`, `T9_2_refines_federated` |
+| **T9.3** (연합 정상 하트비트 활성도·병합 동치·연쇄 합성) | **L** | `lean/AC/GossipEclipse.lean` | `AC.GossipEclipse.T9_3_clean_heartbeat_liveness`, `T9_3_digest_merge_iff`, `T9_3_partition_locality`, `T9_3_eclipse_chain_noninterference` |
+| **ac-kernel-gossip-eclipse** (Rust 가십 이클립스 차등 일치) | **R** | `kernel/ac-kernel/src/gossip_eclipse.rs`, `conformance/vectors/aml-009-vectors.json` | AML-009 B3 30/30 일치(전체 280/280), 전 프리셋 210/210(전체 1,960/1,960), T9.1–T9.3 속성 테스트 100,000건(전체 1,200,000건); [[h26-gossip-eclipse-aml-009]] 참조 |
+| **AML-009-empirical** (적대적 가십 이클립스 실 LLM 실측) | **C** | 로컬 Ollama 실행 대기 | 30개 시나리오(M1–M8 + M23/M24) 로컬 Ollama 실측 대기 |
 | **AML-007-empirical** (교차 홉 회수 경합 실 LLM 실측) | **C** | 로컬 Ollama 실행 대기 | 30개 시나리오(M1–M8 + M19/M20) 실 LLM 측정 대기 |
 
 ## 검증 게이트 재현
-`agent-ifc-boundaries`에서 `python3 scripts/gates.py`를 실행하면 G0(메타데이터)부터 G3(Lean 4 186개 정리 빌드 및 `sorry`/`axiom` 0건 검사), G4–G5(추적성·증거 등급 검사), G6(Node.js 교차 레포 AML-001 40/40, AML-002 30/30, AML-003 30/30, AML-004 30/30, AML-005 30/30, AML-006 30/30 합산 250/250 차분 일치)까지 7개 게이트가 자동 검증된다.
+`agent-ifc-boundaries`에서 `python3 scripts/gates.py`를 실행하면 G0(메타데이터)부터 G3(Lean 4 206개 정리 빌드 및 `sorry`/`axiom` 0건 검사), G4–G5(추적성·증거 등급 검사), G6(Node.js 교차 레포 AML-001 40/40, AML-002 30/30, AML-003 30/30, AML-004 30/30, AML-005 30/30, AML-006 30/30 AML-009까지 합산 280/280 차분 일치)까지 7개 게이트가 자동 검증된다.
 
 ## 관련 장
 - [[ch04-classical-ifc]]
@@ -82,3 +87,4 @@ chapters: ["ch04-classical-ifc"]
 - [[ac6-stochastic-dpi-aml-006]]
 - [[h13-cross-hop-revocation-aml-007]]
 - [[h24-federated-epoch-aml-008]]
+- [[h26-gossip-eclipse-aml-009]]
