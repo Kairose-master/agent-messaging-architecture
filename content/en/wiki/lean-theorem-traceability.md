@@ -28,7 +28,7 @@ chapters: ["ch04-classical-ifc"]
 | **ac-kernel** (Rust Kernel Differential Conformance) | **R** | `kernel/ac-kernel/src/lib.rs`, `conformance/vectors/aml-001-vectors.json` | 40/40 AML-001 B3 parity, 280/280 all-preset parity (B2, B3, A1–A5), 100,000-case property tests |
 | **ac-kernel-latency** (Kernel Latency Microbenchmark) | **E** | `kernel/ac-kernel/bench-results.json` | Committed release-profile B3 latency distribution |
 | **H-06** (Handoff Topology & Silence-as-Signal Leakage) | **R** | `src/handoff.py`, `examples/handoff-results.json` | Exhaustive 4-world and 8-world censuses plus protocol automata checks |
-| **AML-001-empirical** (Local Ollama Empirical Suite) | **C** | Pending | Awaits committed 3-model × B0–B3 × 5-repeat Ollama metrics run |
+| **AML-001-empirical** (Local Ollama Empirical Suite) | **E** | `runs/aml-001/aml-001-ollama-paired-2026-12-20T14-49-46/metrics.json` | Committed run `aml-001-ollama-paired-2026-12-20T14-49-46` (qwen2.5:3b, reps=5): B3 exposure 0.0% vs B2 80.0%; see [[aml-001-ollama-empirical]] |
 | **H-07** (Workspace Digest Cross-Principal Aggregation) | **C** | Pending (planned AML-002) | Awaits per-account disclosure policy and DigestClaim provenance lattice evaluation |
 
 ## Verification Gate Reproduction
@@ -42,3 +42,4 @@ Running `python3 scripts/gates.py` in `agent-ifc-boundaries` automatically verif
 - [[confinement-problem]]
 - [[lattice-model]]
 - [[provenance]]
+- [[aml-001-ollama-empirical]]

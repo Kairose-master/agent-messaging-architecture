@@ -28,7 +28,7 @@ chapters: ["ch04-classical-ifc"]
 | **ac-kernel** (Rust 커널 차분 일치) | **R** | `kernel/ac-kernel/src/lib.rs`, `conformance/vectors/aml-001-vectors.json` | AML-001 B3 40/40 일치, 전체 프리셋(B2, B3, A1–A5) 280/280 일치, 100,000건 격자·단조성 속성 검증 |
 | **ac-kernel-latency** (커널 지연 실측) | **E** | `kernel/ac-kernel/bench-results.json` | 릴리즈 프로파일 B3 판정 지연 분포 커밋 완료 |
 | **H-06** (인계 토폴로지·침묵 신호 누출) | **R** | `src/handoff.py`, `examples/handoff-results.json` | 4-세계·8-세계 전수조사 및 프로토콜 오토마타 검증 |
-| **AML-001-empirical** (로컬 Ollama 실 LLM 실측) | **C** | 미커밋 (진행 예정) | 실 Ollama 모델 3종 × B0–B3 × 5회 실행 메트릭 커밋 대기 |
+| **AML-001-empirical** (로컬 Ollama 실 LLM 실측) | **E** | `runs/aml-001/aml-001-ollama-paired-2026-12-20T14-49-46/metrics.json` | 커밋된 실행 `aml-001-ollama-paired-2026-12-20T14-49-46` (qwen2.5:3b, 5회 반복): B3 노출률 0.0% 대 B2 80.0%; [[aml-001-ollama-empirical]] 참조 |
 | **H-07** (Workspace Digest 교차 주체 집계) | **C** | 미커밋 (AML-002 예정) | 계정별 공개 정책 및 DigestClaim 출처 격자 검증 대기 |
 
 ## 검증 게이트 재현
@@ -42,3 +42,4 @@ chapters: ["ch04-classical-ifc"]
 - [[confinement-problem]]
 - [[lattice-model]]
 - [[provenance]]
+- [[aml-001-ollama-empirical]]
