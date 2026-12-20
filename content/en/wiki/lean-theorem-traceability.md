@@ -66,11 +66,16 @@ chapters: ["ch04-classical-ifc"]
 | **T10.3** (Bounded-Skew Clean Liveness, Merge, Locality & Chain) | **L** | `lean/AC/ClockSkewLease.lean` | 4 theorems: `T10_3_bounded_skew_clean_liveness`, `T10_3_digest_merge_iff`, `T10_3_partition_locality`, `T10_3_skew_chain_noninterference` |
 | **ac-kernel-clock-skew-lease** (H-28 Rust/FFI/CLI Parity) | **R** | `kernel/ac-kernel/src/clock_skew_lease.rs` | AML-010 30/30 B3 (310/310 total), 210/210 all-preset (2,170/2,170), 100k props (1.3M total), M25=0.0 vs B2 1.0, M26=1.0 |
 | **AML-010-empirical** (Clock-Skew Lease Real-LLM Eval) | **C** | Queued for local Ollama | 30 scenarios (M1–M8 + M25/M26) queued for local Ollama |
+| **T11.1** (Honest-Hull Bracketing / Byzantine Skew-Inflation Immunity) | **L** | `lean/AC/ByzantineQuorumClock.lean` | 8 theorems: `T11_1_honest_hull_bracketing`, `T11_1_trimmed_core_dispersion_le_hull`, `T11_1_median_in_trimmed_core`, `T11_1_dispersion_cap_of_honest_hull`, naive max/min counterexamples |
+| **T11.2** (Dispersion-Capped Lease Soundness / Noninterference) | **L** | `lean/AC/ByzantineQuorumClock.lean` | 12 theorems: fail-closed underflow/duplicate/dispersion/expired/future/stale/forged, `T11_2_byzantine_quorum_noninterference`, `T11_2_honest_hull_lease_envelope` |
+| **T11.3** (Honest-Quorum Completeness) | **L** | `lean/AC/ByzantineQuorumClock.lean` | 4 theorems: `T11_3_honest_quorum_completeness`, `T11_3_honest_skew_window_completeness`, `T11_3_byzantine_outlier_liveness_witness`, `T11_3_digest_merge_iff` |
+| **ac-kernel-byzantine-quorum-clock** (H-32 Rust/FFI/CLI Parity) | **R** | `kernel/ac-kernel/src/byzantine_quorum_clock.rs` | AML-011 30/30 B3 (340/340 total), 210/210 all-preset (2,380/2,380), 100k props (1.4M total), M27=0.0 vs B2 1.0, M28=1.0 |
+| **AML-011-empirical** (Byzantine Quorum Clock Real-LLM Eval) | **C** | Queued for local Ollama | 30 scenarios (M1–M8 + M27/M28) queued for local Ollama |
 | **AML-009-empirical** (Adversarial Gossip Eclipse Real-LLM Empirical Run) | **C** | Pending local Ollama run | 30-scenario suite (M1–M8 + M23/M24) queued for local Ollama execution |
 | **AML-007-empirical** (Cross-Hop Revocation Race Real-LLM Empirical Run) | **C** | Pending local Ollama run | 30-scenario suite (M1–M8 + M19/M20) queued for local Ollama execution |
 
 ## Verification Gate Reproduction
-Running `python3 scripts/gates.py` in `agent-ifc-boundaries` automatically verifies all seven gates G0–G6, including G3 (Lean 4 build of 232 theorems with zero `sorry`/custom axioms), G4–G5 (traceability and evidence-grade hygiene), and G6 (AML-001 40/40, AML-002 30/30, AML-003 30/30, AML-004 30/30, and AML-005 30/30 through AML-009 = 310/310 cross-repo Node parity).
+Running `python3 scripts/gates.py` in `agent-ifc-boundaries` automatically verifies all seven gates G0–G6, including G3 (Lean 4 build of 271 theorems with zero `sorry`/custom axioms), G4–G5 (traceability and evidence-grade hygiene), and G6 (AML-001 40/40, AML-002 30/30, AML-003 30/30, AML-004 30/30, and AML-005 30/30 through AML-011 = 340/340 cross-repo Node parity).
 
 ## Related Chapters
 - [[ch04-classical-ifc]]
@@ -90,3 +95,4 @@ Running `python3 scripts/gates.py` in `agent-ifc-boundaries` automatically verif
 - [[h24-federated-epoch-aml-008]]
 - [[h26-gossip-eclipse-aml-009]]
 - [[h28-clock-skew-lease-aml-010]]
+- [[h32-byzantine-quorum-clock-aml-011]]
