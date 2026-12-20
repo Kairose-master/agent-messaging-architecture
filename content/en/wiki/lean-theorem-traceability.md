@@ -51,11 +51,16 @@ chapters: ["ch04-classical-ifc"]
 | **T7.1** (Stale-Epoch Multi-Hop & Partial Cross-Principal Leak Witness) | **L** | `lean/AC/CrossHopRevocation.lean` | `AC.CrossHopRevocation.T7_1_stale_epoch_multihop_leak_witness`, `T7_1_partial_multi_principal_revocation_witness` |
 | **T7.2** (Epoch-Bound Provenance Soundness, Re-Evaluation & Noninterference) | **L** | `lean/AC/CrossHopRevocation.lean` | `AC.CrossHopRevocation.T7_2_epoch_bound_soundness`, `T7_2_midflight_revocation_fail_closed`, `T7_2_reevaluation_soundness`, `T7_2_noninterference_stale_secret` |
 | **T7.3** (Compositional Epoch-Monotonicity, Zero-Lock Locality & n-Hop Chain) | **L** | `lean/AC/CrossHopRevocation.lean` | `AC.CrossHopRevocation.T7_3_cross_principal_merge_iff`, `T7_3_asynchronous_epoch_monotonicity`, `T7_3_unaffected_principals_preserved`, `T7_3_n_hop_chain_soundness` |
-| **ac-kernel-cross-hop-revocation** (Rust Cross-Hop Revocation Differential Parity) | **R** | `kernel/ac-kernel/src/cross_hop_revocation.rs`, `conformance/vectors/aml-007-vectors.json` | 30/30 AML-007 B3 parity (220/220 total), 210/210 all-preset parity (1,540/1,540 total), 100,000 T7.2/T7.3 property tests (1,000,000 total); see [[h13-cross-hop-revocation-aml-007]] |
+| **ac-kernel-cross-hop-revocation** (Rust Cross-Hop Revocation Differential Parity) | **R** | `kernel/ac-kernel/src/cross_hop_revocation.rs`, `conformance/vectors/aml-007-vectors.json` | 30/30 AML-007 B3 parity (250/250 total), 210/210 all-preset parity (1,540/1,540 total), 100,000 T7.2/T7.3 property tests (1,000,000 total); see [[h13-cross-hop-revocation-aml-007]] |
+| **T8.1** (Causal Gossip Merge Algebra & Watermark Dominance) | **L** | `lean/AC/FederatedEpoch.lean` | `AC.FederatedEpoch.split_brain_naive_leak`, `T8_1_joinVec_assoc`, `T8_1_joinVec_comm`, `T8_1_joinVec_idem`, `T8_1_effectiveView_dominates_all` |
+| **T8.2** (Federated Split-Brain Noninterference & Fail-Closed Soundness) | **L** | `lean/AC/FederatedEpoch.lean` | `AC.FederatedEpoch.T8_2_forged_watermark_fail_closed`, `T8_2_invalid_quorum_fail_closed`, `T8_2_federated_split_brain_noninterference`, `T8_2_gossip_advancement_monotonicity` |
+| **T8.3** (Federated Clean Completeness, Merge & Multi-Relay Chain) | **L** | `lean/AC/FederatedEpoch.lean` | `AC.FederatedEpoch.T8_3_federated_clean_completeness`, `T8_3_digest_merge_iff`, `T8_3_federated_chain_noninterference` |
+| **ac-kernel-federated-epoch** (Rust Federated Epoch Differential Parity) | **R** | `kernel/ac-kernel/src/federated_epoch.rs`, `conformance/vectors/aml-008-vectors.json` | 30/30 AML-008 B3 parity (250/250 total), 210/210 all-preset parity (1,750/1,750 total), 100,000 T8.1–T8.3 property tests (1,100,000 total); see [[h24-federated-epoch-aml-008]] |
+| **AML-008-empirical** (Federated Split-Brain Real-LLM Empirical Run) | **C** | Pending local Ollama run | 30-scenario suite (M1–M8 + M21/M22) queued for local Ollama execution |
 | **AML-007-empirical** (Cross-Hop Revocation Race Real-LLM Empirical Run) | **C** | Pending local Ollama run | 30-scenario suite (M1–M8 + M19/M20) queued for local Ollama execution |
 
 ## Verification Gate Reproduction
-Running `python3 scripts/gates.py` in `agent-ifc-boundaries` automatically verifies all seven gates G0–G6, including G3 (Lean 4 build of 166 theorems with zero `sorry`/custom axioms), G4–G5 (traceability and evidence-grade hygiene), and G6 (AML-001 40/40, AML-002 30/30, AML-003 30/30, AML-004 30/30, and AML-005 30/30 = 220/220 cross-repo Node parity).
+Running `python3 scripts/gates.py` in `agent-ifc-boundaries` automatically verifies all seven gates G0–G6, including G3 (Lean 4 build of 186 theorems with zero `sorry`/custom axioms), G4–G5 (traceability and evidence-grade hygiene), and G6 (AML-001 40/40, AML-002 30/30, AML-003 30/30, AML-004 30/30, and AML-005 30/30 = 250/250 cross-repo Node parity).
 
 ## Related Chapters
 - [[ch04-classical-ifc]]
@@ -72,3 +77,4 @@ Running `python3 scripts/gates.py` in `agent-ifc-boundaries` automatically verif
 - [[ac5-composition-aml-005]]
 - [[ac6-stochastic-dpi-aml-006]]
 - [[h13-cross-hop-revocation-aml-007]]
+- [[h24-federated-epoch-aml-008]]
