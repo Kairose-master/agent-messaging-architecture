@@ -1,7 +1,7 @@
 import html, json, re, shutil
 from pathlib import Path
 
-ROOT = Path("/workspace/agent-messaging-book")
+ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content"
 FIGURES = ROOT / "figures"
 DOCS = ROOT / "docs"

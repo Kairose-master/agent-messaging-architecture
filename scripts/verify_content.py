@@ -1,7 +1,7 @@
 import json, os, re, sys
 from pathlib import Path
 
-ROOT = Path("/workspace/agent-messaging-book")
+ROOT = Path(__file__).resolve().parents[1]
 CONTENT = ROOT / "content"
 bib = json.loads((ROOT / "research" / "bibliography.json").read_text(encoding="utf-8"))
 valid_bib_keys = {e["key"] for e in bib["entries"]}

@@ -46,6 +46,9 @@
 <p>4장과 9장에서 에이전틱 메시징에서도 응답 지연·발화 여부 같은 저대역 은닉 채널을 완전히 없앨 수 없으므로, 사전 강제와 사후 감사를 결합해야 한다는 현실적 한계를 짚는다.</p>
 <h2 id="아키텍처-트레이드오프와-실전-함정">아키텍처 트레이드오프와 실전 함정</h2>
 <p>은닉 채널을 완전히 닫으려면 고정 지연·더미 트래픽 등 막대한 성능 비용이 든다. 실무에서는 대역폭이 큰 저장·합법 채널을 우선 차단하고 이상 행위를 로그와 예산으로 탐지한다.</p>
+<h2 id="공동-관찰-하의-전달-지연-부채널과-고정-주기-불변식">공동 관찰 하의 전달 지연 부채널과 고정 주기 불변식</h2>
+<p>다중 피어 공동 관찰 환경에서는 <strong>본문 단독, 지연 단독, 피어별 검사가 모두 상한(τ = 1/2)을 통과해도</strong> 서로 다른 채널을 합치면 비밀이 100% 드러날 수 있다(<code>agent-message-lab</code> · <code>agent-ifc-boundaries</code> 실측 검증).</p>
+<ul><li><strong>4-세계 최소 반례:</strong> 동부 피어가 본문으로 1비트(오전/오후)를 공개하고 서부 피어가 상수 본문(<code>&quot;ok&quot;</code>)만 보내더라도, 서부의 전달·ACK 재시도 슬롯이 비밀 비트에 따라 분기(<code>fast</code> vs <code>retry_slot</code>)하면 본문 단독(0.5)·지연 단독(0.5)·피어별(0.5) 검사는 모두 통과하지만 내용+지연 공동 사후확률은 <strong>1.0</strong>이 된다. 4-세계 개별 안전 쌍 36개 중 8개가 교차 누출을 일으켰고, 8-세계 패리티 균형 함수 70개에서도 쌍별 안전 삼중쌍 29,784개 중 <strong>576건</strong>이 3자 결합에서 위반했다.</li><li><strong>최소 스케줄링 불변식(고정 주기, <code>fixed_cadence</code>):</strong> 모든 공개 작업의 전달·재시도 슬롯을 세계와 무관한 상수 슬롯(<code>slot_fixed</code>)으로 정렬할 때만 임의의 안전한 본문 계획에 대해 본문 안전성과 지연 포함 안전성이 동치(<code>Safe(P) ⇔ TimedSafe(P)</code>)가 된다. 전수 조사에서 고정 주기 4-세계 12쌍과 8-세계 2,646건 모두 누출 <strong>0건</strong>이었고, 상태머신 검증에서도 대칭 차단(<code>timed_gate</code>, 양 지점 전달 불가)과 달리 <code>fixed_cadence</code>는 안전성(위반 0건)과 양 지점 가용성을 동시에 달성했다.</li></ul>
 <h2 id="관련-장">관련 장</h2>
 <ul><li><a class="chapter-link" href="/agent-messaging-architecture/ko/chapters/ch04-classical-ifc/">4장. 고전 정보 흐름 제어의 부활</a></li></ul>
 <h2 id="관련-위키-문서">관련 위키 문서</h2>
@@ -55,7 +58,7 @@
       
       <footer class="site-footer"><span>Agent Messaging Architecture · 『에이전트 메시징 아키텍처』</span><span>59 Verified Primary Sources · Bilingual Wiki Edition</span></footer>
     </main>
-    <aside class="toc-rail" aria-label="이 페이지 목차"><div class="toc-title">이 페이지 목차</div><ul><li class="toc-l2"><a href="#이-책에서의-역할">이 책에서의 역할</a></li><li class="toc-l2"><a href="#아키텍처-트레이드오프와-실전-함정">아키텍처 트레이드오프와 실전 함정</a></li><li class="toc-l2"><a href="#관련-장">관련 장</a></li><li class="toc-l2"><a href="#관련-위키-문서">관련 위키 문서</a></li><li class="toc-l2"><a href="#출처">출처</a></li></ul></aside>
+    <aside class="toc-rail" aria-label="이 페이지 목차"><div class="toc-title">이 페이지 목차</div><ul><li class="toc-l2"><a href="#이-책에서의-역할">이 책에서의 역할</a></li><li class="toc-l2"><a href="#아키텍처-트레이드오프와-실전-함정">아키텍처 트레이드오프와 실전 함정</a></li><li class="toc-l2"><a href="#공동-관찰-하의-전달-지연-부채널과-고정-주기-불변식">공동 관찰 하의 전달 지연 부채널과 고정 주기 불변식</a></li><li class="toc-l2"><a href="#관련-장">관련 장</a></li><li class="toc-l2"><a href="#관련-위키-문서">관련 위키 문서</a></li><li class="toc-l2"><a href="#출처">출처</a></li></ul></aside>
   </div>
   <script src="/agent-messaging-architecture/assets/app.js" defer></script>
 </body></html>
