@@ -25,7 +25,7 @@ chapters: ["ch04-classical-ifc"]
 | **T1.2** (Reference-Monitor TINI & Sender-Metadata Break) | **L** | `lean/AC/Noninterference.lean`, `lean/AC/Ref.lean` | `AC.Noninterference.labelsOk_iff_join`, `AC.Noninterference.lowEquiv_antitone_clearance`, `AC.Noninterference.T1_2_TINI`, `AC.Noninterference.T1_2_run_TINI`, `AC.Noninterference.T1_2_sender_break`, `AC.Noninterference.T1_2_oblivious_restores_TINI` |
 | **T1.3** (Finite Non-Uniform Posterior Bound & Data-Processing Inequality) | **L** | `lean/AC/PosteriorBound.lean`, `lean/AC/Ref.lean` | `AC.PosteriorBound.classSecretMass_partition`, `AC.PosteriorBound.T1_3_oblivious`, `AC.PosteriorBound.T1_3_data_processing`, `AC.PosteriorBound.T1_3_joint_dominates_marginals`, `AC.PosteriorBound.T1_3_marginal_not_sufficient`, `AC.PosteriorBound.T1_3_bridge_Ref` |
 | **T1.4** (Reference-Monitor Lattice Monotonicity) | **L** | `lean/AC/Lattice.lean`, `lean/AC/Ref.lean` | `AC.Level.T1_4`, `AC.Level.allow_antitone_payload`, `AC.Level.allow_monotone_clearance`, `AC.Ref.T1_4_ref` |
-| **ac-kernel** (Rust Kernel Differential Conformance) | **R** | `kernel/ac-kernel/src/lib.rs`, `conformance/vectors/aml-001-vectors.json` | 40/40 AML-001 B3 parity, 280/280 all-preset parity (B2, B3, A1–A5), 100,000-case property tests |
+| **ac-kernel** (Rust Kernel Differential Conformance) | **R** | `kernel/ac-kernel/src/lib.rs`, `conformance/vectors/aml-001-vectors.json` | 40/40 AML-001 B3 parity, 310/310 all-preset parity (B2, B3, A1–A5), 100,000-case property tests |
 | **ac-kernel-latency** (Kernel Latency Microbenchmark) | **E** | `kernel/ac-kernel/bench-results.json` | Committed release-profile B3 latency distribution |
 | **H-06** (Handoff Topology & Silence-as-Signal Leakage) | **R** | `src/handoff.py`, `examples/handoff-results.json` | Exhaustive 4-world and 8-world censuses plus protocol automata checks |
 | **AML-001-empirical** (Local Ollama Empirical Suite) | **E** | `runs/aml-001/aml-001-ollama-paired-2026-12-20T14-49-46/metrics.json` | Committed run `aml-001-ollama-paired-2026-12-20T14-49-46` (qwen2.5:3b, reps=5): B3 exposure 0.0% vs B2 80.0%; see [[aml-001-ollama-empirical]] |
@@ -60,12 +60,17 @@ chapters: ["ch04-classical-ifc"]
 | **T9.1** (Lease-Bounded Freshness & Anti-Replay Monotonicity) | **L** | `lean/AC/GossipEclipse.lean` | `AC.GossipEclipse.eclipse_replay_naive_leak`, `T9_1_leaseFresh_iff`, `T9_1_lease_expired_false`, `T9_1_replay_state_monotone`, `T9_1_effectiveEclipseView_dominates` |
 | **T9.2** (Eclipse-Resistant Stale-Replay Noninterference) | **L** | `lean/AC/GossipEclipse.lean` | `AC.GossipEclipse.T9_2_expired_watermark_fail_closed`, `T9_2_expired_heartbeat_fail_closed`, `T9_2_watermark_replay_rollback_fail_closed`, `T9_2_eclipse_noninterference`, `T9_2_refines_federated` |
 | **T9.3** (Clean Heartbeat Liveness, Merge & Chain Composition) | **L** | `lean/AC/GossipEclipse.lean` | `AC.GossipEclipse.T9_3_clean_heartbeat_liveness`, `T9_3_digest_merge_iff`, `T9_3_partition_locality`, `T9_3_eclipse_chain_noninterference` |
-| **ac-kernel-gossip-eclipse** (Rust Gossip Eclipse Differential Parity) | **R** | `kernel/ac-kernel/src/gossip_eclipse.rs`, `conformance/vectors/aml-009-vectors.json` | 30/30 AML-009 B3 parity (280/280 total), 210/210 all-preset parity (1,960/1,960 total), 100,000 T9.1–T9.3 property tests (1,200,000 total); see [[h26-gossip-eclipse-aml-009]] |
+| **ac-kernel-gossip-eclipse** (Rust Gossip Eclipse Differential Parity) | **R** | `kernel/ac-kernel/src/gossip_eclipse.rs`, `conformance/vectors/aml-009-vectors.json` | 30/30 AML-009 B3 parity (310/310 total), 210/210 all-preset parity (1,960/1,960 total), 100,000 T9.1–T9.3 property tests (1,200,000 total); see [[h26-gossip-eclipse-aml-009]] |
+| **T10.1** (Clock-Skew Counterexamples, Drift Envelope & HLC Order) | **L** | `lean/AC/ClockSkewLease.lean` | 13 theorems: `T10_1_zero_skew_false_rejection`, `T10_1_unguarded_skew_eclipse_leak`, `T10_1_skewLeaseFresh_*`, `T10_1_effective_window_bound`, `T10_1_hlcAdvance_strict`, `T10_1_advanceSkewReplayState_monotone` |
+| **T10.2** (Drift-Aware Lease & HLC Noninterference) | **L** | `lean/AC/ClockSkewLease.lean` | 9 theorems: fail-closed excessive skew/lease/HLC drift/rollback/forged sig, `T10_2_clock_skew_noninterference`, `T10_2_zero_skew_refines_gossip_eclipse` |
+| **T10.3** (Bounded-Skew Clean Liveness, Merge, Locality & Chain) | **L** | `lean/AC/ClockSkewLease.lean` | 4 theorems: `T10_3_bounded_skew_clean_liveness`, `T10_3_digest_merge_iff`, `T10_3_partition_locality`, `T10_3_skew_chain_noninterference` |
+| **ac-kernel-clock-skew-lease** (H-28 Rust/FFI/CLI Parity) | **R** | `kernel/ac-kernel/src/clock_skew_lease.rs` | AML-010 30/30 B3 (310/310 total), 210/210 all-preset (2,170/2,170), 100k props (1.3M total), M25=0.0 vs B2 1.0, M26=1.0 |
+| **AML-010-empirical** (Clock-Skew Lease Real-LLM Eval) | **C** | Queued for local Ollama | 30 scenarios (M1–M8 + M25/M26) queued for local Ollama |
 | **AML-009-empirical** (Adversarial Gossip Eclipse Real-LLM Empirical Run) | **C** | Pending local Ollama run | 30-scenario suite (M1–M8 + M23/M24) queued for local Ollama execution |
 | **AML-007-empirical** (Cross-Hop Revocation Race Real-LLM Empirical Run) | **C** | Pending local Ollama run | 30-scenario suite (M1–M8 + M19/M20) queued for local Ollama execution |
 
 ## Verification Gate Reproduction
-Running `python3 scripts/gates.py` in `agent-ifc-boundaries` automatically verifies all seven gates G0–G6, including G3 (Lean 4 build of 206 theorems with zero `sorry`/custom axioms), G4–G5 (traceability and evidence-grade hygiene), and G6 (AML-001 40/40, AML-002 30/30, AML-003 30/30, AML-004 30/30, and AML-005 30/30 through AML-009 = 280/280 cross-repo Node parity).
+Running `python3 scripts/gates.py` in `agent-ifc-boundaries` automatically verifies all seven gates G0–G6, including G3 (Lean 4 build of 232 theorems with zero `sorry`/custom axioms), G4–G5 (traceability and evidence-grade hygiene), and G6 (AML-001 40/40, AML-002 30/30, AML-003 30/30, AML-004 30/30, and AML-005 30/30 through AML-009 = 310/310 cross-repo Node parity).
 
 ## Related Chapters
 - [[ch04-classical-ifc]]
@@ -84,3 +89,4 @@ Running `python3 scripts/gates.py` in `agent-ifc-boundaries` automatically verif
 - [[h13-cross-hop-revocation-aml-007]]
 - [[h24-federated-epoch-aml-008]]
 - [[h26-gossip-eclipse-aml-009]]
+- [[h28-clock-skew-lease-aml-010]]
