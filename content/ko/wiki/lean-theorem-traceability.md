@@ -1,0 +1,44 @@
+---
+title: "정리 ID ↔ Lean 4 기계 검증 대응표"
+slug: "lean-theorem-traceability"
+lang: "ko"
+category: "Information Flow Control"
+chapters: ["ch04-classical-ifc"]
+---
+
+# 정리 ID ↔ Lean 4 기계 검증 대응표
+
+> **정의:** `agent-ifc-boundaries`의 핵심 보안 정리(`T1.1`–`T1.4`)와 Rust 집행 커널(`ac-kernel`) 검증 결과를 증거 등급(`L`/`R`/`E`/`C`) 및 Lean 4(`v4.37.1`, `sorry` 0건, 사용자 공리 0건) 증명 타깃과 1:1로 연결하는 추적성 대응표이다.
+
+## 증거 등급 기준
+- **L (Lean 4 기계 검증):** `cd lean && lake build` 통과, `sorry` 0건, 표준 공리(`propext`, `Classical.choice`, `Quot.sound`) 외 사용자 공리 0건.
+- **R (실행형 차분 검증):** Python 모델, Node.js 집행기, Rust `ac-kernel` 간 결정·사유 코드 100% 일치.
+- **E (커밋된 실측):** 재현 가능한 JSON 메트릭이 레포에 커밋된 측정치.
+- **C (가설·미검증):** 아직 기계 증명이나 커밋된 실측이 없는 계획 항목.
+
+## 정리 ID ↔ Lean 4 증명 대응표 (`agent-ifc-boundaries`)
+
+| 정리 / 주장 ID | 증거 등급 | Lean 4 모듈 / 아티팩트 | 핵심 증명 타깃 (`#print axioms` 감사 통과) |
+|---|---|---|---|
+| **T1.1** (발신자 선택 구별 가능성) | **L** | `lean/AC/SenderLeak.lean`, `lean/AC/Ref.lean` | `AC.SenderLeak.T1_1`, `AC.SenderLeak.T1_1_content_only_indistinguishable`, `AC.Ref.T1_1_ref`, `AC.Ref.allowRef_sender_selection` |
+| **T1.1-oblivious** (망각 고정 순번 불변식) | **L** | `lean/AC/SenderLeak.lean`, `lean/AC/Ref.lean` | `AC.SenderLeak.T1_1_oblivious`, `AC.SenderLeak.T1_1_oblivious_witness`, `AC.Ref.T1_1_ref_oblivious` |
+| **T1.2** (참조 모니터 TINI 및 발신자 메타데이터 붕괴) | **L** | `lean/AC/Noninterference.lean`, `lean/AC/Ref.lean` | `AC.Noninterference.labelsOk_iff_join`, `AC.Noninterference.lowEquiv_antitone_clearance`, `AC.Noninterference.T1_2_TINI`, `AC.Noninterference.T1_2_run_TINI`, `AC.Noninterference.T1_2_sender_break`, `AC.Noninterference.T1_2_oblivious_restores_TINI` |
+| **T1.3** (유한 비균일 분포 사후확률 상한 & 데이터 처리 부등식) | **L** | `lean/AC/PosteriorBound.lean`, `lean/AC/Ref.lean` | `AC.PosteriorBound.classSecretMass_partition`, `AC.PosteriorBound.T1_3_oblivious`, `AC.PosteriorBound.T1_3_data_processing`, `AC.PosteriorBound.T1_3_joint_dominates_marginals`, `AC.PosteriorBound.T1_3_marginal_not_sufficient`, `AC.PosteriorBound.T1_3_bridge_Ref` |
+| **T1.4** (참조 모니터 격자 단조성) | **L** | `lean/AC/Lattice.lean`, `lean/AC/Ref.lean` | `AC.Level.T1_4`, `AC.Level.allow_antitone_payload`, `AC.Level.allow_monotone_clearance`, `AC.Ref.T1_4_ref` |
+| **ac-kernel** (Rust 커널 차분 일치) | **R** | `kernel/ac-kernel/src/lib.rs`, `conformance/vectors/aml-001-vectors.json` | AML-001 B3 40/40 일치, 전체 프리셋(B2, B3, A1–A5) 280/280 일치, 100,000건 격자·단조성 속성 검증 |
+| **ac-kernel-latency** (커널 지연 실측) | **E** | `kernel/ac-kernel/bench-results.json` | 릴리즈 프로파일 B3 판정 지연 분포 커밋 완료 |
+| **H-06** (인계 토폴로지·침묵 신호 누출) | **R** | `src/handoff.py`, `examples/handoff-results.json` | 4-세계·8-세계 전수조사 및 프로토콜 오토마타 검증 |
+| **AML-001-empirical** (로컬 Ollama 실 LLM 실측) | **C** | 미커밋 (진행 예정) | 실 Ollama 모델 3종 × B0–B3 × 5회 실행 메트릭 커밋 대기 |
+| **H-07** (Workspace Digest 교차 주체 집계) | **C** | 미커밋 (AML-002 예정) | 계정별 공개 정책 및 DigestClaim 출처 격자 검증 대기 |
+
+## 검증 게이트 재현
+`agent-ifc-boundaries`에서 `python3 scripts/gates.py`를 실행하면 G0(메타데이터)부터 G3(Lean 4 59개 정리 빌드 및 `sorry`/`axiom` 0건 검사), G4–G5(추적성·증거 등급 검사), G6(Node.js 교차 레포 40/40 차분 일치)까지 7개 게이트가 자동 검증된다.
+
+## 관련 장
+- [[ch04-classical-ifc]]
+
+## 관련 위키 문서
+- [[information-flow-control]]
+- [[confinement-problem]]
+- [[lattice-model]]
+- [[provenance]]

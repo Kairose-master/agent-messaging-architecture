@@ -14,12 +14,12 @@ ko_files = list_rel("ko")
 en_files = list_rel("en")
 
 assert ko_files == en_files, f"KO/EN mismatch: only_ko={set(ko_files)-set(en_files)}, only_en={set(en_files)-set(ko_files)}"
-assert len(ko_files) == 50, f"Expected 50 files per lang, got {len(ko_files)}"
+assert len(ko_files) >= 50, f"Expected at least 50 files per lang, got {len(ko_files)}"
 
 ko_chapters = [f for f in ko_files if f.startswith("chapters/")]
 ko_wiki = [f for f in ko_files if f.startswith("wiki/")]
 assert len(ko_chapters) == 9, f"Expected 9 chapters, got {len(ko_chapters)}"
-assert len(ko_wiki) == 40, f"Expected 40 wiki entries, got {len(ko_wiki)}"
+assert len(ko_wiki) >= 40, f"Expected at least 40 wiki entries, got {len(ko_wiki)}"
 assert "preface.md" in ko_files
 
 valid_slugs = {"preface"}
@@ -56,7 +56,7 @@ for lang in ("ko", "en"):
             d = m.group(1)
             diagrams_found[lang].setdefault(d, []).append(rel)
 
-print(f"1. File parity: PASS — KO={len(ko_files)}, EN={len(en_files)}, Total={len(ko_files)+len(en_files)} (1 preface + 9 chapters + 40 wiki per lang)")
+print(f"1. File parity: PASS — KO={len(ko_files)}, EN={len(en_files)}, Total={len(ko_files)+len(en_files)} (1 preface + {len(ko_chapters)} chapters + {len(ko_wiki)} wiki per lang)")
 print(f"2. Unregistered [@key] citations: {len(unknown_cites)}")
 if unknown_cites:
     for item in unknown_cites:

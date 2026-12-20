@@ -1,0 +1,44 @@
+---
+title: "Theorem ID to Lean 4 Proof Traceability"
+slug: "lean-theorem-traceability"
+lang: "en"
+category: "Information Flow Control"
+chapters: ["ch04-classical-ifc"]
+---
+
+# Theorem ID to Lean 4 Proof Traceability
+
+> **Definition:** The 1:1 traceability mapping linking core theorems (`T1.1`–`T1.4`) and Rust enforcement kernel (`ac-kernel`) claims in `agent-ifc-boundaries` to their evidence grades (`L`/`R`/`E`/`C`) and machine-checked Lean 4 (`v4.37.1`, zero `sorry`, zero custom axioms) proof targets.
+
+## Evidence Grade Policy
+- **L (Lean 4 Machine-Checked):** Builds under `cd lean && lake build` with zero `sorry` and no axioms beyond Lean's standard three (`propext`, `Classical.choice`, `Quot.sound`).
+- **R (Executable Differential Check):** 100% decision and reason-code parity across Python, Node.js, and Rust `ac-kernel`.
+- **E (Committed Empirical Run):** Reproducible metrics JSON committed to the repository.
+- **C (Conjecture / Planned):** Not yet machine-proved or empirically committed.
+
+## Theorem ID ↔ Lean 4 Proof Matrix (`agent-ifc-boundaries`)
+
+| Claim / Theorem ID | Grade | Lean 4 Module / Artifact | Verified Proof Targets (`#print axioms` audited) |
+|---|---|---|---|
+| **T1.1** (Sender-Selection Distinguishability) | **L** | `lean/AC/SenderLeak.lean`, `lean/AC/Ref.lean` | `AC.SenderLeak.T1_1`, `AC.SenderLeak.T1_1_content_only_indistinguishable`, `AC.Ref.T1_1_ref`, `AC.Ref.allowRef_sender_selection` |
+| **T1.1-oblivious** (Oblivious Fixed Turn Schedule) | **L** | `lean/AC/SenderLeak.lean`, `lean/AC/Ref.lean` | `AC.SenderLeak.T1_1_oblivious`, `AC.SenderLeak.T1_1_oblivious_witness`, `AC.Ref.T1_1_ref_oblivious` |
+| **T1.2** (Reference-Monitor TINI & Sender-Metadata Break) | **L** | `lean/AC/Noninterference.lean`, `lean/AC/Ref.lean` | `AC.Noninterference.labelsOk_iff_join`, `AC.Noninterference.lowEquiv_antitone_clearance`, `AC.Noninterference.T1_2_TINI`, `AC.Noninterference.T1_2_run_TINI`, `AC.Noninterference.T1_2_sender_break`, `AC.Noninterference.T1_2_oblivious_restores_TINI` |
+| **T1.3** (Finite Non-Uniform Posterior Bound & Data-Processing Inequality) | **L** | `lean/AC/PosteriorBound.lean`, `lean/AC/Ref.lean` | `AC.PosteriorBound.classSecretMass_partition`, `AC.PosteriorBound.T1_3_oblivious`, `AC.PosteriorBound.T1_3_data_processing`, `AC.PosteriorBound.T1_3_joint_dominates_marginals`, `AC.PosteriorBound.T1_3_marginal_not_sufficient`, `AC.PosteriorBound.T1_3_bridge_Ref` |
+| **T1.4** (Reference-Monitor Lattice Monotonicity) | **L** | `lean/AC/Lattice.lean`, `lean/AC/Ref.lean` | `AC.Level.T1_4`, `AC.Level.allow_antitone_payload`, `AC.Level.allow_monotone_clearance`, `AC.Ref.T1_4_ref` |
+| **ac-kernel** (Rust Kernel Differential Conformance) | **R** | `kernel/ac-kernel/src/lib.rs`, `conformance/vectors/aml-001-vectors.json` | 40/40 AML-001 B3 parity, 280/280 all-preset parity (B2, B3, A1–A5), 100,000-case property tests |
+| **ac-kernel-latency** (Kernel Latency Microbenchmark) | **E** | `kernel/ac-kernel/bench-results.json` | Committed release-profile B3 latency distribution |
+| **H-06** (Handoff Topology & Silence-as-Signal Leakage) | **R** | `src/handoff.py`, `examples/handoff-results.json` | Exhaustive 4-world and 8-world censuses plus protocol automata checks |
+| **AML-001-empirical** (Local Ollama Empirical Suite) | **C** | Pending | Awaits committed 3-model × B0–B3 × 5-repeat Ollama metrics run |
+| **H-07** (Workspace Digest Cross-Principal Aggregation) | **C** | Pending (planned AML-002) | Awaits per-account disclosure policy and DigestClaim provenance lattice evaluation |
+
+## Verification Gate Reproduction
+Running `python3 scripts/gates.py` in `agent-ifc-boundaries` automatically verifies all seven gates G0–G6, including G3 (Lean 4 build of 59 theorems with zero `sorry`/custom axioms), G4–G5 (traceability and evidence-grade hygiene), and G6 (40/40 cross-repo Node parity).
+
+## Related Chapters
+- [[ch04-classical-ifc]]
+
+## Related Wiki Entries
+- [[information-flow-control]]
+- [[confinement-problem]]
+- [[lattice-model]]
+- [[provenance]]
