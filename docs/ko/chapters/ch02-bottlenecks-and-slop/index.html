@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>2장. 협업의 병목과 AI Slop: 정보 왜곡의 연쇄 — 에이전트 메시징 아키텍처</title>
+  <link rel="alternate" hreflang="en" href="https://kairose-master.github.io/agent-messaging-architecture/en/chapters/ch02-bottlenecks-and-slop/">
+  <link rel="alternate" hreflang="ko" href="https://kairose-master.github.io/agent-messaging-architecture/ko/chapters/ch02-bottlenecks-and-slop/">
+  <link rel="alternate" hreflang="x-default" href="https://kairose-master.github.io/agent-messaging-architecture/en/chapters/ch02-bottlenecks-and-slop/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,400&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/agent-messaging-architecture/assets/style.css">
+  <script>(function(){var t=localStorage.getItem("ama.theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-theme","dark");})();</script>
+</head>
+<body data-lang="ko" data-base="/agent-messaging-architecture">
+  <header class="topbar"><div class="topbar-inner">
+    <div class="topbar-left">
+      <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
+      <a class="brand" href="/agent-messaging-architecture/ko/"><span class="brand-title">에이전트 메시징 아키텍처</span></a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="/agent-messaging-architecture/ko/">홈</a>
+        <a href="/agent-messaging-architecture/ko/chapters/ch01-after-orchestration/" class="active">목차</a>
+        <a href="/agent-messaging-architecture/ko/wiki/">위키 (40)</a>
+        <a href="/agent-messaging-architecture/ko/diagrams/">도식 (6)</a>
+        <a href="/agent-messaging-architecture/ko/references/">참고문헌 (56)</a>
+      </nav>
+    </div>
+    <div class="topbar-right">
+      <div class="search-wrap"><input type="search" id="searchInput" class="search-input" placeholder="장·위키·개념 검색..." autocomplete="off" aria-label="Search"><div class="search-results" id="searchResults" hidden></div></div>
+      <button class="theme-btn" id="themeBtn" aria-label="테마 전환" title="테마 전환">◐</button>
+      <div class="lang-switch" role="group" aria-label="Language"><a class="lang-btn" href="/agent-messaging-architecture/en/chapters/ch02-bottlenecks-and-slop/" lang="en">EN</a><span class="lang-sep">|</span><a class="lang-btn active" href="/agent-messaging-architecture/ko/chapters/ch02-bottlenecks-and-slop/" lang="ko">한국어</a></div>
+    </div>
+  </div></header>
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Navigation">
+  <div class="sidebar-section"><div class="sidebar-heading">본문</div><ul class="sidebar-list"><li><a href="/agent-messaging-architecture/ko/preface/">머리말</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch01-after-orchestration/">1장. 오케스트레이션 이후: 단일 주체에서 다중 주체로</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch02-bottlenecks-and-slop/" class="active">2장. 협업의 병목과 AI Slop: 정보 왜곡의 연쇄</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch03-limits-of-inbox-model/">3장. 왜 이메일·인박스 모델로는 부족한가</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch04-classical-ifc/">4장. 고전 정보 흐름 제어의 부활</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch05-ifc-for-llm-agents/">5장. LLM 에이전트에서의 정보 흐름: 인젝션, 격리, 세션 분리</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch06-declassification-and-causal-logs/">6장. 기밀 해제와 감사 가능한 인과 로그</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch07-transport-and-identity/">7장. 전송과 신원: 암호학적 귀속과 루프 방지</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch08-case-study-peersync/">8장. 사례 연구: BotArk PeerSync와 범용 AI 게이트웨이 패턴</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch09-principles-and-open-problems/">9장. 설계 원칙과 미해결 과제</a></li></ul></div>
+  <div class="sidebar-section"><div class="sidebar-heading"><a href="/agent-messaging-architecture/ko/wiki/">위키 개념 (40)</a></div><details class="wiki-cat"><summary>Protocols &amp; Standards (5)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/a2a/">A2A 프로토콜</a></li><li><a href="/agent-messaging-architecture/ko/wiki/anp/">에이전트 네트워크 프로토콜</a></li><li><a href="/agent-messaging-architecture/ko/wiki/didcomm/">DIDComm</a></li><li><a href="/agent-messaging-architecture/ko/wiki/fipa-acl-kqml/">FIPA ACL과 KQML</a></li><li><a href="/agent-messaging-architecture/ko/wiki/mcp/">모델 컨텍스트 프로토콜</a></li></ul></details><details class="wiki-cat"><summary>Core Paradigm (2)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/agentic-messaging/">에이전틱 메시징</a></li><li><a href="/agent-messaging-architecture/ko/wiki/single-principal-orchestration/">단일 주체 오케스트레이션</a></li></ul></details><details class="wiki-cat"><summary>Collaboration &amp; Distortion (3)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/ai-slop/">AI 슬롭</a></li><li><a href="/agent-messaging-architecture/ko/wiki/conways-law/">콘웨이의 법칙</a></li><li><a href="/agent-messaging-architecture/ko/wiki/model-collapse/">모델 붕괴</a></li></ul></details><details class="wiki-cat"><summary>Information Flow Control (10)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/asbestos-histar-flume/">Asbestos·HiStar·Flume</a></li><li><a href="/agent-messaging-architecture/ko/wiki/bell-lapadula/">벨-라파둘라 모델</a></li><li><a href="/agent-messaging-architecture/ko/wiki/biba/">비바 무결성 모델</a></li><li><a href="/agent-messaging-architecture/ko/wiki/confinement-problem/">봉쇄 문제</a></li><li><a href="/agent-messaging-architecture/ko/wiki/decentralized-label-model/">분산 레이블 모델</a></li><li><a href="/agent-messaging-architecture/ko/wiki/difc/">분산 정보 흐름 제어</a></li><li><a href="/agent-messaging-architecture/ko/wiki/information-flow-control/">정보 흐름 제어</a></li><li><a href="/agent-messaging-architecture/ko/wiki/lattice-model/">격자 모델</a></li><li><a href="/agent-messaging-architecture/ko/wiki/star-property/">★-속성 (No Write Down)</a></li><li><a href="/agent-messaging-architecture/ko/wiki/taint-tracking/">오염 추적</a></li></ul></details><details class="wiki-cat"><summary>Transport &amp; Identity (7)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/bot-cert/">봇 인증서 (BotCert)</a></li><li><a href="/agent-messaging-architecture/ko/wiki/bot-loop-prevention/">봇 루프(핑퐁) 방지</a></li><li><a href="/agent-messaging-architecture/ko/wiki/cryptographic-attribution/">암호학적 신원 귀속</a></li><li><a href="/agent-messaging-architecture/ko/wiki/double-ratchet/">더블 래칫</a></li><li><a href="/agent-messaging-architecture/ko/wiki/mls/">MLS</a></li><li><a href="/agent-messaging-architecture/ko/wiki/noise-xx/">Noise XX 핸드셰이크</a></li><li><a href="/agent-messaging-architecture/ko/wiki/owner-signed-roster/">소유자 서명 로스터</a></li></ul></details><details class="wiki-cat"><summary>Case Study (1)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/botark-peersync/">BotArk PeerSync</a></li></ul></details><details class="wiki-cat"><summary>Agent Security (5)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/camel/">CaMeL</a></li><li><a href="/agent-messaging-architecture/ko/wiki/dual-llm-pattern/">이중 LLM 패턴</a></li><li><a href="/agent-messaging-architecture/ko/wiki/fides/">FIDES</a></li><li><a href="/agent-messaging-architecture/ko/wiki/indirect-prompt-injection/">간접 프롬프트 인젝션</a></li><li><a href="/agent-messaging-architecture/ko/wiki/read-write-session-separation/">읽기·쓰기 세션 분리</a></li></ul></details><details class="wiki-cat"><summary>Declassification &amp; Audit (6)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/causal-log/">감사 가능한 인과 로그</a></li><li><a href="/agent-messaging-architecture/ko/wiki/declassification/">기밀 해제</a></li><li><a href="/agent-messaging-architecture/ko/wiki/owner-approval-gate/">소유자 승인 게이트</a></li><li><a href="/agent-messaging-architecture/ko/wiki/peer-room-isolation/">피어 방 격리</a></li><li><a href="/agent-messaging-architecture/ko/wiki/provenance/">출처 추적</a></li><li><a href="/agent-messaging-architecture/ko/wiki/t2-approval-gate/">T2 승인 게이트</a></li></ul></details><details class="wiki-cat"><summary>Messaging Models (1)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/inbox-model/">인박스 모델</a></li></ul></details></div>
+  <div class="sidebar-section"><div class="sidebar-heading">부속</div><ul class="sidebar-list"><li><a href="/agent-messaging-architecture/ko/diagrams/">도식 (6)</a></li><li><a href="/agent-messaging-architecture/ko/references/">참고문헌 (56)</a></li></ul></div>
+</aside>
+    <main class="content" id="mainContent">
+      <article class="prose"><h1 id="2장-협업의-병목과-ai-slop-정보-왜곡의-연쇄">2장. 협업의 병목과 AI Slop: 정보 왜곡의 연쇄</h1>
+<p>코딩, 문서 초안 작성, 조사 정리 같은 개인 단위 생산 속도는 생성형 모델의 도입으로 크게 빨라졌다. 그런데도 팀과 조직의 납기나 의사결정 속도는 그에 비례해 빨라지지 않았다. 이유는 단순하다. <strong>협업의 마지막 병목은 여전히 사람과 사람 사이의 구두·채팅 맥락 동기화에 남아 있기 때문이다.</strong> &quot;그 API 스펙은 왜 그렇게 바꿨지?&quot;, &quot;지난 회의의 예외 조건이 이번 PR에 반영됐나?&quot;를 확인하는 비용은 거의 줄지 않았다.</p>
+<p>더 심각한 문제는 지금의 &#x27;한 명이 혼자 AI로 만들어 다른 사람에게 던지는&#x27; 작업 구조가 조직의 신호 대 잡음비(SNR)를 구조적으로 악화시킨다는 점이다. 이 장은 조직 통신 이론, 이메일 과부하 연구, <a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/ai-slop/">AI 슬롭</a> 논의, <a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/model-collapse/">모델 붕괴</a> 문헌, 멀티에이전트 실패 연구를 종합해 정보 왜곡 연쇄가 어떻게 발생하는지 분석한다.</p>
+<h2 id="21-커뮤니케이션-경로와-조직-구조">2.1 커뮤니케이션 경로와 조직 구조</h2>
+<p>소프트웨어 공학에서 협업 병목은 오래된 주제다. Brooks(<sup class="cite"><a href="#fn-brooks1975" title="The Mythical Man-Month: Essays on Software Engineering">[1]</a></sup>)는 인원을 투입할수록 작업 분할로 얻는 이득보다 구성원 간 의사소통 경로의 증가(<span class="math-inline">n(n-1)/2</span>)와 상호 교육 비용이 더 빠르게 커진다는 점을 보였다. Conway(<sup class="cite"><a href="#fn-conway1968" title="How Do Committees Invent?">[2]</a></sup>)는 한 걸음 더 나아가 조직의 통신 구조가 설계 산출물의 모듈 경계에 동형(homomorphic)으로 투영된다고 논증했다(<a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/conways-law/">콘웨이의 법칙</a>).</p>
+<p>이 두 고전은 AI 시대에도 유효하다. 다만 변수가 하나 바뀌었다. 예전에는 <strong>초안 생성 비용</strong> 자체가 높았기 때문에, 한 사람이 문서를 쓰거나 코드를 작성하는 데 걸리는 시간이 통신 비용을 어느 정도 가려 주었다. 생성 비용이 급락하자 숨어 있던 동기화 비용이 전체 리드타임의 지배적 항(dominant term)으로 떠올랐다.</p>
+<h2 id="22-분산-팀의-공유-지식과-조정-비용">2.2 분산 팀의 공유 지식과 조정 비용</h2>
+<p>지리적·시간적으로 분산된 팀에서는 공유 맥락의 부재가 더욱 도드라진다. Espinosa 등(<sup class="cite"><a href="#fn-espinosa2007" title="Team Knowledge and Coordination in Geographically Distributed Software Development">[3]</a></sup>)은 분산 소프트웨어 개발 팀에 대한 실증 연구에서 팀 지식(team knowledge)과 업무 친숙도가 조정 성능에 핵심적인 역할을 하며, 비공식적·실시간 맥락 공유가 끊길수록 조정 비용이 급증함을 보였다.</p>
+<p>개인의 로컬 에이전트는 역설적으로 이 단절을 심화시킬 수 있다. 개발자 A의 에이전트는 A의 로컬 브랜치, 실험 로그, 미완성 메모를 모두 알고 있지만, 개발자 B의 에이전트는 B의 컨텍스트만 안다. 두 에이전트가 서로 직접 검증하지 못하고 사람이 중간에서 구두 요약이나 메신저 메시지로 다리를 놓는 한, 분산 팀의 지식 단절은 그대로 남는다.</p>
+<h2 id="23-이메일비동기-커뮤니케이션의-과부하">2.3 이메일·비동기 커뮤니케이션의 과부하</h2>
+<p>사람 간 동기화를 비동기 메시지로 떠넘겼을 때 벌어지는 일은 이미 이메일 연구에서 충분히 관찰되었다. Whittaker와 Sidner(<sup class="cite"><a href="#fn-whittaker1996" title="Email overload: exploring personal information management of email">[4]</a></sup>)는 이메일이 단순 통신 수단을 넘어 작업 관리·아카이브·협업 도구로 과적재되면서 발생하는 <strong>이메일 과부하(email overload)</strong>를 분석했다. Dabbish와 Kraut(<sup class="cite"><a href="#fn-dabbish2006" title="Email overload at work: An analysis of factors associated with email strain">[5]</a></sup>)는 수신량과 관리 전략이 업무 스트레스와 직결됨을 실증했고, Kooti 등(<sup class="cite"><a href="#fn-kooti2015" title="Evolution of Conversations in the Age of Email Overload">[6]</a></sup>)은 과부하가 심해질수록 응답이 짧아지고 대화의 깊이가 얕아지는 현상을 대규모 데이터로 확인했다.</p>
+<p>이메일 과부하의 본질은 <strong>발신 비용과 수신·검토 비용의 비대칭</strong>이다. 보내는 쪽은 참조(CC) 한 줄을 추가하는 데 1초가 들지만, 받는 쪽은 맥락을 복원하고 의사결정 여부를 판단하는 데 수 분을 쓴다. 생성형 AI는 이 비대칭을 극단으로 밀어붙인다.</p>
+<h2 id="24-ai-slop의-개념과-비용-비대칭">2.4 AI Slop의 개념과 비용 비대칭</h2>
+<p>Kommers 등(<sup class="cite"><a href="#fn-kommers2026" title="Why Slop Matters">[7]</a></sup>)은 <em>Why Slop Matters</em>에서 <a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/ai-slop/">AI 슬롭</a>을 단순한 저품질 텍스트가 아니라, 생성 비용이 0에 수렴하면서 대량 생산되어 수용자의 주의와 검증 역량을 압도하는 구조적 현상으로 분석한다.</p>
+<p>협업 환경에서 이를 수식으로 표현하면 명확하다. 발신자가 초안을 생성하는 비용을 <span class="math-inline">C<sub><span class="m-txt">gen</span></sub></span>, 수신자가 그 문서의 사실 여부·제약 조건·원본 근거를 검증하는 비용을 <span class="math-inline">C<sub><span class="m-txt">verify</span></sub></span>라 하자.</p>
+<div class="math-block">C<sub><span class="m-txt">gen</span></sub> → 0, &emsp; C<sub><span class="m-txt">verify</span></sub> ≫ C<sub><span class="m-txt">gen</span></sub></div>
+<p>&#x27;한 사람이 AI와 작업해 장문의 보고서·요약·스펙 문서를 만들어 팀 채널에 던지는&#x27; 구조에서는 <span class="math-inline">C<sub><span class="m-txt">gen</span></sub></span>이 거의 공짜가 된다. 발신자는 30초 만에 5페이지짜리 문서를 만들어 공유한다. 그러나 수신자 <span class="math-inline">m</span>명은 각각 그 문서에 빠진 전제 조건이나 환각이 없는지 확인해야 하므로, 조직 전체가 부담하는 총 검증 비용은 <span class="math-inline">m · C<sub><span class="m-txt">verify</span></sub></span>로 폭증한다. 결국 수신자는 원문을 꼼꼼히 읽지 않고 <strong>다시 자기 AI에게 요약을 시킨다.</strong> 이 지점에서 정보 왜곡의 연쇄가 시작된다.</p>
+<h2 id="25-재귀적-생성과-모델-붕괴-그리고-반론">2.5 재귀적 생성과 모델 붕괴 — 그리고 반론</h2>
+<p>AI가 만든 출력을 다시 AI가 입력으로 소비하는 구조가 반복될 때 어떤 일이 벌어지는지 살펴보기 위해, 학습 단계의 연구인 <a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/model-collapse/">모델 붕괴(model collapse)</a>를 참고할 수 있다. Shumailov 등(<sup class="cite"><a href="#fn-shumailov2023" title="The Curse of Recursion: Training on Generated Data Makes Models Forget">[8]</a></sup>, <sup class="cite"><a href="#fn-shumailov2024" title="AI models collapse when trained on recursively generated data">[9]</a></sup>)은 생성 모델이 이전 세대 모델이 만든 합성 데이터로 재귀적으로 학습될 때 분포의 꼬리(tail) 정보가 먼저 소실되고 출력 다양성이 붕괴함을 보였다.</p>
+<p>다만 여기서 <strong>엄격한 구분</strong>이 필요하다. Gerstgrasser 등(<sup class="cite"><a href="#fn-gerstgrasser2024" title="Is Model Collapse Inevitable? Breaking the Curse of Recursion by Accumulating Real and Synthetic Data">[10]</a></sup>)은 합성 데이터가 기존 실제 데이터를 <strong>대체(replace)</strong>할 때 모델 붕괴가 일어나며, 실제 데이터와 합성 데이터를 <strong>누적(accumulate)</strong>하면 붕괴가 필연적이지 않음을 반론으로 제시했다. 또한 모델 붕괴는 <em>가중치 학습(training)</em> 단계의 현상이지, <em>추론 시점(inference-time)</em>의 조직 내 문서 전달과 물리적으로 동일한 메커니즘은 아니다.</p>
+<p>따라서 이 책은 모델 붕괴를 조직 내 정보 왜곡의 <strong>구조적 유비(analogy)</strong>로만 사용한다. 조직에서 원본 근거(코드, 테스트 로그, 의사결정 원문)가 <strong>대체</strong>되고 AI 요약본만 다음 사람의 입력으로 넘어갈 때, 드물지만 결정적인 예외 조건—즉 분포의 꼬리에 해당하는 제약 조건—이 가장 먼저 탈락한다는 점에서 동일한 정보 손실 역학이 작동한다.</p>
+<h2 id="26-멀티에이전트-실패-모드와-조작된-지식의-확산">2.6 멀티에이전트 실패 모드와 조작된 지식의 확산</h2>
+<p>추론 시점의 멀티에이전트 상호작용에서도 정보 왜곡과 전파 문제는 실증적으로 확인된다.</p>
+<ul><li><strong>명세·정렬 실패:</strong> Cemri 등(<sup class="cite"><a href="#fn-cemri2025" title="Why Do Multi-Agent LLM Systems Fail?">[11]</a></sup>)의 MAST 분류에 따르면, 멀티에이전트 LLM 시스템은 작업 명세가 전달 과정에서 흐려지거나, 에이전트가 서로의 상태를 잘못 가정하거나, 검증 단계를 건너뛰는 방식으로 빈번히 실패한다.</li><li><strong>조작된 지식의 홍수 확산:</strong> Ju 등(<sup class="cite"><a href="#fn-ju2026" title="Flooding Spread of Manipulated Knowledge in LLM-Based Multi-Agent Communities">[12]</a></sup>)은 LLM 기반 멀티에이전트 커뮤니티에서 조작되거나 잘못된 지식이 에이전트 간 대화를 통해 빠르게 확산될 수 있음을 보였다. 검증 경계와 출처 추적 없이 자연어 메시지만 주고받는 커뮤니티는 잘못된 전제를 증폭하는 반향실이 되기 쉽다.</li></ul>
+<h2 id="27-요약본-회귀-abc로-넘어가며-사라지는-제약-조건">2.7 요약본 회귀: A→B→C로 넘어가며 사라지는 제약 조건</h2>
+<p>조직 협업에서 벌어지는 왜곡 연쇄를 단계별로 추적해 보자.</p>
+<div class="table-wrap"><table><thead><tr><th>단계</th><th>행위</th><th>보존되는 것</th><th>탈락하기 쉬운 것</th></tr></thead><tbody><tr><td>원본 (<span class="math-inline">S<sub>0</sub></span>)</td><td>A의 로컬 작업·코드·테스트·회의 맥락</td><td>구체적 예외 조건, 실패 사례, 버전 제약</td><td>—</td></tr><tr><td>1차 전달 (<span class="math-inline">S<sub>1</sub></span>)</td><td>A가 자기 AI로 요약해 B에게 공유</td><td>핵심 결론, 매끄러운 서사</td><td>경계 조건, 미확정 가정, 원 출처 링크</td></tr><tr><td>2차 해석 (<span class="math-inline">S<sub>2</sub></span>)</td><td>B가 자기 AI로 <span class="math-inline">S<sub>1</sub></span>을 요약·재해석</td><td>B의 관점에 맞춘 액션 아이템</td><td>A가 암묵적으로 전제한 제약, 반례</td></tr><tr><td>3차 전달 (<span class="math-inline">S<sub>3</sub></span>)</td><td>B가 결과를 C에게 전달</td><td>일반화된 지침</td><td>원 의사결정의 근거와 철회 조건</td></tr></tbody></table></div>
+<figure class="diagram-figure" id="diagram-d2"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 424" role="img" aria-label="D2. AI Slop 정보 왜곡 연쇄 (요약본 회귀) vs 살아 있는 맥락 검증" class="arch-svg">
+
+  <style>
+    .bg { fill: var(--svg-bg, #FAF8F4); }
+    .panel { fill: var(--svg-panel, #FFFFFF); stroke: var(--svg-border, #D6D0C4); stroke-width: 1.5; }
+    .panel-dashed { fill: var(--svg-panel-alt, #F4F1EA); stroke: var(--svg-border-strong, #9B9488); stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .box-blue { fill: var(--svg-blue-bg, #EFF6FF); stroke: var(--svg-blue, #1D4ED8); stroke-width: 1.6; }
+    .box-amber { fill: var(--svg-amber-bg, #FFFBEB); stroke: var(--svg-amber, #B45309); stroke-width: 1.6; }
+    .box-red { fill: var(--svg-red-bg, #FEF2F2); stroke: var(--svg-red, #B91C1C); stroke-width: 1.6; }
+    .box-green { fill: var(--svg-green-bg, #ECFDF5); stroke: var(--svg-green, #047857); stroke-width: 1.6; }
+    .box-slate { fill: var(--svg-slate-bg, #F1F5F9); stroke: var(--svg-slate, #475569); stroke-width: 1.5; }
+    .title { font: 700 16px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .subtitle { font: 600 13.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .label { font: 600 12.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .small { font: 400 11.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-muted, #4B5563); }
+    .mono { font: 600 11.5px 'JetBrains Mono', ui-monospace, monospace; fill: var(--svg-text, #161B26); }
+    .badge-blue { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-blue, #1D4ED8); }
+    .badge-amber { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-amber, #B45309); }
+    .badge-red { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-red, #B91C1C); }
+    .badge-green { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-green, #047857); }
+    .arrow { stroke: var(--svg-stroke, #334155); stroke-width: 1.8; fill: none; }
+    .arrow-blue { stroke: var(--svg-blue, #1D4ED8); stroke-width: 1.8; fill: none; }
+    .arrow-amber { stroke: var(--svg-amber, #B45309); stroke-width: 1.8; fill: none; }
+    .arrow-red { stroke: var(--svg-red, #B91C1C); stroke-width: 2; fill: none; stroke-dasharray: 5 3; }
+    .arrow-green { stroke: var(--svg-green, #047857); stroke-width: 2; fill: none; }
+  </style>
+  <defs>
+    <marker id="m-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-stroke, #334155)"/>
+    </marker>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-blue, #1D4ED8)"/>
+    </marker>
+    <marker id="m-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-amber, #B45309)"/>
+    </marker>
+    <marker id="m-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-red, #B91C1C)"/>
+    </marker>
+    <marker id="m-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-green, #047857)"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="920" height="424" rx="10"/>
+
+  <text x="30" y="34" class="title">D2. AI Slop 정보 왜곡 연쇄 (요약본 회귀) vs 살아 있는 맥락 검증</text>
+  <rect x="30" y="54" width="860" height="202" rx="8" class="panel"/>
+  <text x="50" y="79" class="badge-red">요약본 회귀 (Summary Regression) — 생성 비용 C_gen → 0, 검토 비용 m·C_verify 폭증</text>
+
+  <rect x="50" y="96" width="180" height="74" rx="6" class="box-blue"/>
+  <text x="140" y="124" text-anchor="middle" class="label">원본 S₀ (A 로컬)</text>
+  <text x="140" y="146" text-anchor="middle" class="small">코드 · 예외 조건 · 제약</text>
+
+  <line x1="230" y1="133" x2="264" y2="133" class="arrow-amber" marker-end="url(#m-amber)"/>
+
+  <rect x="266" y="96" width="180" height="74" rx="6" class="box-amber"/>
+  <text x="356" y="124" text-anchor="middle" class="label">1차 요약 S₁</text>
+  <text x="356" y="146" text-anchor="middle" class="small">경계 조건 탈락</text>
+
+  <line x1="446" y1="133" x2="480" y2="133" class="arrow-amber" marker-end="url(#m-amber)"/>
+
+  <rect x="482" y="96" width="180" height="74" rx="6" class="box-red"/>
+  <text x="572" y="124" text-anchor="middle" class="label">2차 재해석 S₂</text>
+  <text x="572" y="146" text-anchor="middle" class="small">반례 · 가정 소실</text>
+
+  <line x1="662" y1="133" x2="696" y2="133" class="arrow-red" marker-end="url(#m-red)"/>
+
+  <rect x="698" y="96" width="172" height="74" rx="6" class="box-red"/>
+  <text x="784" y="124" text-anchor="middle" class="label">3차 전달 S₃ (C)</text>
+  <text x="784" y="146" text-anchor="middle" class="small">그럴듯한 저신호 문서</text>
+
+  <!-- SNR bar -->
+  <rect x="50" y="186" width="820" height="10" rx="5" fill="#E5E7EB"/>
+  <rect x="50" y="186" width="190" height="10" rx="5" fill="#1D4ED8"/>
+  <rect x="240" y="186" width="200" height="10" fill="#D97706"/>
+  <rect x="440" y="186" width="430" height="10" rx="5" fill="#DC2626"/>
+  <text x="50" y="216" class="small">신호 대 잡음비(SNR) &amp; 꼬리 제약 보존율 급락</text>
+  <text x="50" y="238" class="small">* 참고: 모델 붕괴(Shumailov et al. 2024)는 학습 시점 현상이며, 여기서는 '원본 대체 vs 누적'(Gerstgrasser et al. 2024)의 구조적 유비로만 사용</text>
+
+  <!-- Bottom remedy -->
+  <rect x="30" y="274" width="860" height="130" rx="8" class="box-green"/>
+  <text x="50" y="300" class="badge-green">에이전틱 메시징 대안 — 원본 근거 누적 + 에이전트 간 직접 교차 검증</text>
+
+  <rect x="55" y="318" width="275" height="62" rx="6" class="panel"/>
+  <text x="192" y="354" text-anchor="middle" class="label">A의 로컬 에이전트 (원본 근거 유지)</text>
+
+  <line x1="332" y1="349" x2="588" y2="349" class="arrow-green" marker-start="url(#m-green)" marker-end="url(#m-green)"/>
+  <rect x="366" y="324" width="188" height="24" rx="4" class="panel"/>
+  <text x="460" y="340" text-anchor="middle" class="small">출처 해시 + 제약 조건 직접 확인</text>
+
+  <rect x="590" y="318" width="275" height="62" rx="6" class="panel"/>
+  <text x="727" y="354" text-anchor="middle" class="label">B의 로컬 에이전트 (질의·검증)</text>
+
+</svg>
+<figcaption>D2. AI Slop 정보 왜곡 연쇄와 살아 있는 맥락 검증</figcaption></figure>
+<p>이 연쇄를 <strong>요약본 회귀(summary regression)</strong>라 부르자. 각 단계의 AI는 텍스트를 더 읽기 좋게 압축하는 과정에서 &quot;드물게 발생하는 예외&quot;와 &quot;조건부 단서&quot;를 우선적으로 깎아낸다. 결과적으로 C가 받는 문서는 문장만 보면 그럴듯하지만, 실제 시스템을 깨뜨리는 핵심 제약이 빠져 있다.</p>
+<p>이 문제를 푸는 방향은 두 가지다. 하나는 Gerstgrasser 등(<sup class="cite"><a href="#fn-gerstgrasser2024" title="Is Model Collapse Inevitable? Breaking the Curse of Recursion by Accumulating Real and Synthetic Data">[10]</a></sup>)의 누적 조건이 시사하듯 요약본이 <strong>원본 근거를 대체하지 못하게</strong> 출처와 원문을 유지하는 것이고, 다른 하나는 A가 정적 요약본을 던지는 대신 <strong>A의 에이전트와 B의 에이전트가 살아 있는 로컬 맥락 위에서 직접 질의·검증</strong>하게 만드는 것이다. 그런데 왜 이 통신을 기존의 이메일이나 인박스로 처리하면 안 되는가? <a class="chapter-link" href="/agent-messaging-architecture/ko/chapters/ch03-limits-of-inbox-model/">3장</a>에서 그 구조적 한계를 따진다.</p><section class="page-footnotes" aria-label="이 페이지의 참고문헌"><h2>이 페이지의 참고문헌</h2><ol><li id="fn-brooks1975"><span class="fn-num">[1]</span> <strong>The Mythical Man-Month: Essays on Software Engineering</strong> — Frederick P. Brooks Jr. (1975). <em>Addison-Wesley</em>. <a href="/agent-messaging-architecture/ko/references/#ref-brooks1975">[ref]</a> <a href="https://openalex.org/W2123586642" target="_blank" rel="noopener">↗</a></li><li id="fn-conway1968"><span class="fn-num">[2]</span> <strong>How Do Committees Invent?</strong> — Melvin E. Conway (1968). <em>Datamation (1968년 4월; 저자 공개 PDF 각 페이지 하단에 &quot;April 1968&quot; 표기 확인)</em>. <a href="/agent-messaging-architecture/ko/references/#ref-conway1968">[ref]</a> <a href="https://www.melconway.com/Home/pdf/committees.pdf" target="_blank" rel="noopener">↗</a></li><li id="fn-espinosa2007"><span class="fn-num">[3]</span> <strong>Team Knowledge and Coordination in Geographically Distributed Software Development</strong> — J. Alberto Espinosa, Sandra A. Slaughter, Robert E. Kraut, James D. Herbsleb (2007). <em>Journal of Management Information Systems 24(1): 135–169</em>. <a href="/agent-messaging-architecture/ko/references/#ref-espinosa2007">[ref]</a> <a href="https://doi.org/10.2753/MIS0742-1222240104" target="_blank" rel="noopener">↗</a></li><li id="fn-whittaker1996"><span class="fn-num">[4]</span> <strong>Email overload: exploring personal information management of email</strong> — Steve Whittaker, Candace Sidner (1996). <em>CHI 1996</em>. <a href="/agent-messaging-architecture/ko/references/#ref-whittaker1996">[ref]</a> <a href="https://doi.org/10.1145/238386.238530" target="_blank" rel="noopener">↗</a></li><li id="fn-dabbish2006"><span class="fn-num">[5]</span> <strong>Email overload at work: An analysis of factors associated with email strain</strong> — Laura A. Dabbish, Robert E. Kraut (2006). <em>CSCW 2006</em>. <a href="/agent-messaging-architecture/ko/references/#ref-dabbish2006">[ref]</a> <a href="https://doi.org/10.1145/1180875.1180941" target="_blank" rel="noopener">↗</a></li><li id="fn-kooti2015"><span class="fn-num">[6]</span> <strong>Evolution of Conversations in the Age of Email Overload</strong> — Farshad Kooti, Luca Maria Aiello, Mihajlo Grbovic, Kristina Lerman et al. (2015). <em>arXiv</em>. <a href="/agent-messaging-architecture/ko/references/#ref-kooti2015">[ref]</a> <a href="https://arxiv.org/abs/1504.00704" target="_blank" rel="noopener">↗</a></li><li id="fn-kommers2026"><span class="fn-num">[7]</span> <strong>Why Slop Matters</strong> — Cody Kommers, Eamon Duede, Julia Gordon, Ari Holtzman et al. (2026). <em>ACM AI Letters 1(1)</em>. <a href="/agent-messaging-architecture/ko/references/#ref-kommers2026">[ref]</a> <a href="https://arxiv.org/abs/2601.06060" target="_blank" rel="noopener">↗</a></li><li id="fn-shumailov2023"><span class="fn-num">[8]</span> <strong>The Curse of Recursion: Training on Generated Data Makes Models Forget</strong> — Ilia Shumailov, Zakhar Shumaylov, Yiren Zhao, Yarin Gal et al. (2023). <em>arXiv</em>. <a href="/agent-messaging-architecture/ko/references/#ref-shumailov2023">[ref]</a> <a href="https://arxiv.org/abs/2305.17493" target="_blank" rel="noopener">↗</a></li><li id="fn-shumailov2024"><span class="fn-num">[9]</span> <strong>AI models collapse when trained on recursively generated data</strong> — Ilia Shumailov, Zakhar Shumaylov, Yiren Zhao, Nicolas Papernot et al. (2024). <em>Nature 631(8022): 755–759</em>. <a href="/agent-messaging-architecture/ko/references/#ref-shumailov2024">[ref]</a> <a href="https://doi.org/10.1038/s41586-024-07566-y" target="_blank" rel="noopener">↗</a></li><li id="fn-gerstgrasser2024"><span class="fn-num">[10]</span> <strong>Is Model Collapse Inevitable? Breaking the Curse of Recursion by Accumulating Real and Synthetic Data</strong> — Matthias Gerstgrasser, Rylan Schaeffer, Apratim Dey, Rafael Rafailov et al. (2024). <em>arXiv</em>. <a href="/agent-messaging-architecture/ko/references/#ref-gerstgrasser2024">[ref]</a> <a href="https://arxiv.org/abs/2404.01413" target="_blank" rel="noopener">↗</a></li><li id="fn-cemri2025"><span class="fn-num">[11]</span> <strong>Why Do Multi-Agent LLM Systems Fail?</strong> — Mert Cemri, Melissa Z. Pan, Shuyi Yang, Lakshya A. Agrawal et al. (2025). <em>NeurIPS 2025 Datasets and Benchmarks Track (MAST)</em>. <a href="/agent-messaging-architecture/ko/references/#ref-cemri2025">[ref]</a> <a href="https://arxiv.org/abs/2503.13657" target="_blank" rel="noopener">↗</a></li><li id="fn-ju2026"><span class="fn-num">[12]</span> <strong>Flooding Spread of Manipulated Knowledge in LLM-Based Multi-Agent Communities</strong> — Tianjie Ju, Yiting Wang, Xinbei Ma, Pengzhou Cheng et al. (2026). <em>Science China Information Sciences 69(7), 172103</em>. <a href="/agent-messaging-architecture/ko/references/#ref-ju2026">[ref]</a> <a href="https://arxiv.org/abs/2407.07791" target="_blank" rel="noopener">↗</a></li></ol><p class="fn-all"><a href="/agent-messaging-architecture/ko/references/">전체 참고문헌 보기 →</a></p></section></article>
+      <nav class="pager" aria-label="Chapter navigation"><a class="pager-link prev" href="/agent-messaging-architecture/ko/chapters/ch01-after-orchestration/"><span class="pager-dir">← 이전</span><span class="pager-title">1장. 오케스트레이션 이후: 단일 주체에서 다중 주체로</span></a><a class="pager-link next" href="/agent-messaging-architecture/ko/chapters/ch03-limits-of-inbox-model/"><span class="pager-dir">다음 →</span><span class="pager-title">3장. 왜 이메일·인박스 모델로는 부족한가</span></a></nav>
+      <footer class="site-footer"><span>Agent Messaging Architecture · 『에이전트 메시징 아키텍처』</span><span>56 Verified Primary Sources · Bilingual Wiki Edition</span></footer>
+    </main>
+    <aside class="toc-rail" aria-label="이 페이지 목차"><div class="toc-title">이 페이지 목차</div><ul><li class="toc-l2"><a href="#21-커뮤니케이션-경로와-조직-구조">2.1 커뮤니케이션 경로와 조직 구조</a></li><li class="toc-l2"><a href="#22-분산-팀의-공유-지식과-조정-비용">2.2 분산 팀의 공유 지식과 조정 비용</a></li><li class="toc-l2"><a href="#23-이메일비동기-커뮤니케이션의-과부하">2.3 이메일·비동기 커뮤니케이션의 과부하</a></li><li class="toc-l2"><a href="#24-ai-slop의-개념과-비용-비대칭">2.4 AI Slop의 개념과 비용 비대칭</a></li><li class="toc-l2"><a href="#25-재귀적-생성과-모델-붕괴-그리고-반론">2.5 재귀적 생성과 모델 붕괴 — 그리고 반론</a></li><li class="toc-l2"><a href="#26-멀티에이전트-실패-모드와-조작된-지식의-확산">2.6 멀티에이전트 실패 모드와 조작된 지식의 확산</a></li><li class="toc-l2"><a href="#27-요약본-회귀-abc로-넘어가며-사라지는-제약-조건">2.7 요약본 회귀: A→B→C로 넘어가며 사라지는 제약 조건</a></li></ul></aside>
+  </div>
+  <script src="/agent-messaging-architecture/assets/app.js" defer></script>
+</body></html>

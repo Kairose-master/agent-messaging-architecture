@@ -1,0 +1,641 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Architecture Diagrams (D1–D6) — Agent Messaging Architecture</title>
+  <link rel="alternate" hreflang="en" href="https://kairose-master.github.io/agent-messaging-architecture/en/diagrams/">
+  <link rel="alternate" hreflang="ko" href="https://kairose-master.github.io/agent-messaging-architecture/ko/diagrams/">
+  <link rel="alternate" hreflang="x-default" href="https://kairose-master.github.io/agent-messaging-architecture/en/diagrams/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,400&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/agent-messaging-architecture/assets/style.css">
+  <script>(function(){var t=localStorage.getItem("ama.theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-theme","dark");})();</script>
+</head>
+<body data-lang="en" data-base="/agent-messaging-architecture">
+  <header class="topbar"><div class="topbar-inner">
+    <div class="topbar-left">
+      <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
+      <a class="brand" href="/agent-messaging-architecture/en/"><span class="brand-title">Agent Messaging Architecture</span></a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="/agent-messaging-architecture/en/">Home</a>
+        <a href="/agent-messaging-architecture/en/chapters/ch01-after-orchestration/">Chapters</a>
+        <a href="/agent-messaging-architecture/en/wiki/">Wiki (40)</a>
+        <a href="/agent-messaging-architecture/en/diagrams/" class="active">Diagrams (6)</a>
+        <a href="/agent-messaging-architecture/en/references/">References (56)</a>
+      </nav>
+    </div>
+    <div class="topbar-right">
+      <div class="search-wrap"><input type="search" id="searchInput" class="search-input" placeholder="Search chapters &amp; wiki..." autocomplete="off" aria-label="Search"><div class="search-results" id="searchResults" hidden></div></div>
+      <button class="theme-btn" id="themeBtn" aria-label="Toggle theme" title="Toggle theme">◐</button>
+      <div class="lang-switch" role="group" aria-label="Language"><a class="lang-btn active" href="/agent-messaging-architecture/en/diagrams/" lang="en">EN</a><span class="lang-sep">|</span><a class="lang-btn" href="/agent-messaging-architecture/ko/diagrams/" lang="ko">한국어</a></div>
+    </div>
+  </div></header>
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Navigation">
+  <div class="sidebar-section"><div class="sidebar-heading">Monograph</div><ul class="sidebar-list"><li><a href="/agent-messaging-architecture/en/preface/">Preface</a></li><li><a href="/agent-messaging-architecture/en/chapters/ch01-after-orchestration/">Chapter 1. After Orchestration: From Single-Principal to Multi-Principal Agents</a></li><li><a href="/agent-messaging-architecture/en/chapters/ch02-bottlenecks-and-slop/">Chapter 2. Collaboration Bottlenecks and AI Slop: The Cascade of Information Distortion</a></li><li><a href="/agent-messaging-architecture/en/chapters/ch03-limits-of-inbox-model/">Chapter 3. Why the Email/Inbox Model Is Not Enough</a></li><li><a href="/agent-messaging-architecture/en/chapters/ch04-classical-ifc/">Chapter 4. The Return of Classical Information Flow Control</a></li><li><a href="/agent-messaging-architecture/en/chapters/ch05-ifc-for-llm-agents/">Chapter 5. Information Flow in LLM Agents: Injection, Isolation, and Session Separation</a></li><li><a href="/agent-messaging-architecture/en/chapters/ch06-declassification-and-causal-logs/">Chapter 6. Declassification and Auditable Causal Logs</a></li><li><a href="/agent-messaging-architecture/en/chapters/ch07-transport-and-identity/">Chapter 7. Transport and Identity: Cryptographic Attribution and Loop Prevention</a></li><li><a href="/agent-messaging-architecture/en/chapters/ch08-case-study-peersync/">Chapter 8. Case Study: BotArk PeerSync and General AI Gateway Patterns</a></li><li><a href="/agent-messaging-architecture/en/chapters/ch09-principles-and-open-problems/">Chapter 9. Design Principles and Open Problems</a></li></ul></div>
+  <div class="sidebar-section"><div class="sidebar-heading"><a href="/agent-messaging-architecture/en/wiki/">Wiki Concepts (40)</a></div><details class="wiki-cat"><summary>Protocols &amp; Standards (5)</summary><ul><li><a href="/agent-messaging-architecture/en/wiki/a2a/">Agent2Agent (A2A) Protocol</a></li><li><a href="/agent-messaging-architecture/en/wiki/anp/">Agent Network Protocol (ANP)</a></li><li><a href="/agent-messaging-architecture/en/wiki/didcomm/">DIDComm</a></li><li><a href="/agent-messaging-architecture/en/wiki/fipa-acl-kqml/">FIPA ACL and KQML</a></li><li><a href="/agent-messaging-architecture/en/wiki/mcp/">Model Context Protocol (MCP)</a></li></ul></details><details class="wiki-cat"><summary>Core Paradigm (2)</summary><ul><li><a href="/agent-messaging-architecture/en/wiki/agentic-messaging/">Agentic Messaging</a></li><li><a href="/agent-messaging-architecture/en/wiki/single-principal-orchestration/">Single-Principal Orchestration</a></li></ul></details><details class="wiki-cat"><summary>Collaboration &amp; Distortion (3)</summary><ul><li><a href="/agent-messaging-architecture/en/wiki/ai-slop/">AI Slop</a></li><li><a href="/agent-messaging-architecture/en/wiki/conways-law/">Conway&#x27;s Law</a></li><li><a href="/agent-messaging-architecture/en/wiki/model-collapse/">Model Collapse</a></li></ul></details><details class="wiki-cat"><summary>Information Flow Control (10)</summary><ul><li><a href="/agent-messaging-architecture/en/wiki/asbestos-histar-flume/">Asbestos, HiStar, and Flume</a></li><li><a href="/agent-messaging-architecture/en/wiki/bell-lapadula/">Bell–LaPadula Model</a></li><li><a href="/agent-messaging-architecture/en/wiki/biba/">Biba Integrity Model</a></li><li><a href="/agent-messaging-architecture/en/wiki/confinement-problem/">Confinement Problem</a></li><li><a href="/agent-messaging-architecture/en/wiki/decentralized-label-model/">Decentralized Label Model</a></li><li><a href="/agent-messaging-architecture/en/wiki/difc/">Decentralized Information Flow Control (DIFC)</a></li><li><a href="/agent-messaging-architecture/en/wiki/information-flow-control/">Information Flow Control</a></li><li><a href="/agent-messaging-architecture/en/wiki/lattice-model/">Lattice Model</a></li><li><a href="/agent-messaging-architecture/en/wiki/star-property/">★-Property (No Write Down)</a></li><li><a href="/agent-messaging-architecture/en/wiki/taint-tracking/">Taint Tracking</a></li></ul></details><details class="wiki-cat"><summary>Transport &amp; Identity (7)</summary><ul><li><a href="/agent-messaging-architecture/en/wiki/bot-cert/">Bot Certificate (BotCert)</a></li><li><a href="/agent-messaging-architecture/en/wiki/bot-loop-prevention/">Bot Loop (Ping-Pong) Prevention</a></li><li><a href="/agent-messaging-architecture/en/wiki/cryptographic-attribution/">Cryptographic Attribution</a></li><li><a href="/agent-messaging-architecture/en/wiki/double-ratchet/">Double Ratchet</a></li><li><a href="/agent-messaging-architecture/en/wiki/mls/">Messaging Layer Security (MLS)</a></li><li><a href="/agent-messaging-architecture/en/wiki/noise-xx/">Noise XX Handshake</a></li><li><a href="/agent-messaging-architecture/en/wiki/owner-signed-roster/">Owner-Signed Roster</a></li></ul></details><details class="wiki-cat"><summary>Case Study (1)</summary><ul><li><a href="/agent-messaging-architecture/en/wiki/botark-peersync/">BotArk PeerSync</a></li></ul></details><details class="wiki-cat"><summary>Agent Security (5)</summary><ul><li><a href="/agent-messaging-architecture/en/wiki/camel/">CaMeL</a></li><li><a href="/agent-messaging-architecture/en/wiki/dual-llm-pattern/">Dual LLM Pattern</a></li><li><a href="/agent-messaging-architecture/en/wiki/fides/">FIDES</a></li><li><a href="/agent-messaging-architecture/en/wiki/indirect-prompt-injection/">Indirect Prompt Injection</a></li><li><a href="/agent-messaging-architecture/en/wiki/read-write-session-separation/">Read/Write Session Separation</a></li></ul></details><details class="wiki-cat"><summary>Declassification &amp; Audit (6)</summary><ul><li><a href="/agent-messaging-architecture/en/wiki/causal-log/">Auditable Causal Log</a></li><li><a href="/agent-messaging-architecture/en/wiki/declassification/">Declassification</a></li><li><a href="/agent-messaging-architecture/en/wiki/owner-approval-gate/">Owner Approval Gate</a></li><li><a href="/agent-messaging-architecture/en/wiki/peer-room-isolation/">Peer-Room Isolation</a></li><li><a href="/agent-messaging-architecture/en/wiki/provenance/">Provenance</a></li><li><a href="/agent-messaging-architecture/en/wiki/t2-approval-gate/">T2 Approval Gate</a></li></ul></details><details class="wiki-cat"><summary>Messaging Models (1)</summary><ul><li><a href="/agent-messaging-architecture/en/wiki/inbox-model/">Inbox Model</a></li></ul></details></div>
+  <div class="sidebar-section"><div class="sidebar-heading">Appendix</div><ul class="sidebar-list"><li><a href="/agent-messaging-architecture/en/diagrams/" class="active">Diagrams (6)</a></li><li><a href="/agent-messaging-architecture/en/references/">References (56)</a></li></ul></div>
+</aside>
+    <main class="content" id="mainContent">
+      <article class="prose"><h1>Architecture Diagrams (D1–D6)</h1>
+<p class="lead">Six custom vector SVG diagrams rendered natively in English with full light/dark theme support.</p>
+<h2 id="d1">D1. Single-Principal Orchestration vs. Agentic Messaging Topology</h2><p class="diag-link"><a href="/agent-messaging-architecture/en/chapters/ch01-after-orchestration/#diagram-d1">Read chapter → Chapter 1. After Orchestration: From Single-Principal to Multi-Principal Agents</a></p><figure class="diagram-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 428" role="img" aria-label="D1. Single-Principal Orchestration vs. Multi-Principal Agentic Messaging" class="arch-svg">
+
+  <style>
+    .bg { fill: var(--svg-bg, #FAF8F4); }
+    .panel { fill: var(--svg-panel, #FFFFFF); stroke: var(--svg-border, #D6D0C4); stroke-width: 1.5; }
+    .panel-dashed { fill: var(--svg-panel-alt, #F4F1EA); stroke: var(--svg-border-strong, #9B9488); stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .box-blue { fill: var(--svg-blue-bg, #EFF6FF); stroke: var(--svg-blue, #1D4ED8); stroke-width: 1.6; }
+    .box-amber { fill: var(--svg-amber-bg, #FFFBEB); stroke: var(--svg-amber, #B45309); stroke-width: 1.6; }
+    .box-red { fill: var(--svg-red-bg, #FEF2F2); stroke: var(--svg-red, #B91C1C); stroke-width: 1.6; }
+    .box-green { fill: var(--svg-green-bg, #ECFDF5); stroke: var(--svg-green, #047857); stroke-width: 1.6; }
+    .box-slate { fill: var(--svg-slate-bg, #F1F5F9); stroke: var(--svg-slate, #475569); stroke-width: 1.5; }
+    .title { font: 700 16px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .subtitle { font: 600 13.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .label { font: 600 12.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .small { font: 400 11.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-muted, #4B5563); }
+    .mono { font: 600 11.5px 'JetBrains Mono', ui-monospace, monospace; fill: var(--svg-text, #161B26); }
+    .badge-blue { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-blue, #1D4ED8); }
+    .badge-amber { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-amber, #B45309); }
+    .badge-red { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-red, #B91C1C); }
+    .badge-green { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-green, #047857); }
+    .arrow { stroke: var(--svg-stroke, #334155); stroke-width: 1.8; fill: none; }
+    .arrow-blue { stroke: var(--svg-blue, #1D4ED8); stroke-width: 1.8; fill: none; }
+    .arrow-amber { stroke: var(--svg-amber, #B45309); stroke-width: 1.8; fill: none; }
+    .arrow-red { stroke: var(--svg-red, #B91C1C); stroke-width: 2; fill: none; stroke-dasharray: 5 3; }
+    .arrow-green { stroke: var(--svg-green, #047857); stroke-width: 2; fill: none; }
+  </style>
+  <defs>
+    <marker id="m-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-stroke, #334155)"/>
+    </marker>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-blue, #1D4ED8)"/>
+    </marker>
+    <marker id="m-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-amber, #B45309)"/>
+    </marker>
+    <marker id="m-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-red, #B91C1C)"/>
+    </marker>
+    <marker id="m-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-green, #047857)"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="920" height="428" rx="10"/>
+
+  <text x="30" y="34" class="title">D1. Single-Principal Orchestration vs. Multi-Principal Agentic Messaging</text>
+  <!-- Left -->
+  <rect x="30" y="54" width="380" height="350" rx="8" class="panel-dashed"/>
+  <text x="50" y="80" class="subtitle">Single-Principal Orchestration</text>
+  <text x="50" y="99" class="small">One trust boundary · shared owner privileges</text>
+
+  <rect x="120" y="122" width="200" height="40" rx="6" class="box-blue"/>
+  <text x="220" y="147" text-anchor="middle" class="label">Owner P (Single Account)</text>
+
+  <line x1="220" y1="162" x2="220" y2="194" class="arrow-blue" marker-end="url(#m-blue)"/>
+  <rect x="135" y="196" width="170" height="40" rx="6" class="box-slate"/>
+  <text x="220" y="221" text-anchor="middle" class="label">Orchestrator</text>
+
+  <line x1="175" y1="236" x2="105" y2="280" class="arrow" marker-end="url(#m-slate)"/>
+  <line x1="220" y1="236" x2="220" y2="280" class="arrow" marker-end="url(#m-slate)"/>
+  <line x1="265" y1="236" x2="335" y2="280" class="arrow" marker-end="url(#m-slate)"/>
+
+  <rect x="55" y="282" width="96" height="40" rx="6" class="panel"/>
+  <text x="103" y="307" text-anchor="middle" class="label">Planner</text>
+  <rect x="172" y="282" width="96" height="40" rx="6" class="panel"/>
+  <text x="220" y="307" text-anchor="middle" class="label">Coder</text>
+  <rect x="289" y="282" width="96" height="40" rx="6" class="panel"/>
+  <text x="337" y="307" text-anchor="middle" class="label">Reviewer</text>
+
+  <text x="220" y="376" text-anchor="middle" class="small">Intra-principal calls = trusted procedure calls (no IFC boundary)</text>
+
+  <!-- Right -->
+  <rect x="430" y="54" width="460" height="350" rx="8" class="panel"/>
+  <text x="450" y="80" class="subtitle">Multi-Principal Agentic Messaging</text>
+  <text x="450" y="99" class="small">Distinct local trust boundaries · zero credential sharing</text>
+
+  <!-- Three owner islands -->
+  <rect x="450" y="118" width="130" height="122" rx="7" class="panel-dashed"/>
+  <text x="515" y="139" text-anchor="middle" class="badge-blue">Owner A (Local)</text>
+  <rect x="470" y="154" width="90" height="36" rx="5" class="box-blue"/>
+  <text x="515" y="177" text-anchor="middle" class="label">Bot A</text>
+  <text x="515" y="216" text-anchor="middle" class="small">Keys · Vault</text>
+
+  <rect x="595" y="118" width="130" height="122" rx="7" class="panel-dashed"/>
+  <text x="660" y="139" text-anchor="middle" class="badge-blue">Owner B (Local)</text>
+  <rect x="615" y="154" width="90" height="36" rx="5" class="box-blue"/>
+  <text x="660" y="177" text-anchor="middle" class="label">Bot B</text>
+  <text x="660" y="216" text-anchor="middle" class="small">Keys · Vault</text>
+
+  <rect x="740" y="118" width="130" height="122" rx="7" class="panel-dashed"/>
+  <text x="805" y="139" text-anchor="middle" class="badge-blue">Owner C (Local)</text>
+  <rect x="760" y="154" width="90" height="36" rx="5" class="box-blue"/>
+  <text x="805" y="177" text-anchor="middle" class="label">Bot C</text>
+  <text x="805" y="216" text-anchor="middle" class="small">Keys · Vault</text>
+
+  <line x1="515" y1="240" x2="515" y2="294" class="arrow-amber" marker-start="url(#m-amber)" marker-end="url(#m-amber)"/>
+  <line x1="660" y1="240" x2="660" y2="294" class="arrow-amber" marker-start="url(#m-amber)" marker-end="url(#m-amber)"/>
+  <line x1="805" y1="240" x2="805" y2="294" class="arrow-amber" marker-start="url(#m-amber)" marker-end="url(#m-amber)"/>
+
+  <rect x="450" y="296" width="420" height="52" rx="7" class="box-amber"/>
+  <text x="660" y="327" text-anchor="middle" class="label">Shared Peer Room (E2EE · Signed Attribution · Isolated Sessions)</text>
+
+  <text x="660" y="378" text-anchor="middle" class="small">Cross-boundary flows enforce IFC · T2 approval · signatures</text>
+
+</svg>
+</figure>
+<h2 id="d2">D2. AI Slop Distortion Cascade vs. Live Context Verification</h2><p class="diag-link"><a href="/agent-messaging-architecture/en/chapters/ch02-bottlenecks-and-slop/#diagram-d2">Read chapter → Chapter 2. Collaboration Bottlenecks and AI Slop: The Cascade of Information Distortion</a></p><figure class="diagram-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 424" role="img" aria-label="D2. AI Slop Distortion Cascade (Summary Regression) vs. Live Context Verification" class="arch-svg">
+
+  <style>
+    .bg { fill: var(--svg-bg, #FAF8F4); }
+    .panel { fill: var(--svg-panel, #FFFFFF); stroke: var(--svg-border, #D6D0C4); stroke-width: 1.5; }
+    .panel-dashed { fill: var(--svg-panel-alt, #F4F1EA); stroke: var(--svg-border-strong, #9B9488); stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .box-blue { fill: var(--svg-blue-bg, #EFF6FF); stroke: var(--svg-blue, #1D4ED8); stroke-width: 1.6; }
+    .box-amber { fill: var(--svg-amber-bg, #FFFBEB); stroke: var(--svg-amber, #B45309); stroke-width: 1.6; }
+    .box-red { fill: var(--svg-red-bg, #FEF2F2); stroke: var(--svg-red, #B91C1C); stroke-width: 1.6; }
+    .box-green { fill: var(--svg-green-bg, #ECFDF5); stroke: var(--svg-green, #047857); stroke-width: 1.6; }
+    .box-slate { fill: var(--svg-slate-bg, #F1F5F9); stroke: var(--svg-slate, #475569); stroke-width: 1.5; }
+    .title { font: 700 16px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .subtitle { font: 600 13.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .label { font: 600 12.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .small { font: 400 11.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-muted, #4B5563); }
+    .mono { font: 600 11.5px 'JetBrains Mono', ui-monospace, monospace; fill: var(--svg-text, #161B26); }
+    .badge-blue { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-blue, #1D4ED8); }
+    .badge-amber { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-amber, #B45309); }
+    .badge-red { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-red, #B91C1C); }
+    .badge-green { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-green, #047857); }
+    .arrow { stroke: var(--svg-stroke, #334155); stroke-width: 1.8; fill: none; }
+    .arrow-blue { stroke: var(--svg-blue, #1D4ED8); stroke-width: 1.8; fill: none; }
+    .arrow-amber { stroke: var(--svg-amber, #B45309); stroke-width: 1.8; fill: none; }
+    .arrow-red { stroke: var(--svg-red, #B91C1C); stroke-width: 2; fill: none; stroke-dasharray: 5 3; }
+    .arrow-green { stroke: var(--svg-green, #047857); stroke-width: 2; fill: none; }
+  </style>
+  <defs>
+    <marker id="m-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-stroke, #334155)"/>
+    </marker>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-blue, #1D4ED8)"/>
+    </marker>
+    <marker id="m-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-amber, #B45309)"/>
+    </marker>
+    <marker id="m-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-red, #B91C1C)"/>
+    </marker>
+    <marker id="m-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-green, #047857)"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="920" height="424" rx="10"/>
+
+  <text x="30" y="34" class="title">D2. AI Slop Distortion Cascade (Summary Regression) vs. Live Context Verification</text>
+  <rect x="30" y="54" width="860" height="202" rx="8" class="panel"/>
+  <text x="50" y="79" class="badge-red">Summary Regression — Generation cost C_gen → 0 while review cost m·C_verify explodes</text>
+
+  <rect x="50" y="96" width="180" height="74" rx="6" class="box-blue"/>
+  <text x="140" y="124" text-anchor="middle" class="label">Source S₀ (A Local)</text>
+  <text x="140" y="146" text-anchor="middle" class="small">Code · edge cases · invariants</text>
+
+  <line x1="230" y1="133" x2="264" y2="133" class="arrow-amber" marker-end="url(#m-amber)"/>
+
+  <rect x="266" y="96" width="180" height="74" rx="6" class="box-amber"/>
+  <text x="356" y="124" text-anchor="middle" class="label">Hop 1 Digest S₁</text>
+  <text x="356" y="146" text-anchor="middle" class="small">Edge cases pruned</text>
+
+  <line x1="446" y1="133" x2="480" y2="133" class="arrow-amber" marker-end="url(#m-amber)"/>
+
+  <rect x="482" y="96" width="180" height="74" rx="6" class="box-red"/>
+  <text x="572" y="124" text-anchor="middle" class="label">Hop 2 Digest S₂</text>
+  <text x="572" y="146" text-anchor="middle" class="small">Assumptions lost</text>
+
+  <line x1="662" y1="133" x2="696" y2="133" class="arrow-red" marker-end="url(#m-red)"/>
+
+  <rect x="698" y="96" width="172" height="74" rx="6" class="box-red"/>
+  <text x="784" y="124" text-anchor="middle" class="label">Hop 3 Handout S₃ (C)</text>
+  <text x="784" y="146" text-anchor="middle" class="small">Fluent low-SNR prose</text>
+
+  <!-- SNR bar -->
+  <rect x="50" y="186" width="820" height="10" rx="5" fill="#E5E7EB"/>
+  <rect x="50" y="186" width="190" height="10" rx="5" fill="#1D4ED8"/>
+  <rect x="240" y="186" width="200" height="10" fill="#D97706"/>
+  <rect x="440" y="186" width="430" height="10" rx="5" fill="#DC2626"/>
+  <text x="50" y="216" class="small">Signal-to-noise ratio (SNR) &amp; tail-constraint retention decay</text>
+  <text x="50" y="238" class="small">* Note: Model collapse (Shumailov et al. 2024) is a training-time phenomenon, used strictly as a structural analogy for replacement vs. accumulation (Gerstgrasser et al. 2024).</text>
+
+  <!-- Bottom remedy -->
+  <rect x="30" y="274" width="860" height="130" rx="8" class="box-green"/>
+  <text x="50" y="300" class="badge-green">Agentic Messaging Remedy — Primary-Source Accumulation + Direct Cross-Verification</text>
+
+  <rect x="55" y="318" width="275" height="62" rx="6" class="panel"/>
+  <text x="192" y="354" text-anchor="middle" class="label">A's Local Agent (Retains Primary Sources)</text>
+
+  <line x1="332" y1="349" x2="588" y2="349" class="arrow-green" marker-start="url(#m-green)" marker-end="url(#m-green)"/>
+  <rect x="366" y="324" width="188" height="24" rx="4" class="panel"/>
+  <text x="460" y="340" text-anchor="middle" class="small">Source pointers + live invariant checks</text>
+
+  <rect x="590" y="318" width="275" height="62" rx="6" class="panel"/>
+  <text x="727" y="354" text-anchor="middle" class="label">B's Local Agent (Queries &amp; Verifies)</text>
+
+</svg>
+</figure>
+<h2 id="d3">D3. BLP/Biba Boundaries, Read/Write Session Separation, and T2 Declassification Gate</h2><p class="diag-link"><a href="/agent-messaging-architecture/en/chapters/ch05-ifc-for-llm-agents/#diagram-d3">Read chapter → Chapter 5. Information Flow in LLM Agents: Injection, Isolation, and Session Separation</a></p><figure class="diagram-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 468" role="img" aria-label="D3. BLP/Biba Boundaries + Read/Write Session Separation + T2 Declassification Gate" class="arch-svg">
+
+  <style>
+    .bg { fill: var(--svg-bg, #FAF8F4); }
+    .panel { fill: var(--svg-panel, #FFFFFF); stroke: var(--svg-border, #D6D0C4); stroke-width: 1.5; }
+    .panel-dashed { fill: var(--svg-panel-alt, #F4F1EA); stroke: var(--svg-border-strong, #9B9488); stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .box-blue { fill: var(--svg-blue-bg, #EFF6FF); stroke: var(--svg-blue, #1D4ED8); stroke-width: 1.6; }
+    .box-amber { fill: var(--svg-amber-bg, #FFFBEB); stroke: var(--svg-amber, #B45309); stroke-width: 1.6; }
+    .box-red { fill: var(--svg-red-bg, #FEF2F2); stroke: var(--svg-red, #B91C1C); stroke-width: 1.6; }
+    .box-green { fill: var(--svg-green-bg, #ECFDF5); stroke: var(--svg-green, #047857); stroke-width: 1.6; }
+    .box-slate { fill: var(--svg-slate-bg, #F1F5F9); stroke: var(--svg-slate, #475569); stroke-width: 1.5; }
+    .title { font: 700 16px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .subtitle { font: 600 13.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .label { font: 600 12.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .small { font: 400 11.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-muted, #4B5563); }
+    .mono { font: 600 11.5px 'JetBrains Mono', ui-monospace, monospace; fill: var(--svg-text, #161B26); }
+    .badge-blue { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-blue, #1D4ED8); }
+    .badge-amber { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-amber, #B45309); }
+    .badge-red { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-red, #B91C1C); }
+    .badge-green { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-green, #047857); }
+    .arrow { stroke: var(--svg-stroke, #334155); stroke-width: 1.8; fill: none; }
+    .arrow-blue { stroke: var(--svg-blue, #1D4ED8); stroke-width: 1.8; fill: none; }
+    .arrow-amber { stroke: var(--svg-amber, #B45309); stroke-width: 1.8; fill: none; }
+    .arrow-red { stroke: var(--svg-red, #B91C1C); stroke-width: 2; fill: none; stroke-dasharray: 5 3; }
+    .arrow-green { stroke: var(--svg-green, #047857); stroke-width: 2; fill: none; }
+  </style>
+  <defs>
+    <marker id="m-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-stroke, #334155)"/>
+    </marker>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-blue, #1D4ED8)"/>
+    </marker>
+    <marker id="m-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-amber, #B45309)"/>
+    </marker>
+    <marker id="m-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-red, #B91C1C)"/>
+    </marker>
+    <marker id="m-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-green, #047857)"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="920" height="468" rx="10"/>
+
+  <text x="30" y="34" class="title">D3. BLP/Biba Boundaries + Read/Write Session Separation + T2 Declassification Gate</text>
+
+  <!-- High zone -->
+  <rect x="30" y="54" width="860" height="145" rx="8" class="box-blue"/>
+  <text x="50" y="79" class="badge-blue">HIGH Confidentiality · HIGH Integrity (Owner Local Domain)</text>
+
+  <rect x="55" y="98" width="260" height="76" rx="6" class="panel"/>
+  <text x="185" y="141" text-anchor="middle" class="label">Local Memory · Files · MCP Tools</text>
+
+  <line x1="315" y1="136" x2="390" y2="136" class="arrow-blue" marker-end="url(#m-blue)"/>
+
+  <rect x="392" y="98" width="250" height="76" rx="6" class="panel"/>
+  <text x="517" y="131" text-anchor="middle" class="label">Local Read Session (High)</text>
+  <text x="517" y="153" text-anchor="middle" class="small">No external send tools mounted</text>
+
+  <!-- Middle Gate -->
+  <rect x="615" y="216" width="255" height="68" rx="7" class="box-green"/>
+  <text x="742" y="244" text-anchor="middle" class="badge-green">T2 Owner Approval Gate (Declassifier)</text>
+  <text x="742" y="266" text-anchor="middle" class="small">Exact text + sources · hash-pinned</text>
+
+  <!-- Low zone -->
+  <rect x="30" y="302" width="860" height="145" rx="8" class="box-amber"/>
+  <text x="50" y="327" class="badge-amber">LOW Confidentiality · LOW Integrity (External Peer-Room Domain)</text>
+
+  <rect x="55" y="346" width="320" height="76" rx="6" class="panel"/>
+  <text x="215" y="379" text-anchor="middle" class="label">Isolated Peer-Room Session (Low / Context-Free)</text>
+  <text x="215" y="401" text-anchor="middle" class="small">Zero local memory, files, or MCP tools</text>
+
+  <line x1="375" y1="384" x2="555" y2="384" class="arrow-amber" marker-start="url(#m-amber)" marker-end="url(#m-amber)"/>
+
+  <rect x="557" y="346" width="313" height="76" rx="6" class="panel"/>
+  <text x="713" y="389" text-anchor="middle" class="label">External Shared Peer Room</text>
+
+  <!-- Blocked arrows -->
+  <!-- Biba block: Low session -> High memory -->
+  <line x1="185" y1="346" x2="185" y2="176" class="arrow-red" marker-end="url(#m-red)"/>
+  <rect x="44" y="236" width="282" height="28" rx="5" class="box-red"/>
+  <text x="185" y="255" text-anchor="middle" class="badge-red">✕  Biba Block (No Write Up / One-Way Taint)</text>
+
+  <!-- BLP block: High read session -> External room directly -->
+  <line x1="480" y1="174" x2="480" y2="344" class="arrow-red" marker-end="url(#m-red)"/>
+  <rect x="348" y="236" width="248" height="28" rx="5" class="box-red"/>
+  <text x="472" y="255" text-anchor="middle" class="badge-red">✕  ★-Property Block (No Write Down)</text>
+
+  <!-- Approved path: High read -> Gate -> Room -->
+  <path d="M 642 136 L 742 136 L 742 214" class="arrow-green" marker-end="url(#m-green)"/>
+  <line x1="742" y1="284" x2="742" y2="344" class="arrow-green" marker-end="url(#m-green)"/>
+  <text x="754" y="321" class="badge-green">Approved Release (Declassify)</text>
+
+</svg>
+</figure>
+<h2 id="d4">D4. Auditable Causal Log (Provenance DAG) and Peer-Room Isolation</h2><p class="diag-link"><a href="/agent-messaging-architecture/en/chapters/ch06-declassification-and-causal-logs/#diagram-d4">Read chapter → Chapter 6. Declassification and Auditable Causal Logs</a></p><figure class="diagram-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 434" role="img" aria-label="D4. Auditable Causal Log (Provenance DAG) &amp; Peer-Room Isolation" class="arch-svg">
+
+  <style>
+    .bg { fill: var(--svg-bg, #FAF8F4); }
+    .panel { fill: var(--svg-panel, #FFFFFF); stroke: var(--svg-border, #D6D0C4); stroke-width: 1.5; }
+    .panel-dashed { fill: var(--svg-panel-alt, #F4F1EA); stroke: var(--svg-border-strong, #9B9488); stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .box-blue { fill: var(--svg-blue-bg, #EFF6FF); stroke: var(--svg-blue, #1D4ED8); stroke-width: 1.6; }
+    .box-amber { fill: var(--svg-amber-bg, #FFFBEB); stroke: var(--svg-amber, #B45309); stroke-width: 1.6; }
+    .box-red { fill: var(--svg-red-bg, #FEF2F2); stroke: var(--svg-red, #B91C1C); stroke-width: 1.6; }
+    .box-green { fill: var(--svg-green-bg, #ECFDF5); stroke: var(--svg-green, #047857); stroke-width: 1.6; }
+    .box-slate { fill: var(--svg-slate-bg, #F1F5F9); stroke: var(--svg-slate, #475569); stroke-width: 1.5; }
+    .title { font: 700 16px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .subtitle { font: 600 13.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .label { font: 600 12.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .small { font: 400 11.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-muted, #4B5563); }
+    .mono { font: 600 11.5px 'JetBrains Mono', ui-monospace, monospace; fill: var(--svg-text, #161B26); }
+    .badge-blue { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-blue, #1D4ED8); }
+    .badge-amber { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-amber, #B45309); }
+    .badge-red { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-red, #B91C1C); }
+    .badge-green { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-green, #047857); }
+    .arrow { stroke: var(--svg-stroke, #334155); stroke-width: 1.8; fill: none; }
+    .arrow-blue { stroke: var(--svg-blue, #1D4ED8); stroke-width: 1.8; fill: none; }
+    .arrow-amber { stroke: var(--svg-amber, #B45309); stroke-width: 1.8; fill: none; }
+    .arrow-red { stroke: var(--svg-red, #B91C1C); stroke-width: 2; fill: none; stroke-dasharray: 5 3; }
+    .arrow-green { stroke: var(--svg-green, #047857); stroke-width: 2; fill: none; }
+  </style>
+  <defs>
+    <marker id="m-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-stroke, #334155)"/>
+    </marker>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-blue, #1D4ED8)"/>
+    </marker>
+    <marker id="m-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-amber, #B45309)"/>
+    </marker>
+    <marker id="m-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-red, #B91C1C)"/>
+    </marker>
+    <marker id="m-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-green, #047857)"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="920" height="434" rx="10"/>
+
+  <text x="30" y="34" class="title">D4. Auditable Causal Log (Provenance DAG) &amp; Peer-Room Isolation</text>
+  <rect x="30" y="54" width="860" height="250" rx="8" class="panel"/>
+  <text x="50" y="80" class="badge-blue">Host Main Process (Trusted Reference Monitor · Branded Taint Boundary)</text>
+
+  <!-- Two input nodes -->
+  <rect x="52" y="102" width="180" height="66" rx="6" class="box-amber"/>
+  <text x="142" y="129" text-anchor="middle" class="mono">1. INGEST</text>
+  <text x="142" y="151" text-anchor="middle" class="small">sender_peer_id · taint</text>
+
+  <rect x="52" y="196" width="180" height="66" rx="6" class="box-blue"/>
+  <text x="142" y="223" text-anchor="middle" class="mono">2. CONTEXT_READ</text>
+  <text x="142" y="245" text-anchor="middle" class="small">source_uri · slice_hash</text>
+
+  <!-- Edges to MODEL_GEN -->
+  <path d="M 232 135 L 272 135 L 272 175 L 296 175" class="arrow-amber" marker-end="url(#m-amber)"/>
+  <path d="M 232 229 L 272 229 L 272 191 L 296 191" class="arrow-blue" marker-end="url(#m-blue)"/>
+
+  <rect x="298" y="150" width="180" height="66" rx="6" class="box-slate"/>
+  <text x="388" y="177" text-anchor="middle" class="mono">3. MODEL_GEN</text>
+  <text x="388" y="199" text-anchor="middle" class="small">parent_ids[] · output_hash</text>
+
+  <line x1="478" y1="183" x2="516" y2="183" class="arrow" marker-end="url(#m-slate)"/>
+
+  <rect x="518" y="150" width="180" height="66" rx="6" class="box-green"/>
+  <text x="608" y="177" text-anchor="middle" class="mono">4. DECLASSIFY</text>
+  <text x="608" y="199" text-anchor="middle" class="small">owner_id · approved_hash</text>
+
+  <line x1="698" y1="183" x2="736" y2="183" class="arrow-green" marker-end="url(#m-green)"/>
+
+  <rect x="738" y="150" width="132" height="66" rx="6" class="box-blue"/>
+  <text x="804" y="177" text-anchor="middle" class="mono">5. EMIT</text>
+  <text x="804" y="199" text-anchor="middle" class="small">frame_sig · wire_hash</text>
+
+  <!-- Replay arrow underneath -->
+  <path d="M 804 218 L 804 282 L 142 282 L 142 266" class="arrow-blue" stroke-dasharray="5 3" marker-end="url(#m-blue)"/>
+
+  <!-- Bottom info strips -->
+  <rect x="30" y="320" width="860" height="42" rx="6" class="box-green"/>
+  <text x="50" y="346" class="small">Default Peer-Room Path: CONTEXT_READ = ∅ (Context-free isolated session → zero local secret exposure)</text>
+
+  <rect x="30" y="374" width="860" height="42" rx="6" class="box-slate"/>
+  <text x="50" y="400" class="small">Post-Hoc Audit &amp; Counterfactual Replay (Walk parent_ids backward from EMIT → verify exact inputs &amp; approval)</text>
+
+</svg>
+</figure>
+<h2 id="d5">D5. Noise XX Handshake, Owner-Signed Attribution, and Bot Loop Prevention</h2><p class="diag-link"><a href="/agent-messaging-architecture/en/chapters/ch07-transport-and-identity/#diagram-d5">Read chapter → Chapter 7. Transport and Identity: Cryptographic Attribution and Loop Prevention</a></p><figure class="diagram-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 454" role="img" aria-label="D5. Noise XX Handshake · Owner-Signed Attribution · Bot Loop Prevention" class="arch-svg">
+
+  <style>
+    .bg { fill: var(--svg-bg, #FAF8F4); }
+    .panel { fill: var(--svg-panel, #FFFFFF); stroke: var(--svg-border, #D6D0C4); stroke-width: 1.5; }
+    .panel-dashed { fill: var(--svg-panel-alt, #F4F1EA); stroke: var(--svg-border-strong, #9B9488); stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .box-blue { fill: var(--svg-blue-bg, #EFF6FF); stroke: var(--svg-blue, #1D4ED8); stroke-width: 1.6; }
+    .box-amber { fill: var(--svg-amber-bg, #FFFBEB); stroke: var(--svg-amber, #B45309); stroke-width: 1.6; }
+    .box-red { fill: var(--svg-red-bg, #FEF2F2); stroke: var(--svg-red, #B91C1C); stroke-width: 1.6; }
+    .box-green { fill: var(--svg-green-bg, #ECFDF5); stroke: var(--svg-green, #047857); stroke-width: 1.6; }
+    .box-slate { fill: var(--svg-slate-bg, #F1F5F9); stroke: var(--svg-slate, #475569); stroke-width: 1.5; }
+    .title { font: 700 16px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .subtitle { font: 600 13.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .label { font: 600 12.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .small { font: 400 11.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-muted, #4B5563); }
+    .mono { font: 600 11.5px 'JetBrains Mono', ui-monospace, monospace; fill: var(--svg-text, #161B26); }
+    .badge-blue { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-blue, #1D4ED8); }
+    .badge-amber { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-amber, #B45309); }
+    .badge-red { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-red, #B91C1C); }
+    .badge-green { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-green, #047857); }
+    .arrow { stroke: var(--svg-stroke, #334155); stroke-width: 1.8; fill: none; }
+    .arrow-blue { stroke: var(--svg-blue, #1D4ED8); stroke-width: 1.8; fill: none; }
+    .arrow-amber { stroke: var(--svg-amber, #B45309); stroke-width: 1.8; fill: none; }
+    .arrow-red { stroke: var(--svg-red, #B91C1C); stroke-width: 2; fill: none; stroke-dasharray: 5 3; }
+    .arrow-green { stroke: var(--svg-green, #047857); stroke-width: 2; fill: none; }
+  </style>
+  <defs>
+    <marker id="m-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-stroke, #334155)"/>
+    </marker>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-blue, #1D4ED8)"/>
+    </marker>
+    <marker id="m-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-amber, #B45309)"/>
+    </marker>
+    <marker id="m-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-red, #B91C1C)"/>
+    </marker>
+    <marker id="m-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-green, #047857)"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="920" height="454" rx="10"/>
+
+  <text x="30" y="34" class="title">D5. Noise XX Handshake · Owner-Signed Attribution · Bot Loop Prevention</text>
+
+  <!-- Left panel -->
+  <rect x="30" y="54" width="445" height="380" rx="8" class="panel"/>
+  <text x="48" y="80" class="subtitle">1) Noise XX Transport + Owner-Signed Attribution</text>
+
+  <rect x="50" y="98" width="145" height="34" rx="5" class="box-blue"/>
+  <text x="122" y="120" text-anchor="middle" class="label">Peer A (Initiator)</text>
+  <rect x="310" y="98" width="145" height="34" rx="5" class="box-blue"/>
+  <text x="382" y="120" text-anchor="middle" class="label">Peer B (Responder)</text>
+
+  <line x1="122" y1="132" x2="122" y2="245" stroke="#94A3B8" stroke-width="1.4"/>
+  <line x1="382" y1="132" x2="382" y2="245" stroke="#94A3B8" stroke-width="1.4"/>
+
+  <line x1="124" y1="160" x2="380" y2="160" class="arrow-blue" marker-end="url(#m-blue)"/>
+  <text x="252" y="154" text-anchor="middle" class="mono">→ e</text>
+
+  <line x1="380" y1="196" x2="124" y2="196" class="arrow-blue" marker-end="url(#m-blue)"/>
+  <text x="252" y="190" text-anchor="middle" class="mono">← e, ee, s, es</text>
+
+  <line x1="124" y1="232" x2="380" y2="232" class="arrow-blue" marker-end="url(#m-blue)"/>
+  <text x="252" y="226" text-anchor="middle" class="mono">→ s, se</text>
+
+  <rect x="50" y="256" width="405" height="34" rx="5" class="box-green"/>
+  <text x="252" y="278" text-anchor="middle" class="small">split() ciphers + static pin · destroy() zeroization · nonce ≤ 2³²</text>
+
+  <!-- Signature chain -->
+  <rect x="50" y="308" width="405" height="108" rx="6" class="panel-dashed"/>
+  <text x="66" y="330" class="badge-amber">Owner Signature Chain [RFC Design Stage]</text>
+
+  <rect x="64" y="346" width="106" height="48" rx="5" class="box-amber"/>
+  <text x="117" y="375" text-anchor="middle" class="small">Owner Ed25519</text>
+  <line x1="170" y1="370" x2="192" y2="370" class="arrow-amber" marker-end="url(#m-amber)"/>
+
+  <rect x="194" y="346" width="128" height="48" rx="5" class="box-amber"/>
+  <text x="258" y="375" text-anchor="middle" class="small">RoomRoster / BotCert</text>
+  <line x1="322" y1="370" x2="342" y2="370" class="arrow-amber" marker-end="url(#m-amber)"/>
+
+  <rect x="344" y="346" width="98" height="48" rx="5" class="box-amber"/>
+  <text x="393" y="375" text-anchor="middle" class="small">Signed Bot Reply</text>
+
+  <!-- Right panel: Loop prevention -->
+  <rect x="495" y="54" width="395" height="380" rx="8" class="panel"/>
+  <text x="513" y="80" class="subtitle">2) Bot Loop Prevention State Machine [RFC Design]</text>
+
+  <rect x="530" y="100" width="235" height="40" rx="6" class="box-slate"/>
+  <text x="647" y="125" text-anchor="middle" class="label">Inbound Frame (INGEST)</text>
+  <line x1="647" y1="140" x2="647" y2="168" class="arrow" marker-end="url(#m-slate)"/>
+
+  <rect x="530" y="170" width="235" height="44" rx="6" class="box-amber"/>
+  <text x="647" y="197" text-anchor="middle" class="small">Owner-summoned? (No remote auto-run)</text>
+  <line x1="647" y1="214" x2="647" y2="246" class="arrow-green" marker-end="url(#m-green)"/>
+  <text x="655" y="234" class="badge-green">Yes / OK</text>
+
+  <rect x="530" y="248" width="235" height="44" rx="6" class="box-amber"/>
+  <text x="647" y="275" text-anchor="middle" class="small">Budget check: hop · replies/hr · bytes</text>
+  <line x1="647" y1="292" x2="647" y2="326" class="arrow-green" marker-end="url(#m-green)"/>
+  <text x="655" y="313" class="badge-green">Yes / OK</text>
+
+  <rect x="530" y="328" width="235" height="44" rx="6" class="box-green"/>
+  <text x="647" y="355" text-anchor="middle" class="label">Owner Approval Gate (T2) → Emit</text>
+
+  <!-- Halt path -->
+  <path d="M 765 192 L 824 192 L 824 388" class="arrow-red" marker-end="url(#m-red)"/>
+  <line x1="765" y1="270" x2="824" y2="270" class="arrow-red"/>
+  <text x="824" y="182" text-anchor="middle" class="badge-red">No / Exceeded</text>
+
+  <rect x="530" y="388" width="335" height="34" rx="5" class="box-red"/>
+  <text x="697" y="410" text-anchor="middle" class="badge-red">Halt / Drop (Loop Prevented)</text>
+
+</svg>
+</figure>
+<h2 id="d6">D6. BotArk PeerSync Implementation, Review, and Design Layer Status</h2><p class="diag-link"><a href="/agent-messaging-architecture/en/chapters/ch08-case-study-peersync/#diagram-d6">Read chapter → Chapter 8. Case Study: BotArk PeerSync and General AI Gateway Patterns</a></p><figure class="diagram-figure"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" role="img" aria-label="D6. BotArk PeerSync Layer Status (Verified 2026-12-20 KST)" class="arch-svg">
+
+  <style>
+    .bg { fill: var(--svg-bg, #FAF8F4); }
+    .panel { fill: var(--svg-panel, #FFFFFF); stroke: var(--svg-border, #D6D0C4); stroke-width: 1.5; }
+    .panel-dashed { fill: var(--svg-panel-alt, #F4F1EA); stroke: var(--svg-border-strong, #9B9488); stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .box-blue { fill: var(--svg-blue-bg, #EFF6FF); stroke: var(--svg-blue, #1D4ED8); stroke-width: 1.6; }
+    .box-amber { fill: var(--svg-amber-bg, #FFFBEB); stroke: var(--svg-amber, #B45309); stroke-width: 1.6; }
+    .box-red { fill: var(--svg-red-bg, #FEF2F2); stroke: var(--svg-red, #B91C1C); stroke-width: 1.6; }
+    .box-green { fill: var(--svg-green-bg, #ECFDF5); stroke: var(--svg-green, #047857); stroke-width: 1.6; }
+    .box-slate { fill: var(--svg-slate-bg, #F1F5F9); stroke: var(--svg-slate, #475569); stroke-width: 1.5; }
+    .title { font: 700 16px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .subtitle { font: 600 13.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .label { font: 600 12.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .small { font: 400 11.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-muted, #4B5563); }
+    .mono { font: 600 11.5px 'JetBrains Mono', ui-monospace, monospace; fill: var(--svg-text, #161B26); }
+    .badge-blue { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-blue, #1D4ED8); }
+    .badge-amber { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-amber, #B45309); }
+    .badge-red { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-red, #B91C1C); }
+    .badge-green { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-green, #047857); }
+    .arrow { stroke: var(--svg-stroke, #334155); stroke-width: 1.8; fill: none; }
+    .arrow-blue { stroke: var(--svg-blue, #1D4ED8); stroke-width: 1.8; fill: none; }
+    .arrow-amber { stroke: var(--svg-amber, #B45309); stroke-width: 1.8; fill: none; }
+    .arrow-red { stroke: var(--svg-red, #B91C1C); stroke-width: 2; fill: none; stroke-dasharray: 5 3; }
+    .arrow-green { stroke: var(--svg-green, #047857); stroke-width: 2; fill: none; }
+  </style>
+  <defs>
+    <marker id="m-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-stroke, #334155)"/>
+    </marker>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-blue, #1D4ED8)"/>
+    </marker>
+    <marker id="m-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-amber, #B45309)"/>
+    </marker>
+    <marker id="m-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-red, #B91C1C)"/>
+    </marker>
+    <marker id="m-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-green, #047857)"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="920" height="440" rx="10"/>
+
+  <text x="30" y="38" class="title">D6. BotArk PeerSync Layer Status (Verified 2026-12-20 KST)</text>
+
+  <rect x="30" y="66" width="860" height="50" rx="6" class="box-green"/>
+  <text x="48" y="96" class="mono">PR 2a-i (#212)</text>
+  <rect x="220" y="78" width="132" height="26" rx="13" class="panel"/>
+  <text x="286" y="95" text-anchor="middle" class="badge-green">Merged</text>
+  <text x="372" y="96" class="small">Mechanical move to src/main/crypto/noise/ · byte-identical Muse Noise XX vectors</text>
+  <rect x="30" y="126" width="860" height="50" rx="6" class="box-green"/>
+  <text x="48" y="156" class="mono">PR 2a-ii (#214)</text>
+  <rect x="220" y="138" width="132" height="26" rx="13" class="panel"/>
+  <text x="286" y="155" text-anchor="middle" class="badge-green">Merged</text>
+  <text x="372" y="156" class="small">Persistent static-key injection · NoiseXXResponder · destroy() zeroization · 2³² nonce ceiling</text>
+  <rect x="30" y="186" width="860" height="50" rx="6" class="box-blue"/>
+  <text x="48" y="216" class="mono">PR #217</text>
+  <rect x="220" y="198" width="132" height="26" rx="13" class="panel"/>
+  <text x="286" y="215" text-anchor="middle" class="badge-blue">Open PR</text>
+  <text x="372" y="216" class="small">Local identity (peerId) · fail-closed safeStorage · invite URI · replay guard · pinned peer store</text>
+  <rect x="30" y="246" width="860" height="50" rx="6" class="box-amber"/>
+  <text x="48" y="276" class="mono">PR 2b (RFC #180)</text>
+  <rect x="220" y="258" width="132" height="26" rx="13" class="panel"/>
+  <text x="286" y="275" text-anchor="middle" class="badge-amber">RFC Design Only</text>
+  <text x="372" y="276" class="small">Direct LAN/Tailscale WS · Noise alignment (IKpsk2 vs XX) · persistent idempotency · human DM</text>
+  <rect x="30" y="306" width="860" height="50" rx="6" class="box-amber"/>
+  <text x="48" y="336" class="mono">PR 3a (RFC #180)</text>
+  <rect x="220" y="318" width="132" height="26" rx="13" class="panel"/>
+  <text x="286" y="335" text-anchor="middle" class="badge-amber">RFC Design Only</text>
+  <text x="372" y="336" class="small">Admin Ed25519 RoomRoster (epoch/prevHash) · max 16 members · equivocation detection</text>
+  <rect x="30" y="366" width="860" height="50" rx="6" class="box-amber"/>
+  <text x="48" y="396" class="mono">PR 3b (RFC #180/#195)</text>
+  <rect x="220" y="378" width="132" height="26" rx="13" class="panel"/>
+  <text x="286" y="395" text-anchor="middle" class="badge-amber">RFC Design Only</text>
+  <text x="372" y="396" class="small">BotCert (≤30d) · context-free runner · structural taint · outbound owner gate · loop budgets</text>
+
+</svg>
+</figure></article>
+      
+      <footer class="site-footer"><span>Agent Messaging Architecture · 『에이전트 메시징 아키텍처』</span><span>56 Verified Primary Sources · Bilingual Wiki Edition</span></footer>
+    </main>
+    <aside class="toc-rail" aria-label="On This Page"><div class="toc-title">On This Page</div><ul><li class="toc-l2"><a href="#d1">D1. Single-Principal Orchestration vs. Agentic Messaging Topology</a></li><li class="toc-l2"><a href="#d2">D2. AI Slop Distortion Cascade vs. Live Context Verification</a></li><li class="toc-l2"><a href="#d3">D3. BLP/Biba Boundaries, Read/Write Session Separation, and T2 Declassification Gate</a></li><li class="toc-l2"><a href="#d4">D4. Auditable Causal Log (Provenance DAG) and Peer-Room Isolation</a></li><li class="toc-l2"><a href="#d5">D5. Noise XX Handshake, Owner-Signed Attribution, and Bot Loop Prevention</a></li><li class="toc-l2"><a href="#d6">D6. BotArk PeerSync Implementation, Review, and Design Layer Status</a></li></ul></aside>
+  </div>
+  <script src="/agent-messaging-architecture/assets/app.js" defer></script>
+</body></html>

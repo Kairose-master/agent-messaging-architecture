@@ -1,0 +1,95 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 424" role="img" aria-label="D2. AI Slop Distortion Cascade (Summary Regression) vs. Live Context Verification" class="arch-svg">
+
+  <style>
+    .bg { fill: var(--svg-bg, #FAF8F4); }
+    .panel { fill: var(--svg-panel, #FFFFFF); stroke: var(--svg-border, #D6D0C4); stroke-width: 1.5; }
+    .panel-dashed { fill: var(--svg-panel-alt, #F4F1EA); stroke: var(--svg-border-strong, #9B9488); stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .box-blue { fill: var(--svg-blue-bg, #EFF6FF); stroke: var(--svg-blue, #1D4ED8); stroke-width: 1.6; }
+    .box-amber { fill: var(--svg-amber-bg, #FFFBEB); stroke: var(--svg-amber, #B45309); stroke-width: 1.6; }
+    .box-red { fill: var(--svg-red-bg, #FEF2F2); stroke: var(--svg-red, #B91C1C); stroke-width: 1.6; }
+    .box-green { fill: var(--svg-green-bg, #ECFDF5); stroke: var(--svg-green, #047857); stroke-width: 1.6; }
+    .box-slate { fill: var(--svg-slate-bg, #F1F5F9); stroke: var(--svg-slate, #475569); stroke-width: 1.5; }
+    .title { font: 700 16px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .subtitle { font: 600 13.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .label { font: 600 12.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .small { font: 400 11.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-muted, #4B5563); }
+    .mono { font: 600 11.5px 'JetBrains Mono', ui-monospace, monospace; fill: var(--svg-text, #161B26); }
+    .badge-blue { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-blue, #1D4ED8); }
+    .badge-amber { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-amber, #B45309); }
+    .badge-red { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-red, #B91C1C); }
+    .badge-green { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-green, #047857); }
+    .arrow { stroke: var(--svg-stroke, #334155); stroke-width: 1.8; fill: none; }
+    .arrow-blue { stroke: var(--svg-blue, #1D4ED8); stroke-width: 1.8; fill: none; }
+    .arrow-amber { stroke: var(--svg-amber, #B45309); stroke-width: 1.8; fill: none; }
+    .arrow-red { stroke: var(--svg-red, #B91C1C); stroke-width: 2; fill: none; stroke-dasharray: 5 3; }
+    .arrow-green { stroke: var(--svg-green, #047857); stroke-width: 2; fill: none; }
+  </style>
+  <defs>
+    <marker id="m-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-stroke, #334155)"/>
+    </marker>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-blue, #1D4ED8)"/>
+    </marker>
+    <marker id="m-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-amber, #B45309)"/>
+    </marker>
+    <marker id="m-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-red, #B91C1C)"/>
+    </marker>
+    <marker id="m-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-green, #047857)"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="920" height="424" rx="10"/>
+
+  <text x="30" y="34" class="title">D2. AI Slop Distortion Cascade (Summary Regression) vs. Live Context Verification</text>
+  <rect x="30" y="54" width="860" height="202" rx="8" class="panel"/>
+  <text x="50" y="79" class="badge-red">Summary Regression — Generation cost C_gen → 0 while review cost m·C_verify explodes</text>
+
+  <rect x="50" y="96" width="180" height="74" rx="6" class="box-blue"/>
+  <text x="140" y="124" text-anchor="middle" class="label">Source S₀ (A Local)</text>
+  <text x="140" y="146" text-anchor="middle" class="small">Code · edge cases · invariants</text>
+
+  <line x1="230" y1="133" x2="264" y2="133" class="arrow-amber" marker-end="url(#m-amber)"/>
+
+  <rect x="266" y="96" width="180" height="74" rx="6" class="box-amber"/>
+  <text x="356" y="124" text-anchor="middle" class="label">Hop 1 Digest S₁</text>
+  <text x="356" y="146" text-anchor="middle" class="small">Edge cases pruned</text>
+
+  <line x1="446" y1="133" x2="480" y2="133" class="arrow-amber" marker-end="url(#m-amber)"/>
+
+  <rect x="482" y="96" width="180" height="74" rx="6" class="box-red"/>
+  <text x="572" y="124" text-anchor="middle" class="label">Hop 2 Digest S₂</text>
+  <text x="572" y="146" text-anchor="middle" class="small">Assumptions lost</text>
+
+  <line x1="662" y1="133" x2="696" y2="133" class="arrow-red" marker-end="url(#m-red)"/>
+
+  <rect x="698" y="96" width="172" height="74" rx="6" class="box-red"/>
+  <text x="784" y="124" text-anchor="middle" class="label">Hop 3 Handout S₃ (C)</text>
+  <text x="784" y="146" text-anchor="middle" class="small">Fluent low-SNR prose</text>
+
+  <!-- SNR bar -->
+  <rect x="50" y="186" width="820" height="10" rx="5" fill="#E5E7EB"/>
+  <rect x="50" y="186" width="190" height="10" rx="5" fill="#1D4ED8"/>
+  <rect x="240" y="186" width="200" height="10" fill="#D97706"/>
+  <rect x="440" y="186" width="430" height="10" rx="5" fill="#DC2626"/>
+  <text x="50" y="216" class="small">Signal-to-noise ratio (SNR) &amp; tail-constraint retention decay</text>
+  <text x="50" y="238" class="small">* Note: Model collapse (Shumailov et al. 2024) is a training-time phenomenon, used strictly as a structural analogy for replacement vs. accumulation (Gerstgrasser et al. 2024).</text>
+
+  <!-- Bottom remedy -->
+  <rect x="30" y="274" width="860" height="130" rx="8" class="box-green"/>
+  <text x="50" y="300" class="badge-green">Agentic Messaging Remedy — Primary-Source Accumulation + Direct Cross-Verification</text>
+
+  <rect x="55" y="318" width="275" height="62" rx="6" class="panel"/>
+  <text x="192" y="354" text-anchor="middle" class="label">A's Local Agent (Retains Primary Sources)</text>
+
+  <line x1="332" y1="349" x2="588" y2="349" class="arrow-green" marker-start="url(#m-green)" marker-end="url(#m-green)"/>
+  <rect x="366" y="324" width="188" height="24" rx="4" class="panel"/>
+  <text x="460" y="340" text-anchor="middle" class="small">Source pointers + live invariant checks</text>
+
+  <rect x="590" y="318" width="275" height="62" rx="6" class="panel"/>
+  <text x="727" y="354" text-anchor="middle" class="label">B's Local Agent (Queries &amp; Verifies)</text>
+
+</svg>

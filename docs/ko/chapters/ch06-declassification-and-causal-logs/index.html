@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>6장. 기밀 해제와 감사 가능한 인과 로그 — 에이전트 메시징 아키텍처</title>
+  <link rel="alternate" hreflang="en" href="https://kairose-master.github.io/agent-messaging-architecture/en/chapters/ch06-declassification-and-causal-logs/">
+  <link rel="alternate" hreflang="ko" href="https://kairose-master.github.io/agent-messaging-architecture/ko/chapters/ch06-declassification-and-causal-logs/">
+  <link rel="alternate" hreflang="x-default" href="https://kairose-master.github.io/agent-messaging-architecture/en/chapters/ch06-declassification-and-causal-logs/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,400&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/agent-messaging-architecture/assets/style.css">
+  <script>(function(){var t=localStorage.getItem("ama.theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-theme","dark");})();</script>
+</head>
+<body data-lang="ko" data-base="/agent-messaging-architecture">
+  <header class="topbar"><div class="topbar-inner">
+    <div class="topbar-left">
+      <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
+      <a class="brand" href="/agent-messaging-architecture/ko/"><span class="brand-title">에이전트 메시징 아키텍처</span></a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="/agent-messaging-architecture/ko/">홈</a>
+        <a href="/agent-messaging-architecture/ko/chapters/ch01-after-orchestration/" class="active">목차</a>
+        <a href="/agent-messaging-architecture/ko/wiki/">위키 (40)</a>
+        <a href="/agent-messaging-architecture/ko/diagrams/">도식 (6)</a>
+        <a href="/agent-messaging-architecture/ko/references/">참고문헌 (56)</a>
+      </nav>
+    </div>
+    <div class="topbar-right">
+      <div class="search-wrap"><input type="search" id="searchInput" class="search-input" placeholder="장·위키·개념 검색..." autocomplete="off" aria-label="Search"><div class="search-results" id="searchResults" hidden></div></div>
+      <button class="theme-btn" id="themeBtn" aria-label="테마 전환" title="테마 전환">◐</button>
+      <div class="lang-switch" role="group" aria-label="Language"><a class="lang-btn" href="/agent-messaging-architecture/en/chapters/ch06-declassification-and-causal-logs/" lang="en">EN</a><span class="lang-sep">|</span><a class="lang-btn active" href="/agent-messaging-architecture/ko/chapters/ch06-declassification-and-causal-logs/" lang="ko">한국어</a></div>
+    </div>
+  </div></header>
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Navigation">
+  <div class="sidebar-section"><div class="sidebar-heading">본문</div><ul class="sidebar-list"><li><a href="/agent-messaging-architecture/ko/preface/">머리말</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch01-after-orchestration/">1장. 오케스트레이션 이후: 단일 주체에서 다중 주체로</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch02-bottlenecks-and-slop/">2장. 협업의 병목과 AI Slop: 정보 왜곡의 연쇄</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch03-limits-of-inbox-model/">3장. 왜 이메일·인박스 모델로는 부족한가</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch04-classical-ifc/">4장. 고전 정보 흐름 제어의 부활</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch05-ifc-for-llm-agents/">5장. LLM 에이전트에서의 정보 흐름: 인젝션, 격리, 세션 분리</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch06-declassification-and-causal-logs/" class="active">6장. 기밀 해제와 감사 가능한 인과 로그</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch07-transport-and-identity/">7장. 전송과 신원: 암호학적 귀속과 루프 방지</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch08-case-study-peersync/">8장. 사례 연구: BotArk PeerSync와 범용 AI 게이트웨이 패턴</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch09-principles-and-open-problems/">9장. 설계 원칙과 미해결 과제</a></li></ul></div>
+  <div class="sidebar-section"><div class="sidebar-heading"><a href="/agent-messaging-architecture/ko/wiki/">위키 개념 (40)</a></div><details class="wiki-cat"><summary>Protocols &amp; Standards (5)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/a2a/">A2A 프로토콜</a></li><li><a href="/agent-messaging-architecture/ko/wiki/anp/">에이전트 네트워크 프로토콜</a></li><li><a href="/agent-messaging-architecture/ko/wiki/didcomm/">DIDComm</a></li><li><a href="/agent-messaging-architecture/ko/wiki/fipa-acl-kqml/">FIPA ACL과 KQML</a></li><li><a href="/agent-messaging-architecture/ko/wiki/mcp/">모델 컨텍스트 프로토콜</a></li></ul></details><details class="wiki-cat"><summary>Core Paradigm (2)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/agentic-messaging/">에이전틱 메시징</a></li><li><a href="/agent-messaging-architecture/ko/wiki/single-principal-orchestration/">단일 주체 오케스트레이션</a></li></ul></details><details class="wiki-cat"><summary>Collaboration &amp; Distortion (3)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/ai-slop/">AI 슬롭</a></li><li><a href="/agent-messaging-architecture/ko/wiki/conways-law/">콘웨이의 법칙</a></li><li><a href="/agent-messaging-architecture/ko/wiki/model-collapse/">모델 붕괴</a></li></ul></details><details class="wiki-cat"><summary>Information Flow Control (10)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/asbestos-histar-flume/">Asbestos·HiStar·Flume</a></li><li><a href="/agent-messaging-architecture/ko/wiki/bell-lapadula/">벨-라파둘라 모델</a></li><li><a href="/agent-messaging-architecture/ko/wiki/biba/">비바 무결성 모델</a></li><li><a href="/agent-messaging-architecture/ko/wiki/confinement-problem/">봉쇄 문제</a></li><li><a href="/agent-messaging-architecture/ko/wiki/decentralized-label-model/">분산 레이블 모델</a></li><li><a href="/agent-messaging-architecture/ko/wiki/difc/">분산 정보 흐름 제어</a></li><li><a href="/agent-messaging-architecture/ko/wiki/information-flow-control/">정보 흐름 제어</a></li><li><a href="/agent-messaging-architecture/ko/wiki/lattice-model/">격자 모델</a></li><li><a href="/agent-messaging-architecture/ko/wiki/star-property/">★-속성 (No Write Down)</a></li><li><a href="/agent-messaging-architecture/ko/wiki/taint-tracking/">오염 추적</a></li></ul></details><details class="wiki-cat"><summary>Transport &amp; Identity (7)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/bot-cert/">봇 인증서 (BotCert)</a></li><li><a href="/agent-messaging-architecture/ko/wiki/bot-loop-prevention/">봇 루프(핑퐁) 방지</a></li><li><a href="/agent-messaging-architecture/ko/wiki/cryptographic-attribution/">암호학적 신원 귀속</a></li><li><a href="/agent-messaging-architecture/ko/wiki/double-ratchet/">더블 래칫</a></li><li><a href="/agent-messaging-architecture/ko/wiki/mls/">MLS</a></li><li><a href="/agent-messaging-architecture/ko/wiki/noise-xx/">Noise XX 핸드셰이크</a></li><li><a href="/agent-messaging-architecture/ko/wiki/owner-signed-roster/">소유자 서명 로스터</a></li></ul></details><details class="wiki-cat"><summary>Case Study (1)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/botark-peersync/">BotArk PeerSync</a></li></ul></details><details class="wiki-cat"><summary>Agent Security (5)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/camel/">CaMeL</a></li><li><a href="/agent-messaging-architecture/ko/wiki/dual-llm-pattern/">이중 LLM 패턴</a></li><li><a href="/agent-messaging-architecture/ko/wiki/fides/">FIDES</a></li><li><a href="/agent-messaging-architecture/ko/wiki/indirect-prompt-injection/">간접 프롬프트 인젝션</a></li><li><a href="/agent-messaging-architecture/ko/wiki/read-write-session-separation/">읽기·쓰기 세션 분리</a></li></ul></details><details class="wiki-cat"><summary>Declassification &amp; Audit (6)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/causal-log/">감사 가능한 인과 로그</a></li><li><a href="/agent-messaging-architecture/ko/wiki/declassification/">기밀 해제</a></li><li><a href="/agent-messaging-architecture/ko/wiki/owner-approval-gate/">소유자 승인 게이트</a></li><li><a href="/agent-messaging-architecture/ko/wiki/peer-room-isolation/">피어 방 격리</a></li><li><a href="/agent-messaging-architecture/ko/wiki/provenance/">출처 추적</a></li><li><a href="/agent-messaging-architecture/ko/wiki/t2-approval-gate/">T2 승인 게이트</a></li></ul></details><details class="wiki-cat"><summary>Messaging Models (1)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/inbox-model/">인박스 모델</a></li></ul></details></div>
+  <div class="sidebar-section"><div class="sidebar-heading">부속</div><ul class="sidebar-list"><li><a href="/agent-messaging-architecture/ko/diagrams/">도식 (6)</a></li><li><a href="/agent-messaging-architecture/ko/references/">참고문헌 (56)</a></li></ul></div>
+</aside>
+    <main class="content" id="mainContent">
+      <article class="prose"><h1 id="6장-기밀-해제와-감사-가능한-인과-로그">6장. 기밀 해제와 감사 가능한 인과 로그</h1>
+<p>완전한 비간섭(noninterference)—높은 보안 등급의 어떤 정보도 낮은 등급으로 한 비트도 흐르지 못하게 막는 상태—은 수학적으로는 깔끔하지만 협업 시스템에서는 쓸모가 없다. 내 에이전트가 로컬 스펙 문서에서 확인한 인터페이스 제약 조건을 상대방 팀의 에이전트에게 알려 주는 행위 자체가 본질적으로 <strong>통제된 정보 방출</strong>이기 때문이다.</p>
+<p>따라서 실용적인 에이전틱 메시징 아키텍처는 두 기둥 위에 서야 한다. 첫째는 높은 등급의 정보가 낮은 등급의 방으로 나갈 때 반드시 통과해야 하는 <strong>명시적 <a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/declassification/">기밀 해제</a></strong>이고, 둘째는 LLM 텍스트의 문장 단위 영향 추적이 불가능한 현실을 보완하는 <strong><a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/causal-log/">감사 가능한 인과 로그</a></strong>와 <strong><a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/peer-room-isolation/">격리된 피어 방 컨텍스트</a></strong>다.</p>
+<h2 id="61-기밀-해제의-네-차원-무엇누가어디서언제">6.1 기밀 해제의 네 차원: 무엇·누가·어디서·언제</h2>
+<p>Sabelfeld와 Sands(<sup class="cite"><a href="#fn-sabelfeld2009" title="Declassification: Dimensions and principles">[1]</a></sup>)는 기밀 해제 정책을 체계화하면서 네 가지 직교하는 차원을 제시했다. 에이전틱 메시징에서 발신 승인 정책을 설계할 때 이 네 차원은 그대로 체크리스트가 된다.</p>
+<div class="table-wrap"><table><thead><tr><th>차원</th><th>질문</th><th>에이전틱 메시징에서의 구체화</th></tr></thead><tbody><tr><td><strong>What (무엇을)</strong></td><td>비밀 전체가 아니라 어떤 파생 정보만 방출하는가?</td><td>원문 파일 전체가 아니라 요약 초안, 특정 스펙 항목, 혹은 익명화된 사실</td></tr><tr><td><strong>Who (누가)</strong></td><td>누가 기밀 해제를 허가할 권한을 가지는가?</td><td><a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/decentralized-label-model/">DLM</a>(<sup class="cite"><a href="#fn-myers2000" title="Protecting privacy using the decentralized label model">[2]</a></sup>) 원칙에 따라 오직 <strong>데이터 소유자 본인</strong>(봇이나 타 피어가 아님)</td></tr><tr><td><strong>Where (어디서)</strong></td><td>시스템의 어느 경계 지점에서 등급이 낮아지는가?</td><td>로컬 읽기 세션에서 외부 방 전송 계층으로 넘어가는 단일 <a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/t2-approval-gate/">승인 게이트</a></td></tr><tr><td><strong>When (언제)</strong></td><td>어떤 조건·시점에 방출이 허용되는가?</td><td>소유자의 명시적 확인 이후, 혹은 특정 만료 기한·단발성 범위 안에서만</td></tr></tbody></table></div>
+<p>이 네 차원 중 하나라도 빠지면 기밀 해제는 우회로(backdoor)로 전락한다. 특히 <strong>Who</strong> 차원이 핵심이다. 프롬프트 인젝션에 걸린 봇이 스스로 &quot;이 내용은 기밀이 아니므로 내보내겠다&quot;고 결정한다면, 그것은 기밀 해제가 아니라 권한 탈취다.</p>
+<h2 id="62-소유자-승인-게이트t2를-기밀-해제로-보기">6.2 소유자 승인 게이트(T2)를 기밀 해제로 보기</h2>
+<p>범용 AI 게이트웨이와 다중 주체 메시징 설계에서 외부 발송·상태 변경·기밀 경계 횡단에 사람의 명시적 확인을 요구하는 경계를 <strong><a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/t2-approval-gate/">T2 승인 게이트</a></strong> 또는 <strong><a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/owner-approval-gate/">소유자 승인 게이트</a></strong>라 부르자.</p>
+<p>정보 흐름 제어 관점에서 이 게이트는 단순한 UX 확인 팝업이 아니다. 그것은 <strong>신뢰된 기밀 해제자(trusted declassifier)</strong>다. 게이트가 제 역할을 하려면 다음 네 가지 구조적 조건을 만족해야 한다.</p>
+<ol><li><strong>내용 불변성(WYSIWYS):</strong> 소유자가 화면에서 승인한 정확한 메시지 본문과 첨부 출처 목록이 해시로 고정되어, 승인 직후 LLM이 본문을 다시 고쳐 쓰지 못해야 한다.</li><li><strong>출처 가시성:</strong> 초안을 생성할 때 참조한 로컬 파일, 메모리 조각, 이전 스레드 목록을 함께 표시해야 한다(<sup class="cite"><a href="#fn-botark_i195" title="PeerSync group rooms: design questions and the product direction I have in mind (multi-owner humans + bots in one room)">[3]</a></sup>). 소유자가 &quot;무엇을 근거로 썼는지&quot;를 모르면 승인 판단 자체가 불가능하다.</li><li><strong>단발성(non-ambient) 권한:</strong> 한 번의 승인이 해당 방에 대한 영구 자동 전송 권한으로 확대되어서는 안 된다.</li><li><strong>우회 불가성:</strong> 로컬 읽기 세션에는 이 게이트를 거치지 않고 외부 소켓에 직접 쓸 수 있는 도구가 아예 노출되지 않아야 한다.</li></ol>
+<h2 id="63-출처provenance와-전-시스템-감사-로그-camflow">6.3 출처(Provenance)와 전 시스템 감사 로그: CamFlow</h2>
+<p>기밀 해제 게이트가 <strong>사전(ex-ante) 강제</strong>라면, <strong><a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/provenance/">출처 추적(provenance)</a></strong>은 <strong>사후(ex-post) 감사와 인과 재구성</strong>을 맡는다. 운영체제 보안에서 Pasquier 등(<sup class="cite"><a href="#fn-pasquier2017" title="Practical whole-system provenance capture">[4]</a></sup>)은 리눅스 보안 모듈(LSM) 수준에서 프로세스·파일·소켓 간의 모든 읽기/쓰기 인과 관계를 방향성 비순환 그래프(DAG)로 기록하는 전 시스템 출처 캡처 시스템 <strong>CamFlow</strong>를 구현했다.</p>
+<p>CamFlow의 핵심 통찰은 <strong>애플리케이션이 자발적으로 남기는 텍스트 로그는 신뢰할 수 없다</strong>는 것이다. 애플리케이션(여기서는 LLM 에이전트)이 오염되거나 오작동하면 로그 자체를 누락하거나 거짓으로 쓸 수 있다. 따라서 인과 그래프는 모델 바깥의 <strong>런타임·게이트웨이 계층이 결정론적으로 캡처</strong>해야 한다.</p>
+<h2 id="64-에이전트-실행-출처와-인과-리플레이">6.4 에이전트 실행 출처와 인과 리플레이</h2>
+<p>최근 LLM 에이전트 보안 연구에서도 출처 그래프와 사후 리플레이가 핵심 도구로 부상하고 있다.</p>
+<ul><li><strong>Agent-Sentry (<sup class="cite"><a href="#fn-sequeira2026" title="Agent-Sentry: Bounding LLM Agents via Execution Provenance">[5]</a></sup>):</strong> Sequeira 등은 에이전트의 실행 출처(execution provenance)를 추적해, 비신뢰 입력에서 비롯된 인과 경로가 권한 있는 행동으로 이어지는 것을 경계 짓는 구조를 제안했다.</li><li><strong>Causal Agent Replay (<sup class="cite"><a href="#fn-shah2026" title="Causal Agent Replay: Counterfactual Attribution for LLM-Agent Failures">[6]</a></sup>):</strong> Shah는 에이전트 실패의 원인을 규명하기 위해 실행 트레이스를 반사실적(counterfactual)으로 리플레이하여, 어느 단계의 입력이나 도구 결과가 최종 실패에 인과적으로 기여했는지 귀속(attribution)하는 방법을 제시했다.</li></ul>
+<p>이 두 연구가 시사하는 바는 분명하다. <a class="chapter-link" href="/agent-messaging-architecture/ko/chapters/ch05-ifc-for-llm-agents/">5장</a>에서 확인했듯 LLM 내부의 어텐션 가중치에서 문장 단위 기밀 기여도를 추출하는 것은 아직 어렵지만, <strong>런타임 수준에서 컨텍스트 윈도우에 무엇을 넣었고 어떤 순서로 도구·승인·전송이 일어났는지는 100% 결정론적으로 기록하고 리플레이할 수 있다.</strong></p>
+<h2 id="65-감사-가능한-컨텍스트-윈도우-로그의-레코드-모델">6.5 감사 가능한 컨텍스트 윈도우 로그의 레코드 모델</h2>
+<p>실무 에이전트 게이트웨이에서 구현 가능한 <strong><a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/causal-log/">감사 가능한 인과 로그</a></strong>의 최소 레코드 모델은 다음 다섯 가지 이벤트 노드와 부모 참조(<code>parent_ids</code>)로 구성된다.</p>
+<div class="table-wrap"><table><thead><tr><th>이벤트 유형</th><th>필수 필드</th><th>보안·감사 역할</th></tr></thead><tbody><tr><td><code>INGEST</code></td><td><code>event_id</code>, <code>room_id</code>, <code>sender_peer_id</code>, <code>taint_label</code>, <code>content_hash</code></td><td>외부 입력 유입 시점과 오염 등급 고정</td></tr><tr><td><code>CONTEXT_READ</code></td><td><code>event_id</code>, <code>session_id</code>, <code>source_uri</code>, <code>conf_label</code>, <code>slice_hash</code></td><td>세션이 실제로 읽은 로컬 출처 목록 고정</td></tr><tr><td><code>MODEL_GEN</code></td><td><code>event_id</code>, <code>session_id</code>, <code>parent_ids[]</code>, <code>model_id</code>, <code>output_hash</code></td><td>생성 시점의 정확한 컨텍스트 입력 집합 연결</td></tr><tr><td><code>DECLASSIFY</code></td><td><code>event_id</code>, <code>parent_ids[]</code>, <code>approver_id</code>, <code>approved_hash</code>, <code>timestamp</code></td><td>소유자 기밀 해제 결정과 대상 해시 증명</td></tr><tr><td><code>EMIT</code></td><td><code>event_id</code>, <code>parent_ids[]</code>, <code>target_room_id</code>, <code>frame_sig</code>, <code>wire_hash</code></td><td>외부 방 전송 사실과 암호학적 서명 연결</td></tr></tbody></table></div>
+<p>이 로그가 추가 전용(append-only) 해시 체인으로 유지되면, 사후에 어떤 유출이나 오작동이 의심될 때 <code>EMIT</code> 노드에서 <code>parent_ids</code>를 거슬러 올라가 <strong>(1) 어떤 로컬 출처(<code>CONTEXT_READ</code>)가 컨텍스트에 들어갔는지, (2) 어떤 외부 입력(<code>INGEST</code>)이 같은 창에 섞였는지, (3) 누가 어떤 해시를 승인(<code>DECLASSIFY</code>)했는지</strong>를 즉시 재구성할 수 있다.</p>
+<h2 id="66-격리된-피어-방-컨텍스트-기본값-무맥락-세션">6.6 격리된 피어 방 컨텍스트: 기본값 무맥락 세션</h2>
+<p>감사 로그와 기밀 해제 게이트의 운영 부담(특히 승인 피로)을 줄이는 가장 효과적인 방법은 <strong>기본값을 무맥락 격리 세션으로 두는 것</strong>이다.</p>
+<p><a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/botark-peersync/">BotArk PeerSync</a>의 설계 논의(<sup class="cite"><a href="#fn-botark_i195" title="PeerSync group rooms: design questions and the product direction I have in mind (multi-owner humans + bots in one room)">[3]</a></sup>, <sup class="cite"><a href="#fn-botark_rfc" title="PeerSync: BotArk-to-BotArk messaging (design draft, docs/peer-sync/README.md)">[7]</a></sup>)는 이 원칙을 명확히 보여 준다. 피어 방에서 봇이 실행될 때는 다음 네 가지가 기본값으로 차단된다.</p>
+<ol><li>로컬 장기 메모리 비접근</li><li>소유자의 이전 개인 채팅 이력 비접근</li><li>로컬 파일시스템 및 MCP 도구 비접근</li><li>워크스페이스 내부 제어 명령(<code>[TOOL]</code>, <code>[HANDOFF]</code>, <code>[FINAL]</code> 등) 비활성화 및 줄 첫머리 마커 이스케이프</li></ol>
+<p>세션이 애초에 읽은 로컬 기밀이 없다면(<span class="math-inline">L<sub><span class="m-txt">read</span></sub> = ⊥</span>), 그 세션이 외부 방에 답을 쓰더라도 로컬 기밀 유출은 구조적으로 불가능하다. 반대로 소유자가 명시적으로 특정 문서나 스펙 요약을 방에 연결(opt-in)하기로 결정할 때만 기밀 해제 게이트와 출처 목록 표시가 작동한다. 이 조합은 <strong>안전한 기본 경로(zero local context)</strong>와 <strong>감시되는 예외 경로(explicit declassification)</strong>를 분리한다.</p>
+<figure class="diagram-figure" id="diagram-d4"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 434" role="img" aria-label="D4. 감사 가능한 인과 로그(Provenance DAG) &amp; 피어 방 격리" class="arch-svg">
+
+  <style>
+    .bg { fill: var(--svg-bg, #FAF8F4); }
+    .panel { fill: var(--svg-panel, #FFFFFF); stroke: var(--svg-border, #D6D0C4); stroke-width: 1.5; }
+    .panel-dashed { fill: var(--svg-panel-alt, #F4F1EA); stroke: var(--svg-border-strong, #9B9488); stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .box-blue { fill: var(--svg-blue-bg, #EFF6FF); stroke: var(--svg-blue, #1D4ED8); stroke-width: 1.6; }
+    .box-amber { fill: var(--svg-amber-bg, #FFFBEB); stroke: var(--svg-amber, #B45309); stroke-width: 1.6; }
+    .box-red { fill: var(--svg-red-bg, #FEF2F2); stroke: var(--svg-red, #B91C1C); stroke-width: 1.6; }
+    .box-green { fill: var(--svg-green-bg, #ECFDF5); stroke: var(--svg-green, #047857); stroke-width: 1.6; }
+    .box-slate { fill: var(--svg-slate-bg, #F1F5F9); stroke: var(--svg-slate, #475569); stroke-width: 1.5; }
+    .title { font: 700 16px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .subtitle { font: 600 13.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .label { font: 600 12.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .small { font: 400 11.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-muted, #4B5563); }
+    .mono { font: 600 11.5px 'JetBrains Mono', ui-monospace, monospace; fill: var(--svg-text, #161B26); }
+    .badge-blue { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-blue, #1D4ED8); }
+    .badge-amber { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-amber, #B45309); }
+    .badge-red { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-red, #B91C1C); }
+    .badge-green { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-green, #047857); }
+    .arrow { stroke: var(--svg-stroke, #334155); stroke-width: 1.8; fill: none; }
+    .arrow-blue { stroke: var(--svg-blue, #1D4ED8); stroke-width: 1.8; fill: none; }
+    .arrow-amber { stroke: var(--svg-amber, #B45309); stroke-width: 1.8; fill: none; }
+    .arrow-red { stroke: var(--svg-red, #B91C1C); stroke-width: 2; fill: none; stroke-dasharray: 5 3; }
+    .arrow-green { stroke: var(--svg-green, #047857); stroke-width: 2; fill: none; }
+  </style>
+  <defs>
+    <marker id="m-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-stroke, #334155)"/>
+    </marker>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-blue, #1D4ED8)"/>
+    </marker>
+    <marker id="m-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-amber, #B45309)"/>
+    </marker>
+    <marker id="m-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-red, #B91C1C)"/>
+    </marker>
+    <marker id="m-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-green, #047857)"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="920" height="434" rx="10"/>
+
+  <text x="30" y="34" class="title">D4. 감사 가능한 인과 로그(Provenance DAG) &amp; 피어 방 격리</text>
+  <rect x="30" y="54" width="860" height="250" rx="8" class="panel"/>
+  <text x="50" y="80" class="badge-blue">호스트 메인 프로세스 (신뢰 참조 모니터 · 브랜드 Taint 경계)</text>
+
+  <!-- Two input nodes -->
+  <rect x="52" y="102" width="180" height="66" rx="6" class="box-amber"/>
+  <text x="142" y="129" text-anchor="middle" class="mono">1. INGEST</text>
+  <text x="142" y="151" text-anchor="middle" class="small">sender_peer_id · taint</text>
+
+  <rect x="52" y="196" width="180" height="66" rx="6" class="box-blue"/>
+  <text x="142" y="223" text-anchor="middle" class="mono">2. CONTEXT_READ</text>
+  <text x="142" y="245" text-anchor="middle" class="small">source_uri · slice_hash</text>
+
+  <!-- Edges to MODEL_GEN -->
+  <path d="M 232 135 L 272 135 L 272 175 L 296 175" class="arrow-amber" marker-end="url(#m-amber)"/>
+  <path d="M 232 229 L 272 229 L 272 191 L 296 191" class="arrow-blue" marker-end="url(#m-blue)"/>
+
+  <rect x="298" y="150" width="180" height="66" rx="6" class="box-slate"/>
+  <text x="388" y="177" text-anchor="middle" class="mono">3. MODEL_GEN</text>
+  <text x="388" y="199" text-anchor="middle" class="small">parent_ids[] · output_hash</text>
+
+  <line x1="478" y1="183" x2="516" y2="183" class="arrow" marker-end="url(#m-slate)"/>
+
+  <rect x="518" y="150" width="180" height="66" rx="6" class="box-green"/>
+  <text x="608" y="177" text-anchor="middle" class="mono">4. DECLASSIFY</text>
+  <text x="608" y="199" text-anchor="middle" class="small">owner_id · approved_hash</text>
+
+  <line x1="698" y1="183" x2="736" y2="183" class="arrow-green" marker-end="url(#m-green)"/>
+
+  <rect x="738" y="150" width="132" height="66" rx="6" class="box-blue"/>
+  <text x="804" y="177" text-anchor="middle" class="mono">5. EMIT</text>
+  <text x="804" y="199" text-anchor="middle" class="small">frame_sig · wire_hash</text>
+
+  <!-- Replay arrow underneath -->
+  <path d="M 804 218 L 804 282 L 142 282 L 142 266" class="arrow-blue" stroke-dasharray="5 3" marker-end="url(#m-blue)"/>
+
+  <!-- Bottom info strips -->
+  <rect x="30" y="320" width="860" height="42" rx="6" class="box-green"/>
+  <text x="50" y="346" class="small">기본값 피어 방 경로: CONTEXT_READ = ∅ (무맥락 격리 세션 → 로컬 기밀 유출 구조적 불가)</text>
+
+  <rect x="30" y="374" width="860" height="42" rx="6" class="box-slate"/>
+  <text x="50" y="400" class="small">사후 감사 &amp; 반사실적 리플레이 (EMIT에서 parent_ids 역추적 → 실제 컨텍스트·승인 증명)</text>
+
+</svg>
+<figcaption>D4. 감사 가능한 인과 로그(Provenance DAG)와 피어 방 격리</figcaption></figure>
+<h2 id="67-사전-강제와-사후-감사의-결합">6.7 사전 강제와 사후 감사의 결합</h2>
+<p>정리하면, 에이전틱 메시징의 정보 흐름 방어는 단일 메커니즘이 아니라 세 계층의 결합이다.</p>
+<ul><li><strong>예방 계층(사전):</strong> <a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/peer-room-isolation/">무맥락 피어 방 격리</a> + <a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/read-write-session-separation/">읽기·쓰기 세션 분리</a> + <a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/fides/">IFC/오염 경계</a>(<sup class="cite"><a href="#fn-costa2025" title="Securing AI Agents with Information-Flow Control">[8]</a></sup>).</li><li><strong>통제 계층(경계):</strong> <a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/t2-approval-gate/">T2 소유자 기밀 해제 게이트</a>(<sup class="cite"><a href="#fn-sabelfeld2009" title="Declassification: Dimensions and principles">[1]</a></sup>).</li><li><strong>증명 계층(사후):</strong> <a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/causal-log/">감사 가능한 인과 로그</a> 및 리플레이(<sup class="cite"><a href="#fn-pasquier2017" title="Practical whole-system provenance capture">[4]</a></sup>, <sup class="cite"><a href="#fn-sequeira2026" title="Agent-Sentry: Bounding LLM Agents via Execution Provenance">[5]</a></sup>, <sup class="cite"><a href="#fn-shah2026" title="Causal Agent Replay: Counterfactual Attribution for LLM-Agent Failures">[6]</a></sup>).</li></ul>
+<p>이제 정보 흐름과 감사 경계가 자리 잡았다. 그러나 이 모든 경계는 &quot;지금 메시지를 보낸 상대가 정말 Alice이고, 그 봇이 정말 Alice의 승인 아래 발화했는가?&quot;가 보장될 때만 의미를 가진다. 다음 <a class="chapter-link" href="/agent-messaging-architecture/ko/chapters/ch07-transport-and-identity/">7장</a>에서는 암호학적 신원 귀속, 전송 계층, 에이전트 프로토콜, 그리고 봇 루프 방지를 다룬다.</p><section class="page-footnotes" aria-label="이 페이지의 참고문헌"><h2>이 페이지의 참고문헌</h2><ol><li id="fn-sabelfeld2009"><span class="fn-num">[1]</span> <strong>Declassification: Dimensions and principles</strong> — Andrei Sabelfeld, David Sands (2009). <em>Journal of Computer Security 17(5): 517–548</em>. <a href="/agent-messaging-architecture/ko/references/#ref-sabelfeld2009">[ref]</a> <a href="https://doi.org/10.3233/JCS-2009-0352" target="_blank" rel="noopener">↗</a></li><li id="fn-myers2000"><span class="fn-num">[2]</span> <strong>Protecting privacy using the decentralized label model</strong> — Andrew C. Myers, Barbara Liskov (2000). <em>ACM TOSEM 9(4): 410–442</em>. <a href="/agent-messaging-architecture/ko/references/#ref-myers2000">[ref]</a> <a href="https://doi.org/10.1145/363516.363526" target="_blank" rel="noopener">↗</a></li><li id="fn-botark_i195"><span class="fn-num">[3]</span> <strong>PeerSync group rooms: design questions and the product direction I have in mind (multi-owner humans + bots in one room)</strong> — qybaihe/botark (public repo, MIT) (2026). <em>GitHub issue #195 — closed</em>. <a href="/agent-messaging-architecture/ko/references/#ref-botark_i195">[ref]</a> <a href="https://github.com/qybaihe/botark/issues/195" target="_blank" rel="noopener">↗</a></li><li id="fn-pasquier2017"><span class="fn-num">[4]</span> <strong>Practical whole-system provenance capture</strong> — Thomas Pasquier, Xueyuan Han, Mark Goldstein, Thomas Moyer et al. (2017). <em>SoCC 2017: 405–418 (CamFlow)</em>. <a href="/agent-messaging-architecture/ko/references/#ref-pasquier2017">[ref]</a> <a href="https://doi.org/10.1145/3127479.3129249" target="_blank" rel="noopener">↗</a></li><li id="fn-sequeira2026"><span class="fn-num">[5]</span> <strong>Agent-Sentry: Bounding LLM Agents via Execution Provenance</strong> — Rohan Sequeira, Stavros Damianakis, Umar Iqbal, Konstantinos Psounis (2026). <em>arXiv</em>. <a href="/agent-messaging-architecture/ko/references/#ref-sequeira2026">[ref]</a> <a href="https://arxiv.org/abs/2603.22868" target="_blank" rel="noopener">↗</a></li><li id="fn-shah2026"><span class="fn-num">[6]</span> <strong>Causal Agent Replay: Counterfactual Attribution for LLM-Agent Failures</strong> — Jaineet Shah (2026). <em>arXiv</em>. <a href="/agent-messaging-architecture/ko/references/#ref-shah2026">[ref]</a> <a href="https://arxiv.org/abs/2606.08275" target="_blank" rel="noopener">↗</a></li><li id="fn-botark_rfc"><span class="fn-num">[7]</span> <strong>PeerSync: BotArk-to-BotArk messaging (design draft, docs/peer-sync/README.md)</strong> — qybaihe/botark (2026). <em>main 브랜치 공개 문서</em>. <a href="/agent-messaging-architecture/ko/references/#ref-botark_rfc">[ref]</a> <a href="https://github.com/qybaihe/botark/blob/main/docs/peer-sync/README.md" target="_blank" rel="noopener">↗</a></li><li id="fn-costa2025"><span class="fn-num">[8]</span> <strong>Securing AI Agents with Information-Flow Control</strong> — Manuel Costa, Boris Köpf, Aashish Kolluri, Andrew Paverd et al. (2025). <em>arXiv (FIDES)</em>. <a href="/agent-messaging-architecture/ko/references/#ref-costa2025">[ref]</a> <a href="https://arxiv.org/abs/2505.23643" target="_blank" rel="noopener">↗</a></li></ol><p class="fn-all"><a href="/agent-messaging-architecture/ko/references/">전체 참고문헌 보기 →</a></p></section></article>
+      <nav class="pager" aria-label="Chapter navigation"><a class="pager-link prev" href="/agent-messaging-architecture/ko/chapters/ch05-ifc-for-llm-agents/"><span class="pager-dir">← 이전</span><span class="pager-title">5장. LLM 에이전트에서의 정보 흐름: 인젝션, 격리, 세션 분리</span></a><a class="pager-link next" href="/agent-messaging-architecture/ko/chapters/ch07-transport-and-identity/"><span class="pager-dir">다음 →</span><span class="pager-title">7장. 전송과 신원: 암호학적 귀속과 루프 방지</span></a></nav>
+      <footer class="site-footer"><span>Agent Messaging Architecture · 『에이전트 메시징 아키텍처』</span><span>56 Verified Primary Sources · Bilingual Wiki Edition</span></footer>
+    </main>
+    <aside class="toc-rail" aria-label="이 페이지 목차"><div class="toc-title">이 페이지 목차</div><ul><li class="toc-l2"><a href="#61-기밀-해제의-네-차원-무엇누가어디서언제">6.1 기밀 해제의 네 차원: 무엇·누가·어디서·언제</a></li><li class="toc-l2"><a href="#62-소유자-승인-게이트t2를-기밀-해제로-보기">6.2 소유자 승인 게이트(T2)를 기밀 해제로 보기</a></li><li class="toc-l2"><a href="#63-출처provenance와-전-시스템-감사-로그-camflow">6.3 출처(Provenance)와 전 시스템 감사 로그: CamFlow</a></li><li class="toc-l2"><a href="#64-에이전트-실행-출처와-인과-리플레이">6.4 에이전트 실행 출처와 인과 리플레이</a></li><li class="toc-l2"><a href="#65-감사-가능한-컨텍스트-윈도우-로그의-레코드-모델">6.5 감사 가능한 컨텍스트 윈도우 로그의 레코드 모델</a></li><li class="toc-l2"><a href="#66-격리된-피어-방-컨텍스트-기본값-무맥락-세션">6.6 격리된 피어 방 컨텍스트: 기본값 무맥락 세션</a></li><li class="toc-l2"><a href="#67-사전-강제와-사후-감사의-결합">6.7 사전 강제와 사후 감사의 결합</a></li></ul></aside>
+  </div>
+  <script src="/agent-messaging-architecture/assets/app.js" defer></script>
+</body></html>

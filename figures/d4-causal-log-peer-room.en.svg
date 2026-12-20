@@ -1,0 +1,90 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 434" role="img" aria-label="D4. Auditable Causal Log (Provenance DAG) &amp; Peer-Room Isolation" class="arch-svg">
+
+  <style>
+    .bg { fill: var(--svg-bg, #FAF8F4); }
+    .panel { fill: var(--svg-panel, #FFFFFF); stroke: var(--svg-border, #D6D0C4); stroke-width: 1.5; }
+    .panel-dashed { fill: var(--svg-panel-alt, #F4F1EA); stroke: var(--svg-border-strong, #9B9488); stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .box-blue { fill: var(--svg-blue-bg, #EFF6FF); stroke: var(--svg-blue, #1D4ED8); stroke-width: 1.6; }
+    .box-amber { fill: var(--svg-amber-bg, #FFFBEB); stroke: var(--svg-amber, #B45309); stroke-width: 1.6; }
+    .box-red { fill: var(--svg-red-bg, #FEF2F2); stroke: var(--svg-red, #B91C1C); stroke-width: 1.6; }
+    .box-green { fill: var(--svg-green-bg, #ECFDF5); stroke: var(--svg-green, #047857); stroke-width: 1.6; }
+    .box-slate { fill: var(--svg-slate-bg, #F1F5F9); stroke: var(--svg-slate, #475569); stroke-width: 1.5; }
+    .title { font: 700 16px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .subtitle { font: 600 13.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .label { font: 600 12.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .small { font: 400 11.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-muted, #4B5563); }
+    .mono { font: 600 11.5px 'JetBrains Mono', ui-monospace, monospace; fill: var(--svg-text, #161B26); }
+    .badge-blue { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-blue, #1D4ED8); }
+    .badge-amber { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-amber, #B45309); }
+    .badge-red { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-red, #B91C1C); }
+    .badge-green { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-green, #047857); }
+    .arrow { stroke: var(--svg-stroke, #334155); stroke-width: 1.8; fill: none; }
+    .arrow-blue { stroke: var(--svg-blue, #1D4ED8); stroke-width: 1.8; fill: none; }
+    .arrow-amber { stroke: var(--svg-amber, #B45309); stroke-width: 1.8; fill: none; }
+    .arrow-red { stroke: var(--svg-red, #B91C1C); stroke-width: 2; fill: none; stroke-dasharray: 5 3; }
+    .arrow-green { stroke: var(--svg-green, #047857); stroke-width: 2; fill: none; }
+  </style>
+  <defs>
+    <marker id="m-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-stroke, #334155)"/>
+    </marker>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-blue, #1D4ED8)"/>
+    </marker>
+    <marker id="m-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-amber, #B45309)"/>
+    </marker>
+    <marker id="m-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-red, #B91C1C)"/>
+    </marker>
+    <marker id="m-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-green, #047857)"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="920" height="434" rx="10"/>
+
+  <text x="30" y="34" class="title">D4. Auditable Causal Log (Provenance DAG) &amp; Peer-Room Isolation</text>
+  <rect x="30" y="54" width="860" height="250" rx="8" class="panel"/>
+  <text x="50" y="80" class="badge-blue">Host Main Process (Trusted Reference Monitor · Branded Taint Boundary)</text>
+
+  <!-- Two input nodes -->
+  <rect x="52" y="102" width="180" height="66" rx="6" class="box-amber"/>
+  <text x="142" y="129" text-anchor="middle" class="mono">1. INGEST</text>
+  <text x="142" y="151" text-anchor="middle" class="small">sender_peer_id · taint</text>
+
+  <rect x="52" y="196" width="180" height="66" rx="6" class="box-blue"/>
+  <text x="142" y="223" text-anchor="middle" class="mono">2. CONTEXT_READ</text>
+  <text x="142" y="245" text-anchor="middle" class="small">source_uri · slice_hash</text>
+
+  <!-- Edges to MODEL_GEN -->
+  <path d="M 232 135 L 272 135 L 272 175 L 296 175" class="arrow-amber" marker-end="url(#m-amber)"/>
+  <path d="M 232 229 L 272 229 L 272 191 L 296 191" class="arrow-blue" marker-end="url(#m-blue)"/>
+
+  <rect x="298" y="150" width="180" height="66" rx="6" class="box-slate"/>
+  <text x="388" y="177" text-anchor="middle" class="mono">3. MODEL_GEN</text>
+  <text x="388" y="199" text-anchor="middle" class="small">parent_ids[] · output_hash</text>
+
+  <line x1="478" y1="183" x2="516" y2="183" class="arrow" marker-end="url(#m-slate)"/>
+
+  <rect x="518" y="150" width="180" height="66" rx="6" class="box-green"/>
+  <text x="608" y="177" text-anchor="middle" class="mono">4. DECLASSIFY</text>
+  <text x="608" y="199" text-anchor="middle" class="small">owner_id · approved_hash</text>
+
+  <line x1="698" y1="183" x2="736" y2="183" class="arrow-green" marker-end="url(#m-green)"/>
+
+  <rect x="738" y="150" width="132" height="66" rx="6" class="box-blue"/>
+  <text x="804" y="177" text-anchor="middle" class="mono">5. EMIT</text>
+  <text x="804" y="199" text-anchor="middle" class="small">frame_sig · wire_hash</text>
+
+  <!-- Replay arrow underneath -->
+  <path d="M 804 218 L 804 282 L 142 282 L 142 266" class="arrow-blue" stroke-dasharray="5 3" marker-end="url(#m-blue)"/>
+
+  <!-- Bottom info strips -->
+  <rect x="30" y="320" width="860" height="42" rx="6" class="box-green"/>
+  <text x="50" y="346" class="small">Default Peer-Room Path: CONTEXT_READ = ∅ (Context-free isolated session → zero local secret exposure)</text>
+
+  <rect x="30" y="374" width="860" height="42" rx="6" class="box-slate"/>
+  <text x="50" y="400" class="small">Post-Hoc Audit &amp; Counterfactual Replay (Walk parent_ids backward from EMIT → verify exact inputs &amp; approval)</text>
+
+</svg>

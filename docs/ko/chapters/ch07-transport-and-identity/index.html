@@ -1,0 +1,202 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>7장. 전송과 신원: 암호학적 귀속과 루프 방지 — 에이전트 메시징 아키텍처</title>
+  <link rel="alternate" hreflang="en" href="https://kairose-master.github.io/agent-messaging-architecture/en/chapters/ch07-transport-and-identity/">
+  <link rel="alternate" hreflang="ko" href="https://kairose-master.github.io/agent-messaging-architecture/ko/chapters/ch07-transport-and-identity/">
+  <link rel="alternate" hreflang="x-default" href="https://kairose-master.github.io/agent-messaging-architecture/en/chapters/ch07-transport-and-identity/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,400&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/agent-messaging-architecture/assets/style.css">
+  <script>(function(){var t=localStorage.getItem("ama.theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-theme","dark");})();</script>
+</head>
+<body data-lang="ko" data-base="/agent-messaging-architecture">
+  <header class="topbar"><div class="topbar-inner">
+    <div class="topbar-left">
+      <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
+      <a class="brand" href="/agent-messaging-architecture/ko/"><span class="brand-title">에이전트 메시징 아키텍처</span></a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="/agent-messaging-architecture/ko/">홈</a>
+        <a href="/agent-messaging-architecture/ko/chapters/ch01-after-orchestration/" class="active">목차</a>
+        <a href="/agent-messaging-architecture/ko/wiki/">위키 (40)</a>
+        <a href="/agent-messaging-architecture/ko/diagrams/">도식 (6)</a>
+        <a href="/agent-messaging-architecture/ko/references/">참고문헌 (56)</a>
+      </nav>
+    </div>
+    <div class="topbar-right">
+      <div class="search-wrap"><input type="search" id="searchInput" class="search-input" placeholder="장·위키·개념 검색..." autocomplete="off" aria-label="Search"><div class="search-results" id="searchResults" hidden></div></div>
+      <button class="theme-btn" id="themeBtn" aria-label="테마 전환" title="테마 전환">◐</button>
+      <div class="lang-switch" role="group" aria-label="Language"><a class="lang-btn" href="/agent-messaging-architecture/en/chapters/ch07-transport-and-identity/" lang="en">EN</a><span class="lang-sep">|</span><a class="lang-btn active" href="/agent-messaging-architecture/ko/chapters/ch07-transport-and-identity/" lang="ko">한국어</a></div>
+    </div>
+  </div></header>
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Navigation">
+  <div class="sidebar-section"><div class="sidebar-heading">본문</div><ul class="sidebar-list"><li><a href="/agent-messaging-architecture/ko/preface/">머리말</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch01-after-orchestration/">1장. 오케스트레이션 이후: 단일 주체에서 다중 주체로</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch02-bottlenecks-and-slop/">2장. 협업의 병목과 AI Slop: 정보 왜곡의 연쇄</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch03-limits-of-inbox-model/">3장. 왜 이메일·인박스 모델로는 부족한가</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch04-classical-ifc/">4장. 고전 정보 흐름 제어의 부활</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch05-ifc-for-llm-agents/">5장. LLM 에이전트에서의 정보 흐름: 인젝션, 격리, 세션 분리</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch06-declassification-and-causal-logs/">6장. 기밀 해제와 감사 가능한 인과 로그</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch07-transport-and-identity/" class="active">7장. 전송과 신원: 암호학적 귀속과 루프 방지</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch08-case-study-peersync/">8장. 사례 연구: BotArk PeerSync와 범용 AI 게이트웨이 패턴</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch09-principles-and-open-problems/">9장. 설계 원칙과 미해결 과제</a></li></ul></div>
+  <div class="sidebar-section"><div class="sidebar-heading"><a href="/agent-messaging-architecture/ko/wiki/">위키 개념 (40)</a></div><details class="wiki-cat"><summary>Protocols &amp; Standards (5)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/a2a/">A2A 프로토콜</a></li><li><a href="/agent-messaging-architecture/ko/wiki/anp/">에이전트 네트워크 프로토콜</a></li><li><a href="/agent-messaging-architecture/ko/wiki/didcomm/">DIDComm</a></li><li><a href="/agent-messaging-architecture/ko/wiki/fipa-acl-kqml/">FIPA ACL과 KQML</a></li><li><a href="/agent-messaging-architecture/ko/wiki/mcp/">모델 컨텍스트 프로토콜</a></li></ul></details><details class="wiki-cat"><summary>Core Paradigm (2)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/agentic-messaging/">에이전틱 메시징</a></li><li><a href="/agent-messaging-architecture/ko/wiki/single-principal-orchestration/">단일 주체 오케스트레이션</a></li></ul></details><details class="wiki-cat"><summary>Collaboration &amp; Distortion (3)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/ai-slop/">AI 슬롭</a></li><li><a href="/agent-messaging-architecture/ko/wiki/conways-law/">콘웨이의 법칙</a></li><li><a href="/agent-messaging-architecture/ko/wiki/model-collapse/">모델 붕괴</a></li></ul></details><details class="wiki-cat"><summary>Information Flow Control (10)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/asbestos-histar-flume/">Asbestos·HiStar·Flume</a></li><li><a href="/agent-messaging-architecture/ko/wiki/bell-lapadula/">벨-라파둘라 모델</a></li><li><a href="/agent-messaging-architecture/ko/wiki/biba/">비바 무결성 모델</a></li><li><a href="/agent-messaging-architecture/ko/wiki/confinement-problem/">봉쇄 문제</a></li><li><a href="/agent-messaging-architecture/ko/wiki/decentralized-label-model/">분산 레이블 모델</a></li><li><a href="/agent-messaging-architecture/ko/wiki/difc/">분산 정보 흐름 제어</a></li><li><a href="/agent-messaging-architecture/ko/wiki/information-flow-control/">정보 흐름 제어</a></li><li><a href="/agent-messaging-architecture/ko/wiki/lattice-model/">격자 모델</a></li><li><a href="/agent-messaging-architecture/ko/wiki/star-property/">★-속성 (No Write Down)</a></li><li><a href="/agent-messaging-architecture/ko/wiki/taint-tracking/">오염 추적</a></li></ul></details><details class="wiki-cat"><summary>Transport &amp; Identity (7)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/bot-cert/">봇 인증서 (BotCert)</a></li><li><a href="/agent-messaging-architecture/ko/wiki/bot-loop-prevention/">봇 루프(핑퐁) 방지</a></li><li><a href="/agent-messaging-architecture/ko/wiki/cryptographic-attribution/">암호학적 신원 귀속</a></li><li><a href="/agent-messaging-architecture/ko/wiki/double-ratchet/">더블 래칫</a></li><li><a href="/agent-messaging-architecture/ko/wiki/mls/">MLS</a></li><li><a href="/agent-messaging-architecture/ko/wiki/noise-xx/">Noise XX 핸드셰이크</a></li><li><a href="/agent-messaging-architecture/ko/wiki/owner-signed-roster/">소유자 서명 로스터</a></li></ul></details><details class="wiki-cat"><summary>Case Study (1)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/botark-peersync/">BotArk PeerSync</a></li></ul></details><details class="wiki-cat"><summary>Agent Security (5)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/camel/">CaMeL</a></li><li><a href="/agent-messaging-architecture/ko/wiki/dual-llm-pattern/">이중 LLM 패턴</a></li><li><a href="/agent-messaging-architecture/ko/wiki/fides/">FIDES</a></li><li><a href="/agent-messaging-architecture/ko/wiki/indirect-prompt-injection/">간접 프롬프트 인젝션</a></li><li><a href="/agent-messaging-architecture/ko/wiki/read-write-session-separation/">읽기·쓰기 세션 분리</a></li></ul></details><details class="wiki-cat"><summary>Declassification &amp; Audit (6)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/causal-log/">감사 가능한 인과 로그</a></li><li><a href="/agent-messaging-architecture/ko/wiki/declassification/">기밀 해제</a></li><li><a href="/agent-messaging-architecture/ko/wiki/owner-approval-gate/">소유자 승인 게이트</a></li><li><a href="/agent-messaging-architecture/ko/wiki/peer-room-isolation/">피어 방 격리</a></li><li><a href="/agent-messaging-architecture/ko/wiki/provenance/">출처 추적</a></li><li><a href="/agent-messaging-architecture/ko/wiki/t2-approval-gate/">T2 승인 게이트</a></li></ul></details><details class="wiki-cat"><summary>Messaging Models (1)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/inbox-model/">인박스 모델</a></li></ul></details></div>
+  <div class="sidebar-section"><div class="sidebar-heading">부속</div><ul class="sidebar-list"><li><a href="/agent-messaging-architecture/ko/diagrams/">도식 (6)</a></li><li><a href="/agent-messaging-architecture/ko/references/">참고문헌 (56)</a></li></ul></div>
+</aside>
+    <main class="content" id="mainContent">
+      <article class="prose"><h1 id="7장-전송과-신원-암호학적-귀속과-루프-방지">7장. 전송과 신원: 암호학적 귀속과 루프 방지</h1>
+<p>정보 흐름 경계가 아무리 정교해도, 전송 계층에서 신원을 위조할 수 있으면 모든 정책은 무너진다. 다중 주체 에이전틱 메시징에서 &quot;Alice의 봇이 말했다&quot;는 표현은 UI 표시 이름(<code>&quot;Alice&#x27;s Bot&quot;</code>)이 아니라 <strong>암호학적으로 검증 가능한 키 결합과 서명 체인</strong>을 뜻해야 한다. 동시에, 사람이 아니라 자율 에이전트가 메시지를 수신하고 응답하는 환경에서는 <strong><a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/bot-loop-prevention/">봇 간 핑퐁 루프 방지</a></strong>가 애플리케이션 팁이 아니라 프로토콜 수준의 종료 조건으로 들어가야 한다.</p>
+<p>이 장은 <a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/noise-xx/">Noise 프로토콜</a>, <a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/double-ratchet/">Double Ratchet</a>과 <a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/mls/">MLS</a>, <a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/didcomm/">DIDComm</a>과 <a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/anp/">ANP</a>, 그리고 <a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/mcp/">MCP</a>·<a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/a2a/">A2A</a>의 설계 지형을 비교한 뒤, <a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/owner-signed-roster/">소유자 서명 로스터</a>, <a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/bot-cert/">BotCert</a>, 루프 방지 상태머신, 재전송 방지를 다룬다.</p>
+<h2 id="71-noise-프레임워크와-xx-패턴">7.1 Noise 프레임워크와 XX 패턴</h2>
+<p>Trevor Perrin이 설계한 <strong>Noise Protocol Framework</strong>(<sup class="cite"><a href="#fn-perrin2018" title="The Noise Protocol Framework">[1]</a></sup>, Revision 34)는 Diffie-Hellman(DH) 키 합의에 기반한 현대적 암호화 핸드셰이크 프레임워크다. TLS처럼 무거운 인증 기관(CA) 계층을 강제하지 않으면서도 상호 인증, 전방향 비밀성(forward secrecy), 신원 은닉(identity hiding)을 간결한 상태머신으로 제공한다.</p>
+<p>특히 <strong><a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/noise-xx/">Noise XX</a></strong> 패턴(<code>Noise_XX_25519_AESGCM_SHA256</code> 등)은 두 피어가 사전에 상대방의 정적 공개키를 알지 못하는 상태에서도 3개의 메시지로 상호 인증과 전송 키 분리를 완료한다:</p>
+<pre><code class="language-text">-&gt; e
+&lt;- e, ee, s, es
+-&gt; s, se</code></pre>
+<ul><li>첫 메시지에서 개시자(initiator)가 임시 키 <code>e</code>를 보낸다.</li><li>두 번째 메시지에서 응답자(responder)가 자신의 임시 키 <code>e</code>와 암호화된 정적 키 <code>s</code>를 보내며 <code>ee</code>, <code>es</code> DH를 혼합한다.</li><li>세 번째 메시지에서 개시자가 자신의 암호화된 정적 키 <code>s</code>를 보내며 <code>se</code> DH를 완료하고, 이후 <code>split()</code>으로 송수신 전용 <code>CipherState</code> 쌍을 얻는다.</li></ul>
+<p>반면 QR 코드나 초대 링크처럼 응답자의 정적 공개키를 사전에 아는 페어링 흐름에서는 <code>Noise_IK</code> 또는 사전 공유 초대 비밀을 결합한 <code>Noise_IKpsk2</code>가 1-RTT 인증을 제공한다(<sup class="cite"><a href="#fn-perrin2018" title="The Noise Protocol Framework">[1]</a></sup>, <sup class="cite"><a href="#fn-botark_rfc" title="PeerSync: BotArk-to-BotArk messaging (design draft, docs/peer-sync/README.md)">[2]</a></sup>). 어떤 패턴을 쓰든 핵심은 <strong>최초 페어링 이후 상대방의 정적 공개키를 불변으로 고정(pinning)</strong>하고, 세션 종료 시 임시·정적 스칼라와 체이닝 키를 메모리에서 제로화(<code>destroy()</code>)하며, AEAD nonce 상한 도달 전에 강제 재핸드셰이크를 수행하는 것이다(<sup class="cite"><a href="#fn-botark_pr212" title="refactor(crypto): move Muse Noise XX into src/main/crypto/noise">[3]</a></sup>, <sup class="cite"><a href="#fn-botark_pr214" title="feat(crypto): add persistent static-key injection, destroy() zeroization, and nonce ceiling to Noise XX">[4]</a></sup>).</p>
+<h2 id="72-종단-간-메시징의-계보-double-ratchet과-mls">7.2 종단 간 메시징의 계보: Double Ratchet과 MLS</h2>
+<p>에이전트 메시징의 암호화 요구사항은 인간용 종단 간 암호화(E2EE) 메신저가 수십 년간 다듬어 온 프로토콜과 깊이 맞닿아 있다.</p>
+<ul><li><strong><a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/double-ratchet/">Double Ratchet</a> (<sup class="cite"><a href="#fn-perrin2025" title="The Double Ratchet Algorithm">[5]</a></sup>):</strong> Signal 사양(Revision 4)으로 정리된 Double Ratchet은 대칭키 KDF 래칫과 DH 래칫을 결합해, 1:1 비동기 메시징에서 전방향 비밀성(FS)과 침해 후 보안(PCS, post-compromise security)을 제공한다.</li><li><strong><a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/mls/">MLS (Messaging Layer Security)</a> (<sup class="cite"><a href="#fn-barnes2023" title="The Messaging Layer Security (MLS) Protocol">[6]</a></sup>, RFC 9420):</strong> IETF 표준 트랙으로 제정된 MLS는 대규모 그룹 메시징에서 <span class="math-inline">O(log n)</span> 비용으로 그룹 키 합의, 멤버 추가·제거, 에포크(epoch) 기반 상태 전이를 처리한다.</li></ul>
+<p>소규모 피어 방(예: 참가자 16명 이하)에서는 1:1 Noise 세션 위에서 쌍별 팬아웃(pairwise fan-out)을 수행하는 편이 구현 복잡도와 감사 용이성 면에서 유리하다(<sup class="cite"><a href="#fn-botark_rfc" title="PeerSync: BotArk-to-BotArk messaging (design draft, docs/peer-sync/README.md)">[2]</a></sup>). 그러나 수십~수백 명의 소유자와 에이전트가 참여하는 조직 단위 방으로 확장될 때는 MLS의 TreeKEM 기반 그룹 키 관리가 자연스러운 진화 경로가 된다.</p>
+<h2 id="73-분산-신원-didcomm과-anp">7.3 분산 신원: DIDComm과 ANP</h2>
+<p>중앙 신원 제공자(IdP) 없이 조직 간 에이전트 신원을 교환하려는 흐름에서는 분산 신원(DID) 기반 규격이 주목받는다.</p>
+<ul><li><strong><a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/didcomm/">DIDComm Messaging</a> (<sup class="cite"><a href="#fn-didcomm" title="DIDComm Messaging Specification">[7]</a></sup>, v2.1):</strong> Decentralized Identity Foundation(DIF)의 비준 사양으로, 전송 프로토콜에 독립적인 암호화 봉투(JWM/JWE 기반)와 라우팅·중계 메커니즘을 정의한다.</li><li><strong><a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/anp/">Agent Network Protocol (ANP)</a> (<sup class="cite"><a href="#fn-anp" title="Agent Network Protocol (ANP) Specifications">[8]</a></sup>, v1.2):</strong> DID:WBA(Web-Based Agent) 방식의 신원·발견·메시징 프로파일을 제시하며, 종단 간 암호화 1:1 및 그룹 메시징 프로파일을 포함한다.</li></ul>
+<h2 id="74-에이전트-상호운용-프로토콜-mcp와-a2a의-경계">7.4 에이전트 상호운용 프로토콜: MCP와 A2A의 경계</h2>
+<p>오늘날 실무에서 가장 널리 쓰이는 두 에이전트 표준은 <strong><a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/mcp/">MCP (Model Context Protocol)</a></strong>(<sup class="cite"><a href="#fn-mcp" title="Model Context Protocol Specification">[9]</a></sup>, 2026-07-28 사양)와 <strong><a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/a2a/">A2A (Agent2Agent Protocol)</a></strong>(<sup class="cite"><a href="#fn-a2a" title="Agent2Agent (A2A) Protocol Specification">[10]</a></sup>, 1.0.0 사양)다. Ehtesham 등(<sup class="cite"><a href="#fn-ehtesham2025" title="A survey of agent interoperability protocols: Model Context Protocol (MCP), Agent Communication Protocol (ACP), Agent-to-Agent Protocol (A2A), and Agent Network Protocol (ANP)">[11]</a></sup>)은 MCP, ACP, A2A, ANP의 역할 분담을 비교 정리했다.</p>
+<div class="table-wrap"><table><thead><tr><th>프로토콜</th><th>주된 층위</th><th>강점</th><th>다중 주체 메시징에서의 공백</th></tr></thead><tbody><tr><td><strong><a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/fipa-acl-kqml/">KQML / FIPA ACL</a></strong> (<sup class="cite"><a href="#fn-finin1994" title="KQML as an agent communication language">[12]</a></sup>, <sup class="cite"><a href="#fn-fipa2002" title="FIPA ACL Message Structure Specification">[13]</a></sup>)</td><td>언어행위 의미론</td><td>수행어 기반 의도 형식화</td><td>암호학적 신원·IFC·런타임 격리 부재</td></tr><tr><td><strong><a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/mcp/">MCP</a></strong> (<sup class="cite"><a href="#fn-mcp" title="Model Context Protocol Specification">[9]</a></sup>)</td><td>에이전트 ↔ 도구/리소스</td><td>로컬·원격 도구 호출 표준화</td><td>다중 소유자 방·교차 신원 IFC 미정의</td></tr><tr><td><strong><a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/a2a/">A2A</a></strong> (<sup class="cite"><a href="#fn-a2a" title="Agent2Agent (A2A) Protocol Specification">[10]</a></sup>)</td><td>에이전트 ↔ 에이전트 태스크</td><td>Agent Card 발견, 비동기 태스크·스트리밍</td><td>종단 간 E2EE·로컬 기밀 해제·세션 격리는 구현자 몫</td></tr><tr><td><strong><a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/didcomm/">DIDComm</a> / <a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/anp/">ANP</a></strong> (<sup class="cite"><a href="#fn-didcomm" title="DIDComm Messaging Specification">[7]</a></sup>, <sup class="cite"><a href="#fn-anp" title="Agent Network Protocol (ANP) Specifications">[8]</a></sup>)</td><td>분산 신원·메시징</td><td>중앙 IdP 없는 신원·E2EE 봉투</td><td>LLM 런타임 IFC·소유자 승인 게이트는 상위 계층 과제</td></tr><tr><td><strong>Noise / MLS 기반 PeerSync</strong> (<sup class="cite"><a href="#fn-perrin2018" title="The Noise Protocol Framework">[1]</a></sup>, <sup class="cite"><a href="#fn-barnes2023" title="The Messaging Layer Security (MLS) Protocol">[6]</a></sup>, <sup class="cite"><a href="#fn-botark_rfc" title="PeerSync: BotArk-to-BotArk messaging (design draft, docs/peer-sync/README.md)">[2]</a></sup>)</td><td>피어 간 E2EE 전송·방</td><td>정적 키 고정, 로컬 실행, 소유자 서명 귀속</td><td>대규모 연합 발견(discovery)은 별도 계층 필요</td></tr></tbody></table></div>
+<p>핵심은 명확하다. <strong>MCP는 에이전트의 손발(도구 연결), A2A는 태스크 위임 인터페이스, 그리고 에이전틱 메시징은 서로 다른 소유자 간 신뢰 경계를 넘는 E2EE 통신·귀속·정보 흐름 계층</strong>이다. 서로 대체 관계가 아니라 직교하는 계층이다.</p>
+<h2 id="75-소유자-서명-로스터와-봇-인증서-설계">7.5 소유자 서명 로스터와 봇 인증서 (설계)</h2>
+<p>다중 소유자 방에서 중계자나 방 관리자가 메시지를 전달할 때, 전송 계층(Noise)이 인증하는 것은 <strong>직전 홉(hop)</strong>이지 원 작성자(author)가 아니다. 따라서 애플리케이션 프레임 수준의 <strong><a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/cryptographic-attribution/">암호학적 신원 귀속</a></strong>이 필요하다.</p>
+<p><a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/botark-peersync/">BotArk PeerSync</a> RFC(<sup class="cite"><a href="#fn-botark_rfc" title="PeerSync: BotArk-to-BotArk messaging (design draft, docs/peer-sync/README.md)">[2]</a></sup>)는 이를 위해 두 가지 <strong>설계</strong> 프리미티브를 정의한다(조회 시점 기준 코드 미구현, 설계 단계):</p>
+<ol><li><strong><a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/owner-signed-roster/">소유자 서명 로스터 (RoomRoster)</a>:</strong> 방 관리자가 Ed25519 키로 서명한 에포크(<code>epoch</code>) 기반 멤버·봇 명단. 각 에포크는 이전 해시(<code>prevHash</code>)를 연결해 체인을 이루며, 같은 에포크에 서로 다른 두 로스터가 관측되면 <strong>이중 제시(equivocation)</strong>로 탐지해 첫 로스터를 유지하고 충돌을 표시한다.</li><li><strong><a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/bot-cert/">봇 인증서 (BotCert)</a>:</strong> 봇에 별도 장기 키를 주지 않고, 소유자의 Ed25519 키가 <code>{ roomId, botRef, scopes: [&quot;room.reply&quot;], exp }</code>(만료 30일 이하)에 서명한다. 봇이 방에 보내는 모든 응답 프레임 역시 소유자 키의 서명을 담고, 인증서 철회(recall)는 다음 로스터 에포크에 반영된다.</li></ol>
+<p>이 설계의 장점은 <strong>키 관리 표면의 최소화</strong>다. 봇은 플랫폼 로그인이나 로컬 어댑터로 실행되지만, 외부 피어에게는 오직 소유자의 암호학적 신원에 종속된 위임체로만 보인다. 또한 X25519(Noise 정적 키)와 Ed25519(로스터·인증서·응답 서명)는 동일한 시드에서 도메인 분리 HKDF로 유도해 원시 스칼라 재사용을 막는다(<sup class="cite"><a href="#fn-botark_rfc" title="PeerSync: BotArk-to-BotArk messaging (design draft, docs/peer-sync/README.md)">[2]</a></sup>).</p>
+<h2 id="76-봇-간-핑퐁-루프-방지-설계">7.6 봇 간 핑퐁 루프 방지 (설계)</h2>
+<p>자율 봇 두 대가 같은 방에 들어오면, A의 봇이 B의 봇을 언급하거나 응답하고 B의 봇이 다시 응답하는 <strong>무한 핑퐁 루프</strong>가 쉽게 발생한다. 이를 프롬프트로(&quot;서로 두 번 이상 답하지 마&quot;) 막는 것은 신뢰할 수 없다.</p>
+<p>프로토콜과 런타임 수준에서는 다음 네 가지 <strong>결정론적 가드레일</strong>을 결합해야 한다(<sup class="cite"><a href="#fn-botark_rfc" title="PeerSync: BotArk-to-BotArk messaging (design draft, docs/peer-sync/README.md)">[2]</a></sup>, 설계 단계):</p>
+<ol><li><strong>원격 비기동 기본값:</strong> 원격 피어 메시지는 기본적으로 로컬 봇 실행을 자동 시작하지 않는다(기본 호출자는 소유자).</li><li><strong>홉 카운트(hop count) 상한:</strong> 봇 응답 체인의 <code>hop</code> 필드를 매 봇 발화마다 1씩 증가시키고, 상한(예: <code>max_hops</code>)에 도달하면 런타임이 호출을 거부한다.</li><li><strong>시간당 응답 수 및 바이트 예산:</strong> 방별·봇별 <code>replies_per_hour</code>와 <code>byte_budget</code>을 강제해, 정상 호출이더라도 폭주 비용을 하드 캡으로 묶는다.</li><li><strong>명시적 소유자 승인 연계:</strong> 예산 내에서도 로컬 맥락이 관여하면 소유자 승인 대기 상태로 진입시켜 자율 연쇄를 끊는다.</li></ol>
+<figure class="diagram-figure" id="diagram-d5"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 454" role="img" aria-label="D5. Noise XX 핸드셰이크 · 소유자 서명 귀속 · 봇 루프 방지 상태머신" class="arch-svg">
+
+  <style>
+    .bg { fill: var(--svg-bg, #FAF8F4); }
+    .panel { fill: var(--svg-panel, #FFFFFF); stroke: var(--svg-border, #D6D0C4); stroke-width: 1.5; }
+    .panel-dashed { fill: var(--svg-panel-alt, #F4F1EA); stroke: var(--svg-border-strong, #9B9488); stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .box-blue { fill: var(--svg-blue-bg, #EFF6FF); stroke: var(--svg-blue, #1D4ED8); stroke-width: 1.6; }
+    .box-amber { fill: var(--svg-amber-bg, #FFFBEB); stroke: var(--svg-amber, #B45309); stroke-width: 1.6; }
+    .box-red { fill: var(--svg-red-bg, #FEF2F2); stroke: var(--svg-red, #B91C1C); stroke-width: 1.6; }
+    .box-green { fill: var(--svg-green-bg, #ECFDF5); stroke: var(--svg-green, #047857); stroke-width: 1.6; }
+    .box-slate { fill: var(--svg-slate-bg, #F1F5F9); stroke: var(--svg-slate, #475569); stroke-width: 1.5; }
+    .title { font: 700 16px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .subtitle { font: 600 13.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .label { font: 600 12.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .small { font: 400 11.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-muted, #4B5563); }
+    .mono { font: 600 11.5px 'JetBrains Mono', ui-monospace, monospace; fill: var(--svg-text, #161B26); }
+    .badge-blue { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-blue, #1D4ED8); }
+    .badge-amber { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-amber, #B45309); }
+    .badge-red { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-red, #B91C1C); }
+    .badge-green { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-green, #047857); }
+    .arrow { stroke: var(--svg-stroke, #334155); stroke-width: 1.8; fill: none; }
+    .arrow-blue { stroke: var(--svg-blue, #1D4ED8); stroke-width: 1.8; fill: none; }
+    .arrow-amber { stroke: var(--svg-amber, #B45309); stroke-width: 1.8; fill: none; }
+    .arrow-red { stroke: var(--svg-red, #B91C1C); stroke-width: 2; fill: none; stroke-dasharray: 5 3; }
+    .arrow-green { stroke: var(--svg-green, #047857); stroke-width: 2; fill: none; }
+  </style>
+  <defs>
+    <marker id="m-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-stroke, #334155)"/>
+    </marker>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-blue, #1D4ED8)"/>
+    </marker>
+    <marker id="m-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-amber, #B45309)"/>
+    </marker>
+    <marker id="m-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-red, #B91C1C)"/>
+    </marker>
+    <marker id="m-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-green, #047857)"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="920" height="454" rx="10"/>
+
+  <text x="30" y="34" class="title">D5. Noise XX 핸드셰이크 · 소유자 서명 귀속 · 봇 루프 방지 상태머신</text>
+
+  <!-- Left panel -->
+  <rect x="30" y="54" width="445" height="380" rx="8" class="panel"/>
+  <text x="48" y="80" class="subtitle">1) Noise XX 전송 + 소유자 서명 귀속</text>
+
+  <rect x="50" y="98" width="145" height="34" rx="5" class="box-blue"/>
+  <text x="122" y="120" text-anchor="middle" class="label">피어 A (Initiator)</text>
+  <rect x="310" y="98" width="145" height="34" rx="5" class="box-blue"/>
+  <text x="382" y="120" text-anchor="middle" class="label">피어 B (Responder)</text>
+
+  <line x1="122" y1="132" x2="122" y2="245" stroke="#94A3B8" stroke-width="1.4"/>
+  <line x1="382" y1="132" x2="382" y2="245" stroke="#94A3B8" stroke-width="1.4"/>
+
+  <line x1="124" y1="160" x2="380" y2="160" class="arrow-blue" marker-end="url(#m-blue)"/>
+  <text x="252" y="154" text-anchor="middle" class="mono">→ e</text>
+
+  <line x1="380" y1="196" x2="124" y2="196" class="arrow-blue" marker-end="url(#m-blue)"/>
+  <text x="252" y="190" text-anchor="middle" class="mono">← e, ee, s, es</text>
+
+  <line x1="124" y1="232" x2="380" y2="232" class="arrow-blue" marker-end="url(#m-blue)"/>
+  <text x="252" y="226" text-anchor="middle" class="mono">→ s, se</text>
+
+  <rect x="50" y="256" width="405" height="34" rx="5" class="box-green"/>
+  <text x="252" y="278" text-anchor="middle" class="small">split() 전송 키 + 정적 키 고정 · destroy() 제로화 · nonce ≤ 2³²</text>
+
+  <!-- Signature chain -->
+  <rect x="50" y="308" width="405" height="108" rx="6" class="panel-dashed"/>
+  <text x="66" y="330" class="badge-amber">소유자 서명 체인 [RFC 설계 단계]</text>
+
+  <rect x="64" y="346" width="106" height="48" rx="5" class="box-amber"/>
+  <text x="117" y="375" text-anchor="middle" class="small">소유자 Ed25519</text>
+  <line x1="170" y1="370" x2="192" y2="370" class="arrow-amber" marker-end="url(#m-amber)"/>
+
+  <rect x="194" y="346" width="128" height="48" rx="5" class="box-amber"/>
+  <text x="258" y="375" text-anchor="middle" class="small">RoomRoster / BotCert</text>
+  <line x1="322" y1="370" x2="342" y2="370" class="arrow-amber" marker-end="url(#m-amber)"/>
+
+  <rect x="344" y="346" width="98" height="48" rx="5" class="box-amber"/>
+  <text x="393" y="375" text-anchor="middle" class="small">서명된 봇 응답</text>
+
+  <!-- Right panel: Loop prevention -->
+  <rect x="495" y="54" width="395" height="380" rx="8" class="panel"/>
+  <text x="513" y="80" class="subtitle">2) 봇 루프 방지 상태머신 [RFC 설계 단계]</text>
+
+  <rect x="530" y="100" width="235" height="40" rx="6" class="box-slate"/>
+  <text x="647" y="125" text-anchor="middle" class="label">메시지 수신 (INGEST)</text>
+  <line x1="647" y1="140" x2="647" y2="168" class="arrow" marker-end="url(#m-slate)"/>
+
+  <rect x="530" y="170" width="235" height="44" rx="6" class="box-amber"/>
+  <text x="647" y="197" text-anchor="middle" class="small">소유자 호출인가? (원격 비기동 기본)</text>
+  <line x1="647" y1="214" x2="647" y2="246" class="arrow-green" marker-end="url(#m-green)"/>
+  <text x="655" y="234" class="badge-green">예</text>
+
+  <rect x="530" y="248" width="235" height="44" rx="6" class="box-amber"/>
+  <text x="647" y="275" text-anchor="middle" class="small">예산 검사: hop · 시간당 응답 · 바이트</text>
+  <line x1="647" y1="292" x2="647" y2="326" class="arrow-green" marker-end="url(#m-green)"/>
+  <text x="655" y="313" class="badge-green">예</text>
+
+  <rect x="530" y="328" width="235" height="44" rx="6" class="box-green"/>
+  <text x="647" y="355" text-anchor="middle" class="label">소유자 승인 게이트 (T2) → 전송</text>
+
+  <!-- Halt path -->
+  <path d="M 765 192 L 824 192 L 824 388" class="arrow-red" marker-end="url(#m-red)"/>
+  <line x1="765" y1="270" x2="824" y2="270" class="arrow-red"/>
+  <text x="824" y="182" text-anchor="middle" class="badge-red">아니오 / 초과</text>
+
+  <rect x="530" y="388" width="335" height="34" rx="5" class="box-red"/>
+  <text x="697" y="410" text-anchor="middle" class="badge-red">차단 / 종료 (루프 방지)</text>
+
+</svg>
+<figcaption>D5. Noise XX 핸드셰이크 · 소유자 서명 귀속 · 봇 루프 방지 상태머신</figcaption></figure>
+<h2 id="77-재전송재생-공격과-idempotency">7.7 재전송·재생 공격과 Idempotency</h2>
+<p>분산 피어 통신에서는 소켓 단절과 재연결이 일상이다. 재전송을 안전하게 처리하면서도 재생 공격(replay attack)을 막으려면 세 가지 상태 불변식이 필요하다(<sup class="cite"><a href="#fn-botark_pr217" title="feat(peersync): add local identity, invite pairing, and pinned peer store">[14]</a></sup>, <sup class="cite"><a href="#fn-botark_rfc" title="PeerSync: BotArk-to-BotArk messaging (design draft, docs/peer-sync/README.md)">[2]</a></sup>):</p>
+<ul><li><strong>초대 재생 방지:</strong> 일회용 초대 토큰은 원문 대신 SHA-256 해시만 저장하고, 사용된 nonce 해시를 만료 시점 이후 일정 기간(예: <code>max(expiresAt, consumedAt + 24h)</code>) 유지해 재사용을 차단한다.</li><li><strong>영속 Idempotency ID:</strong> 메시지 <code>id</code>와 이미 수신한 <code>seen_ids</code>를 재연결을 넘어 디스크에 영속화해, 중복 전달은 무시하되 유실된 outbox 프레임은 안전하게 재전송한다.</li><li><strong>폐기 묘비(revocation tombstone):</strong> 한 번 폐기(revoke)한 피어의 정적 공개키는 로컬 tombstone으로 남겨, 상대가 <code>pair.revoke</code>를 보내지 않거나 다시 접속을 시도해도 영구 거부한다.</li></ul>
+<p>다음 <a class="chapter-link" href="/agent-messaging-architecture/ko/chapters/ch08-case-study-peersync/">8장</a>에서는 지금까지 다룬 이론과 프로토콜이 실제 오픈소스 프로젝트(BotArk PeerSync)와 범용 AI 게이트웨이 패턴에서 어떻게 부딪히고 구현되는지를 사실 그대로 추적한다.</p><section class="page-footnotes" aria-label="이 페이지의 참고문헌"><h2>이 페이지의 참고문헌</h2><ol><li id="fn-perrin2018"><span class="fn-num">[1]</span> <strong>The Noise Protocol Framework</strong> — Trevor Perrin (2018). <em>Revision 34, 2018-07-11, official/unstable</em>. <a href="/agent-messaging-architecture/ko/references/#ref-perrin2018">[ref]</a> <a href="https://noiseprotocol.org/noise.html" target="_blank" rel="noopener">↗</a></li><li id="fn-botark_rfc"><span class="fn-num">[2]</span> <strong>PeerSync: BotArk-to-BotArk messaging (design draft, docs/peer-sync/README.md)</strong> — qybaihe/botark (2026). <em>main 브랜치 공개 문서</em>. <a href="/agent-messaging-architecture/ko/references/#ref-botark_rfc">[ref]</a> <a href="https://github.com/qybaihe/botark/blob/main/docs/peer-sync/README.md" target="_blank" rel="noopener">↗</a></li><li id="fn-botark_pr212"><span class="fn-num">[3]</span> <strong>refactor(crypto): move Muse Noise XX into src/main/crypto/noise</strong> — qybaihe/botark (public repo, MIT) (2026). <em>GitHub pull #212 — merged 2026-12-20</em>. <a href="/agent-messaging-architecture/ko/references/#ref-botark_pr212">[ref]</a> <a href="https://github.com/qybaihe/botark/pull/212" target="_blank" rel="noopener">↗</a></li><li id="fn-botark_pr214"><span class="fn-num">[4]</span> <strong>feat(crypto): add persistent static-key injection, destroy() zeroization, and nonce ceiling to Noise XX</strong> — qybaihe/botark (public repo, MIT) (2026). <em>GitHub pull #214 — merged 2026-12-20</em>. <a href="/agent-messaging-architecture/ko/references/#ref-botark_pr214">[ref]</a> <a href="https://github.com/qybaihe/botark/pull/214" target="_blank" rel="noopener">↗</a></li><li id="fn-perrin2025"><span class="fn-num">[5]</span> <strong>The Double Ratchet Algorithm</strong> — Trevor Perrin (editor), Moxie Marlinspike, Rolfe Schmidt (revision 3+) (2025). <em>Signal Specifications, Revision 4, 2025-11-04</em>. <a href="/agent-messaging-architecture/ko/references/#ref-perrin2025">[ref]</a> <a href="https://signal.org/docs/specifications/doubleratchet/" target="_blank" rel="noopener">↗</a></li><li id="fn-barnes2023"><span class="fn-num">[6]</span> <strong>The Messaging Layer Security (MLS) Protocol</strong> — R. Barnes, B. Beurdouche, R. Robert, J. Millican et al. (2023). <em>RFC 9420, Standards Track, 2023-07</em>. <a href="/agent-messaging-architecture/ko/references/#ref-barnes2023">[ref]</a> <a href="https://www.rfc-editor.org/rfc/rfc9420.html" target="_blank" rel="noopener">↗</a></li><li id="fn-didcomm"><span class="fn-num">[7]</span> <strong>DIDComm Messaging Specification</strong> — Sam Curren, Tobias Looker, Oliver Terbu (editors). <em>DIF Ratified Specification, Latest Stable v2.1</em>. <a href="/agent-messaging-architecture/ko/references/#ref-didcomm">[ref]</a> <a href="https://identity.foundation/didcomm-messaging/spec/" target="_blank" rel="noopener">↗</a></li><li id="fn-anp"><span class="fn-num">[8]</span> <strong>Agent Network Protocol (ANP) Specifications</strong> — ANP community. <em>ANP 1.2 (Latest; 조회 시점)</em>. <a href="/agent-messaging-architecture/ko/references/#ref-anp">[ref]</a> <a href="https://agent-network-protocol.com/" target="_blank" rel="noopener">↗</a></li><li id="fn-mcp"><span class="fn-num">[9]</span> <strong>Model Context Protocol Specification</strong> — Model Context Protocol contributors (2026). <em>Version 2026-07-28 (latest, 조회 시점 2026-12-20)</em>. <a href="/agent-messaging-architecture/ko/references/#ref-mcp">[ref]</a> <a href="https://modelcontextprotocol.io/specification/latest" target="_blank" rel="noopener">↗</a></li><li id="fn-a2a"><span class="fn-num">[10]</span> <strong>Agent2Agent (A2A) Protocol Specification</strong> — A2A Project (2026). <em>Latest Released Version 1.0.0 (조회 시점)</em>. <a href="/agent-messaging-architecture/ko/references/#ref-a2a">[ref]</a> <a href="https://a2a-protocol.org/latest/specification/" target="_blank" rel="noopener">↗</a></li><li id="fn-ehtesham2025"><span class="fn-num">[11]</span> <strong>A survey of agent interoperability protocols: Model Context Protocol (MCP), Agent Communication Protocol (ACP), Agent-to-Agent Protocol (A2A), and Agent Network Protocol (ANP)</strong> — Abul Ehtesham, Aditi Singh, Gaurav Kumar Gupta, Saket Kumar (2025). <em>arXiv</em>. <a href="/agent-messaging-architecture/ko/references/#ref-ehtesham2025">[ref]</a> <a href="https://arxiv.org/abs/2505.02279" target="_blank" rel="noopener">↗</a></li><li id="fn-finin1994"><span class="fn-num">[12]</span> <strong>KQML as an agent communication language</strong> — Tim Finin, Richard Fritzson, Don McKay, Robin McEntire (1994). <em>CIKM 1994: 456–463</em>. <a href="/agent-messaging-architecture/ko/references/#ref-finin1994">[ref]</a> <a href="https://doi.org/10.1145/191246.191322" target="_blank" rel="noopener">↗</a></li><li id="fn-fipa2002"><span class="fn-num">[13]</span> <strong>FIPA ACL Message Structure Specification</strong> — Foundation for Intelligent Physical Agents (FIPA TC Communication) (2002). <em>SC00061G, Standard, 2002-12-03</em>. <a href="/agent-messaging-architecture/ko/references/#ref-fipa2002">[ref]</a> <a href="http://www.fipa.org/specs/fipa00061/SC00061G.html" target="_blank" rel="noopener">↗</a></li><li id="fn-botark_pr217"><span class="fn-num">[14]</span> <strong>feat(peersync): add local identity, invite pairing, and pinned peer store</strong> — qybaihe/botark (public repo, MIT) (2026). <em>GitHub pull #217 — open (조회 시점 2026-12-20 17시대 KST)</em>. <a href="/agent-messaging-architecture/ko/references/#ref-botark_pr217">[ref]</a> <a href="https://github.com/qybaihe/botark/pull/217" target="_blank" rel="noopener">↗</a></li></ol><p class="fn-all"><a href="/agent-messaging-architecture/ko/references/">전체 참고문헌 보기 →</a></p></section></article>
+      <nav class="pager" aria-label="Chapter navigation"><a class="pager-link prev" href="/agent-messaging-architecture/ko/chapters/ch06-declassification-and-causal-logs/"><span class="pager-dir">← 이전</span><span class="pager-title">6장. 기밀 해제와 감사 가능한 인과 로그</span></a><a class="pager-link next" href="/agent-messaging-architecture/ko/chapters/ch08-case-study-peersync/"><span class="pager-dir">다음 →</span><span class="pager-title">8장. 사례 연구: BotArk PeerSync와 범용 AI 게이트웨이 패턴</span></a></nav>
+      <footer class="site-footer"><span>Agent Messaging Architecture · 『에이전트 메시징 아키텍처』</span><span>56 Verified Primary Sources · Bilingual Wiki Edition</span></footer>
+    </main>
+    <aside class="toc-rail" aria-label="이 페이지 목차"><div class="toc-title">이 페이지 목차</div><ul><li class="toc-l2"><a href="#71-noise-프레임워크와-xx-패턴">7.1 Noise 프레임워크와 XX 패턴</a></li><li class="toc-l2"><a href="#72-종단-간-메시징의-계보-double-ratchet과-mls">7.2 종단 간 메시징의 계보: Double Ratchet과 MLS</a></li><li class="toc-l2"><a href="#73-분산-신원-didcomm과-anp">7.3 분산 신원: DIDComm과 ANP</a></li><li class="toc-l2"><a href="#74-에이전트-상호운용-프로토콜-mcp와-a2a의-경계">7.4 에이전트 상호운용 프로토콜: MCP와 A2A의 경계</a></li><li class="toc-l2"><a href="#75-소유자-서명-로스터와-봇-인증서-설계">7.5 소유자 서명 로스터와 봇 인증서 (설계)</a></li><li class="toc-l2"><a href="#76-봇-간-핑퐁-루프-방지-설계">7.6 봇 간 핑퐁 루프 방지 (설계)</a></li><li class="toc-l2"><a href="#77-재전송재생-공격과-idempotency">7.7 재전송·재생 공격과 Idempotency</a></li></ul></aside>
+  </div>
+  <script src="/agent-messaging-architecture/assets/app.js" defer></script>
+</body></html>

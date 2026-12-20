@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>5장. LLM 에이전트에서의 정보 흐름: 인젝션, 격리, 세션 분리 — 에이전트 메시징 아키텍처</title>
+  <link rel="alternate" hreflang="en" href="https://kairose-master.github.io/agent-messaging-architecture/en/chapters/ch05-ifc-for-llm-agents/">
+  <link rel="alternate" hreflang="ko" href="https://kairose-master.github.io/agent-messaging-architecture/ko/chapters/ch05-ifc-for-llm-agents/">
+  <link rel="alternate" hreflang="x-default" href="https://kairose-master.github.io/agent-messaging-architecture/en/chapters/ch05-ifc-for-llm-agents/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,400&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/agent-messaging-architecture/assets/style.css">
+  <script>(function(){var t=localStorage.getItem("ama.theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-theme","dark");})();</script>
+</head>
+<body data-lang="ko" data-base="/agent-messaging-architecture">
+  <header class="topbar"><div class="topbar-inner">
+    <div class="topbar-left">
+      <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
+      <a class="brand" href="/agent-messaging-architecture/ko/"><span class="brand-title">에이전트 메시징 아키텍처</span></a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="/agent-messaging-architecture/ko/">홈</a>
+        <a href="/agent-messaging-architecture/ko/chapters/ch01-after-orchestration/" class="active">목차</a>
+        <a href="/agent-messaging-architecture/ko/wiki/">위키 (40)</a>
+        <a href="/agent-messaging-architecture/ko/diagrams/">도식 (6)</a>
+        <a href="/agent-messaging-architecture/ko/references/">참고문헌 (56)</a>
+      </nav>
+    </div>
+    <div class="topbar-right">
+      <div class="search-wrap"><input type="search" id="searchInput" class="search-input" placeholder="장·위키·개념 검색..." autocomplete="off" aria-label="Search"><div class="search-results" id="searchResults" hidden></div></div>
+      <button class="theme-btn" id="themeBtn" aria-label="테마 전환" title="테마 전환">◐</button>
+      <div class="lang-switch" role="group" aria-label="Language"><a class="lang-btn" href="/agent-messaging-architecture/en/chapters/ch05-ifc-for-llm-agents/" lang="en">EN</a><span class="lang-sep">|</span><a class="lang-btn active" href="/agent-messaging-architecture/ko/chapters/ch05-ifc-for-llm-agents/" lang="ko">한국어</a></div>
+    </div>
+  </div></header>
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Navigation">
+  <div class="sidebar-section"><div class="sidebar-heading">본문</div><ul class="sidebar-list"><li><a href="/agent-messaging-architecture/ko/preface/">머리말</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch01-after-orchestration/">1장. 오케스트레이션 이후: 단일 주체에서 다중 주체로</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch02-bottlenecks-and-slop/">2장. 협업의 병목과 AI Slop: 정보 왜곡의 연쇄</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch03-limits-of-inbox-model/">3장. 왜 이메일·인박스 모델로는 부족한가</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch04-classical-ifc/">4장. 고전 정보 흐름 제어의 부활</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch05-ifc-for-llm-agents/" class="active">5장. LLM 에이전트에서의 정보 흐름: 인젝션, 격리, 세션 분리</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch06-declassification-and-causal-logs/">6장. 기밀 해제와 감사 가능한 인과 로그</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch07-transport-and-identity/">7장. 전송과 신원: 암호학적 귀속과 루프 방지</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch08-case-study-peersync/">8장. 사례 연구: BotArk PeerSync와 범용 AI 게이트웨이 패턴</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch09-principles-and-open-problems/">9장. 설계 원칙과 미해결 과제</a></li></ul></div>
+  <div class="sidebar-section"><div class="sidebar-heading"><a href="/agent-messaging-architecture/ko/wiki/">위키 개념 (40)</a></div><details class="wiki-cat"><summary>Protocols &amp; Standards (5)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/a2a/">A2A 프로토콜</a></li><li><a href="/agent-messaging-architecture/ko/wiki/anp/">에이전트 네트워크 프로토콜</a></li><li><a href="/agent-messaging-architecture/ko/wiki/didcomm/">DIDComm</a></li><li><a href="/agent-messaging-architecture/ko/wiki/fipa-acl-kqml/">FIPA ACL과 KQML</a></li><li><a href="/agent-messaging-architecture/ko/wiki/mcp/">모델 컨텍스트 프로토콜</a></li></ul></details><details class="wiki-cat"><summary>Core Paradigm (2)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/agentic-messaging/">에이전틱 메시징</a></li><li><a href="/agent-messaging-architecture/ko/wiki/single-principal-orchestration/">단일 주체 오케스트레이션</a></li></ul></details><details class="wiki-cat"><summary>Collaboration &amp; Distortion (3)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/ai-slop/">AI 슬롭</a></li><li><a href="/agent-messaging-architecture/ko/wiki/conways-law/">콘웨이의 법칙</a></li><li><a href="/agent-messaging-architecture/ko/wiki/model-collapse/">모델 붕괴</a></li></ul></details><details class="wiki-cat"><summary>Information Flow Control (10)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/asbestos-histar-flume/">Asbestos·HiStar·Flume</a></li><li><a href="/agent-messaging-architecture/ko/wiki/bell-lapadula/">벨-라파둘라 모델</a></li><li><a href="/agent-messaging-architecture/ko/wiki/biba/">비바 무결성 모델</a></li><li><a href="/agent-messaging-architecture/ko/wiki/confinement-problem/">봉쇄 문제</a></li><li><a href="/agent-messaging-architecture/ko/wiki/decentralized-label-model/">분산 레이블 모델</a></li><li><a href="/agent-messaging-architecture/ko/wiki/difc/">분산 정보 흐름 제어</a></li><li><a href="/agent-messaging-architecture/ko/wiki/information-flow-control/">정보 흐름 제어</a></li><li><a href="/agent-messaging-architecture/ko/wiki/lattice-model/">격자 모델</a></li><li><a href="/agent-messaging-architecture/ko/wiki/star-property/">★-속성 (No Write Down)</a></li><li><a href="/agent-messaging-architecture/ko/wiki/taint-tracking/">오염 추적</a></li></ul></details><details class="wiki-cat"><summary>Transport &amp; Identity (7)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/bot-cert/">봇 인증서 (BotCert)</a></li><li><a href="/agent-messaging-architecture/ko/wiki/bot-loop-prevention/">봇 루프(핑퐁) 방지</a></li><li><a href="/agent-messaging-architecture/ko/wiki/cryptographic-attribution/">암호학적 신원 귀속</a></li><li><a href="/agent-messaging-architecture/ko/wiki/double-ratchet/">더블 래칫</a></li><li><a href="/agent-messaging-architecture/ko/wiki/mls/">MLS</a></li><li><a href="/agent-messaging-architecture/ko/wiki/noise-xx/">Noise XX 핸드셰이크</a></li><li><a href="/agent-messaging-architecture/ko/wiki/owner-signed-roster/">소유자 서명 로스터</a></li></ul></details><details class="wiki-cat"><summary>Case Study (1)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/botark-peersync/">BotArk PeerSync</a></li></ul></details><details class="wiki-cat"><summary>Agent Security (5)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/camel/">CaMeL</a></li><li><a href="/agent-messaging-architecture/ko/wiki/dual-llm-pattern/">이중 LLM 패턴</a></li><li><a href="/agent-messaging-architecture/ko/wiki/fides/">FIDES</a></li><li><a href="/agent-messaging-architecture/ko/wiki/indirect-prompt-injection/">간접 프롬프트 인젝션</a></li><li><a href="/agent-messaging-architecture/ko/wiki/read-write-session-separation/">읽기·쓰기 세션 분리</a></li></ul></details><details class="wiki-cat"><summary>Declassification &amp; Audit (6)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/causal-log/">감사 가능한 인과 로그</a></li><li><a href="/agent-messaging-architecture/ko/wiki/declassification/">기밀 해제</a></li><li><a href="/agent-messaging-architecture/ko/wiki/owner-approval-gate/">소유자 승인 게이트</a></li><li><a href="/agent-messaging-architecture/ko/wiki/peer-room-isolation/">피어 방 격리</a></li><li><a href="/agent-messaging-architecture/ko/wiki/provenance/">출처 추적</a></li><li><a href="/agent-messaging-architecture/ko/wiki/t2-approval-gate/">T2 승인 게이트</a></li></ul></details><details class="wiki-cat"><summary>Messaging Models (1)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/inbox-model/">인박스 모델</a></li></ul></details></div>
+  <div class="sidebar-section"><div class="sidebar-heading">부속</div><ul class="sidebar-list"><li><a href="/agent-messaging-architecture/ko/diagrams/">도식 (6)</a></li><li><a href="/agent-messaging-architecture/ko/references/">참고문헌 (56)</a></li></ul></div>
+</aside>
+    <main class="content" id="mainContent">
+      <article class="prose"><h1 id="5장-llm-에이전트에서의-정보-흐름-인젝션-격리-세션-분리">5장. LLM 에이전트에서의 정보 흐름: 인젝션, 격리, 세션 분리</h1>
+<p>시스템 프롬프트에 &quot;외부 방에서는 사내 기밀을 말하지 마라&quot;고 적어 두는 것은 보안이 아니다. 대규모 언어 모델은 시스템 지시와 외부 데이터를 동일한 어텐션 공간에서 처리하는 확률적 함수이기 때문이다. <a class="chapter-link" href="/agent-messaging-architecture/ko/chapters/ch04-classical-ifc/">4장</a>에서 정리한 고전 IFC 원칙을 LLM 에이전트에 적용하려면, 모델 내부의 정렬(alignment)에 기대는 대신 <strong>모델 바깥의 런타임이 입력·도구·세션 경계를 결정론적으로 강제</strong>해야 한다.</p>
+<p>이 장은 <a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/indirect-prompt-injection/">간접 프롬프트 인젝션</a>의 형식화에서 출발해, <a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/dual-llm-pattern/">이중 LLM 패턴</a>, 실행 격리(IsolateGPT), 능력·권한 제어(<a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/camel/">CaMeL</a>, Progent), IFC 기반 방어(<a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/fides/">FIDES</a>, RTBAS), <a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/read-write-session-separation/">읽기·쓰기 세션 분리</a>를 비교하고, 마지막으로 자유 형식 LLM 텍스트에 BLP를 그대로 적용할 때 드러나는 근본 한계를 짚는다.</p>
+<h2 id="51-간접-프롬프트-인젝션의-형식화">5.1 간접 프롬프트 인젝션의 형식화</h2>
+<p>Greshake 등(<sup class="cite"><a href="#fn-greshake2023" title="Not what you&#x27;ve signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection">[1]</a></sup>)이 외부 데이터에 심은 명령으로 LLM 애플리케이션을 탈취하는 간접 프롬프트 인젝션을 보인 이후, Liu 등(<sup class="cite"><a href="#fn-liu2024" title="Formalizing and Benchmarking Prompt Injection Attacks and Defenses">[2]</a></sup>)은 프롬프트 인젝션 공격과 방어를 형식적으로 정식화하고 체계적으로 벤치마킹했다. 핵심 결론은 분명하다. <strong>입력 문자열 필터링이나 프롬프트 구분자(delimiter) 같은 휴리스틱 방어는 적응형 공격 앞에서 반복적으로 우회된다.</strong></p>
+<p>문제의 본질은 폰 노이만 아키텍처에서 코드와 데이터가 같은 메모리에 섞여 생겼던 고전적 취약점(버퍼 오버플로, SQL 인젝션)의 자연어 버전이다. 방어는 문자열 검열이 아니라 <strong>제어 흐름과 데이터 흐름의 구조적 분리</strong>에서 출발해야 한다.</p>
+<h2 id="52-dual-llm-패턴-권한-있는-llm과-격리된-llm">5.2 Dual LLM 패턴: 권한 있는 LLM과 격리된 LLM</h2>
+<p>Willison(<sup class="cite"><a href="#fn-willison2023" title="The Dual LLM pattern for building AI assistants that can resist prompt injection">[3]</a></sup>)이 제안한 <strong><a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/dual-llm-pattern/">이중 LLM 패턴</a></strong>은 이 구조적 분리를 가장 간결하게 보여 준다.</p>
+<ul><li><strong>권한 있는 LLM (Privileged LLM):</strong> 소유자의 신뢰된 지시만 받으며 도구를 호출할 권한을 가진다. 외부의 비신뢰 텍스트는 절대 직접 보지 않는다.</li><li><strong>격리된 LLM (Quarantined LLM):</strong> 이메일 본문이나 외부 방 메시지 같은 비신뢰 텍스트를 읽어 요약·추출하지만, 어떤 도구 호출 권한도 갖지 않는다. 출력은 변수 핸들(예: <code>$VAR1</code>)로만 권한 있는 LLM에 전달된다.</li></ul>
+<p>이 패턴은 <a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/biba/">Biba</a>의 <strong>No Read Down</strong>을 에이전트 아키텍처로 옮긴 첫 실용적 스케치다. 다만 격리된 LLM이 추출한 변수 값을 권한 있는 LLM이 다시 읽고 분기 판단에 쓰기 시작하면, 그 지점에서 다시 간접 인젝션 통로가 열린다.</p>
+<h2 id="53-설계-패턴-목록과-그-보장-범위">5.3 설계 패턴 목록과 그 보장 범위</h2>
+<p>Beurer-Kellner 등(<sup class="cite"><a href="#fn-beurer2025" title="Design Patterns for Securing LLM Agents against Prompt Injections">[4]</a></sup>)은 프롬프트 인젝션에 맞서 LLM 에이전트를 안전하게 설계하는 대표적 패턴들—액션 선택기(Action-Selector), 계획 후 실행(Plan-Then-Execute), LLM 맵-리듀스(Map-Reduce), 이중 LLM(Dual LLM), 코드 실행 후 검증, 컨텍스트 최소화 등—을 체계적으로 분류했다.</p>
+<p>이 분류가 보여 주는 핵심 트레이드오프는 <strong>범용성(utility)과 결정론적 보안 보장 사이의 긴장</strong>이다. 계획 후 실행처럼 비신뢰 데이터를 읽기 전에 도구 호출 계획을 고정하면 제어 흐름 탈취를 강하게 막을 수 있지만, 외부 대화 내용에 따라 동적으로 새 로컬 자료를 찾아봐야 하는 에이전틱 메시징 시나리오에서는 유연성이 떨어진다. 따라서 메시징 아키텍처는 단일 패턴에 의존하기보다, <strong>기본값은 강한 격리로 두고 예외 경로만 명시적 승인 게이트로 여는 다층 구조</strong>를 취해야 한다.</p>
+<h2 id="54-실행-격리-isolategpt구-secgpt">5.4 실행 격리: IsolateGPT(구 SecGPT)</h2>
+<p>Wu 등(<sup class="cite"><a href="#fn-wu2025" title="IsolateGPT: An Execution Isolation Architecture for LLM-Based Agentic Systems">[5]</a></sup>)은 <strong>IsolateGPT</strong>(arXiv v1에서는 <em>SecGPT</em>라는 제목으로 공개, NDSS 2025 게재)를 통해 LLM 기반 에이전트 시스템의 실행 격리 아키텍처를 제안했다.</p>
+<p>IsolateGPT는 서드파티 앱이나 외부 상호작용을 각각 격리된 <strong>스포크(spoke)</strong> 환경에서 실행하고, 허브(hub)와 스포크 사이, 그리고 스포크와 스포크 사이의 상호작용을 <strong>결정론적 규칙 기반 허브 오퍼레이터</strong>가 중재하도록 설계한다. 이는 <a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/asbestos-histar-flume/">Asbestos·HiStar</a>의 프로세스 격리 원칙을 LLM 앱 생태계로 옮긴 사례다. 에이전틱 메시징에 대입하면, 각 피어 방(peer room)이 하나의 격리된 스포크로 동작하고 메인 프로세스 게이트웨이가 허브 오퍼레이터 역할을 맡는 구조와 정확히 일치한다.</p>
+<h2 id="55-능력권한-제어-camel과-progent">5.5 능력·권한 제어: CaMeL과 Progent</h2>
+<p>격리를 넘어 <strong>데이터 흐름과 도구 권한을 세밀하게 통제</strong>하려는 연구가 최근 급격히 성숙했다.</p>
+<ul><li><strong><a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/camel/">CaMeL</a> (<sup class="cite"><a href="#fn-debenedetti2025" title="Defeating Prompt Injections by Design">[6]</a></sup>):</strong> Debenedetti 등은 Dual LLM 아이디어를 프로그래밍 언어 런타임 수준으로 끌어올렸다. 신뢰된 사용자 요청에서 제어 흐름을 담당하는 제한된 Python 코드를 먼저 생성하고, 비신뢰 데이터는 데이터 흐름 그래프 위에서 <strong>능력(capability)</strong> 메타데이터(출처, 허용 독자)를 달고 이동하게 한다. 도구 호출 시 정책 엔진이 인자의 능력 메타데이터를 검사하므로, 모델이 인젝션에 당해도 권한 없는 대상에게 기밀 데이터를 넘길 수 없다.</li><li><strong>Progent (<sup class="cite"><a href="#fn-shi2025" title="Progent: Securing AI Agents with Privilege Control">[7]</a></sup>):</strong> Shi 등은 에이전트의 도구 호출에 대해 동적 권한 제어(privilege control) 정책 언어를 도입해, 현재 작업에 필요한 최소 권한(least privilege)만 허용하고 정책 위반 호출을 런타임에 차단하거나 대체한다.</li></ul>
+<h2 id="56-ifc-기반-방어-fides-rtbas-llmbda-calculus">5.6 IFC 기반 방어: FIDES, RTBAS, LLMbda Calculus</h2>
+<p>고전 <a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/information-flow-control/">IFC</a> 이론을 LLM 에이전트 런타임에 직접 결합한 연구들도 등장했다.</p>
+<ul><li><strong><a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/fides/">FIDES</a> (<sup class="cite"><a href="#fn-costa2025" title="Securing AI Agents with Information-Flow Control">[8]</a></sup>):</strong> Costa 등은 에이전트 플래너와 도구 실행 사이에 <strong>기밀성·무결성 레이블</strong>을 전파하는 IFC 시스템을 구축했다. 신뢰할 수 없는 외부 데이터가 들어오면 낮은 무결성 라벨이 붙고, 기밀 데이터를 읽으면 높은 기밀성 라벨이 전파되어 정책에 어긋나는 도구 호출이나 외부 전송을 차단한다.</li><li><strong>RTBAS (<sup class="cite"><a href="#fn-zhong2025" title="RTBAS: Defending LLM Agents Against Prompt Injection and Privacy Leakage">[9]</a></sup>):</strong> Zhong 등은 프롬프트 인젝션과 프라이버시 유출을 동시에 막기 위해 정보 흐름 추적과 런타임 정책 검사를 결합했다.</li><li><strong>The LLMbda Calculus (<sup class="cite"><a href="#fn-garby2026" title="The LLMbda Calculus: AI Agents, Conversations, and Information Flow">[10]</a></sup>):</strong> Garby, Gordon, Sands는 AI 에이전트와 대화, 정보 흐름을 형식 계산(calculus)으로 정식화해, 대화형 에이전트 시스템에서 보안 속성을 엄밀히 논증할 수 있는 이론적 토대를 제시했다.</li></ul>
+<div class="table-wrap"><table><thead><tr><th>시스템 / 패턴</th><th>핵심 메커니즘</th><th>주 방어 대상</th><th>트레이드오프</th></tr></thead><tbody><tr><td>Dual LLM (<sup class="cite"><a href="#fn-willison2023" title="The Dual LLM pattern for building AI assistants that can resist prompt injection">[3]</a></sup>)</td><td>권한/격리 모델 분리</td><td>제어 흐름 탈취</td><td>변수 재해석 시 재오염 가능</td></tr><tr><td>IsolateGPT (<sup class="cite"><a href="#fn-wu2025" title="IsolateGPT: An Execution Isolation Architecture for LLM-Based Agentic Systems">[5]</a></sup>)</td><td>허브-스포크 실행 격리</td><td>크로스 앱 오염·유출</td><td>스포크 간 협업 시 중재 비용</td></tr><tr><td>CaMeL (<sup class="cite"><a href="#fn-debenedetti2025" title="Defeating Prompt Injections by Design">[6]</a></sup>)</td><td>제어/데이터 분리 + 능력 정책</td><td>간접 인젝션·기밀 유출</td><td>동적 탐색 작업의 표현 제약</td></tr><tr><td>Progent (<sup class="cite"><a href="#fn-shi2025" title="Progent: Securing AI Agents with Privilege Control">[7]</a></sup>)</td><td>동적 최소 권한 정책</td><td>과도한 도구 호출</td><td>정책 작성·유지 부담</td></tr><tr><td>FIDES (<sup class="cite"><a href="#fn-costa2025" title="Securing AI Agents with Information-Flow Control">[8]</a></sup>)</td><td>기밀성·무결성 라벨 IFC</td><td>인젝션 + 기밀 누설</td><td>레이블 과오염(label creep) 위험</td></tr><tr><td>RTBAS (<sup class="cite"><a href="#fn-zhong2025" title="RTBAS: Defending LLM Agents Against Prompt Injection and Privacy Leakage">[9]</a></sup>)</td><td>정보 흐름 추적 + 런타임 방어</td><td>인젝션 + 프라이버시</td><td>추적 정밀도와 유틸리티 균형</td></tr></tbody></table></div>
+<h2 id="57-읽기-세션과-쓰기-세션의-분리">5.7 읽기 세션과 쓰기 세션의 분리</h2>
+<p>위의 연구들을 에이전틱 메시징의 실무 아키텍처로 압축하면 <strong><a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/read-write-session-separation/">읽기·쓰기 세션 분리</a></strong>라는 단순하고 강력한 원칙이 나온다.</p>
+<ol><li><strong>로컬 읽기 세션 (High Confidentiality, High Integrity):</strong> 소유자의 로컬 메모·코드·비공개 채팅을 읽고 조사·초안 생성을 수행한다. 이 세션은 <a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/star-property/">★-속성</a>에 따라 <strong>외부 피어 방으로 직접 전송하는 도구를 갖지 않는다.</strong></li><li><strong>외부 수신·피어 방 세션 (Low Confidentiality, Low Integrity):</strong> 외부 피어 방의 메시지를 읽고 응답을 준비한다. <a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/biba/">Biba</a>의 No Write Up에 따라 <strong>로컬 파일·메모리·MCP 도구를 갖지 않는 무맥락 격리 세션</strong>으로 시작한다.</li><li><strong><a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/t2-approval-gate/">T2 기밀 해제 게이트</a> (Explicit Declassification):</strong> 로컬 읽기 세션에서 준비한 근거 요약이나 답변 초안이 외부 피어 방으로 나가야 할 때는, 소유자가 &quot;무엇이 어떤 출처에서 왔고 어디로 나가는지&quot;를 직접 확인하고 승인하는 결정론적 게이트를 통과해야 한다.</li></ol>
+<figure class="diagram-figure" id="diagram-d3"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 468" role="img" aria-label="D3. BLP/Biba 격자 + 읽기·쓰기 세션 분리 + T2 기밀 해제 게이트" class="arch-svg">
+
+  <style>
+    .bg { fill: var(--svg-bg, #FAF8F4); }
+    .panel { fill: var(--svg-panel, #FFFFFF); stroke: var(--svg-border, #D6D0C4); stroke-width: 1.5; }
+    .panel-dashed { fill: var(--svg-panel-alt, #F4F1EA); stroke: var(--svg-border-strong, #9B9488); stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .box-blue { fill: var(--svg-blue-bg, #EFF6FF); stroke: var(--svg-blue, #1D4ED8); stroke-width: 1.6; }
+    .box-amber { fill: var(--svg-amber-bg, #FFFBEB); stroke: var(--svg-amber, #B45309); stroke-width: 1.6; }
+    .box-red { fill: var(--svg-red-bg, #FEF2F2); stroke: var(--svg-red, #B91C1C); stroke-width: 1.6; }
+    .box-green { fill: var(--svg-green-bg, #ECFDF5); stroke: var(--svg-green, #047857); stroke-width: 1.6; }
+    .box-slate { fill: var(--svg-slate-bg, #F1F5F9); stroke: var(--svg-slate, #475569); stroke-width: 1.5; }
+    .title { font: 700 16px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .subtitle { font: 600 13.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .label { font: 600 12.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .small { font: 400 11.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-muted, #4B5563); }
+    .mono { font: 600 11.5px 'JetBrains Mono', ui-monospace, monospace; fill: var(--svg-text, #161B26); }
+    .badge-blue { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-blue, #1D4ED8); }
+    .badge-amber { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-amber, #B45309); }
+    .badge-red { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-red, #B91C1C); }
+    .badge-green { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-green, #047857); }
+    .arrow { stroke: var(--svg-stroke, #334155); stroke-width: 1.8; fill: none; }
+    .arrow-blue { stroke: var(--svg-blue, #1D4ED8); stroke-width: 1.8; fill: none; }
+    .arrow-amber { stroke: var(--svg-amber, #B45309); stroke-width: 1.8; fill: none; }
+    .arrow-red { stroke: var(--svg-red, #B91C1C); stroke-width: 2; fill: none; stroke-dasharray: 5 3; }
+    .arrow-green { stroke: var(--svg-green, #047857); stroke-width: 2; fill: none; }
+  </style>
+  <defs>
+    <marker id="m-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-stroke, #334155)"/>
+    </marker>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-blue, #1D4ED8)"/>
+    </marker>
+    <marker id="m-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-amber, #B45309)"/>
+    </marker>
+    <marker id="m-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-red, #B91C1C)"/>
+    </marker>
+    <marker id="m-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-green, #047857)"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="920" height="468" rx="10"/>
+
+  <text x="30" y="34" class="title">D3. BLP/Biba 격자 + 읽기·쓰기 세션 분리 + T2 기밀 해제 게이트</text>
+
+  <!-- High zone -->
+  <rect x="30" y="54" width="860" height="145" rx="8" class="box-blue"/>
+  <text x="50" y="79" class="badge-blue">HIGH 기밀 · HIGH 무결성 (소유자 로컬 영역)</text>
+
+  <rect x="55" y="98" width="260" height="76" rx="6" class="panel"/>
+  <text x="185" y="141" text-anchor="middle" class="label">로컬 메모리 · 파일 · MCP 도구</text>
+
+  <line x1="315" y1="136" x2="390" y2="136" class="arrow-blue" marker-end="url(#m-blue)"/>
+
+  <rect x="392" y="98" width="250" height="76" rx="6" class="panel"/>
+  <text x="517" y="131" text-anchor="middle" class="label">로컬 읽기 세션 (High)</text>
+  <text x="517" y="153" text-anchor="middle" class="small">외부 전송 도구 없음</text>
+
+  <!-- Middle Gate -->
+  <rect x="615" y="216" width="255" height="68" rx="7" class="box-green"/>
+  <text x="742" y="244" text-anchor="middle" class="badge-green">T2 소유자 승인 게이트 (기밀 해제)</text>
+  <text x="742" y="266" text-anchor="middle" class="small">전문 + 출처 표시 · 해시 고정(WYSIWYS)</text>
+
+  <!-- Low zone -->
+  <rect x="30" y="302" width="860" height="145" rx="8" class="box-amber"/>
+  <text x="50" y="327" class="badge-amber">LOW 기밀 · LOW 무결성 (외부 피어 방 영역)</text>
+
+  <rect x="55" y="346" width="320" height="76" rx="6" class="panel"/>
+  <text x="215" y="379" text-anchor="middle" class="label">피어 방 격리 세션 (Low / 무맥락)</text>
+  <text x="215" y="401" text-anchor="middle" class="small">로컬 메모리·파일·MCP 접근 차단</text>
+
+  <line x1="375" y1="384" x2="555" y2="384" class="arrow-amber" marker-start="url(#m-amber)" marker-end="url(#m-amber)"/>
+
+  <rect x="557" y="346" width="313" height="76" rx="6" class="panel"/>
+  <text x="713" y="389" text-anchor="middle" class="label">외부 공유 피어 방</text>
+
+  <!-- Blocked arrows -->
+  <!-- Biba block: Low session -> High memory -->
+  <line x1="185" y1="346" x2="185" y2="176" class="arrow-red" marker-end="url(#m-red)"/>
+  <rect x="44" y="236" width="282" height="28" rx="5" class="box-red"/>
+  <text x="185" y="255" text-anchor="middle" class="badge-red">✕  Biba 차단 (No Write Up / 단방향 Taint)</text>
+
+  <!-- BLP block: High read session -> External room directly -->
+  <line x1="480" y1="174" x2="480" y2="344" class="arrow-red" marker-end="url(#m-red)"/>
+  <rect x="348" y="236" width="248" height="28" rx="5" class="box-red"/>
+  <text x="472" y="255" text-anchor="middle" class="badge-red">✕  ★-속성 차단 (No Write Down)</text>
+
+  <!-- Approved path: High read -> Gate -> Room -->
+  <path d="M 642 136 L 742 136 L 742 214" class="arrow-green" marker-end="url(#m-green)"/>
+  <line x1="742" y1="284" x2="742" y2="344" class="arrow-green" marker-end="url(#m-green)"/>
+  <text x="754" y="321" class="badge-green">승인 후 방출 (Declassify)</text>
+
+</svg>
+<figcaption>D3. BLP/Biba 격자 · 읽기·쓰기 세션 분리 · T2 기밀 해제 게이트</figcaption></figure>
+<h2 id="58-평가-환경-agentdojo">5.8 평가 환경: AgentDojo</h2>
+<p>에이전트 방어 기법은 정적 데이터셋만으로는 평가하기 어렵다. Debenedetti 등(<sup class="cite"><a href="#fn-debenedetti2024" title="AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents">[11]</a></sup>)이 제안한 <strong>AgentDojo</strong>는 이메일, 캘린더, 뱅킹, 슬랙 유사 워크스페이스 등 실제 도구 상태를 가진 동적 환경에서 프롬프트 인젝션 공격과 방어의 <strong>보안성(공격 성공률)</strong>과 <strong>유틸리티(정상 작업 성공률)</strong>를 동시에 측정한다. AgentDojo가 보여 준 교훈은 분명하다. 보안 장치를 과도하게 걸어 정상 작업을 못 하게 만들면 사용자는 곧바로 보안 장치를 꺼 버린다. 따라서 IFC와 격리 설계는 언제나 유틸리티 손실을 함께 평가해야 한다.</p>
+<h2 id="59-blp를-llm-텍스트에-적용할-때의-한계">5.9 BLP를 LLM 텍스트에 적용할 때의 한계</h2>
+<p>여기서 시드 원문의 주장 가운데 한 가지를 정직하게 보정해야 한다. 고전 BLP의 ★-속성을 <strong>세션 단위</strong>로 적용하는 것(기밀을 읽은 세션은 외부로 못 쓴다)은 런타임에서 결정론적으로 구현할 수 있다. 그러나 이를 <strong>자유 형식 자연어 문장 단위</strong>로 세밀하게 적용하려는 시도는 세 가지 벽에 부딪힌다.</p>
+<ol><li><strong>문장 단위 영향 추적 불가:</strong> LLM이 생성한 한 문장이 컨텍스트 윈도우 안의 50개 문서 중 어느 기밀 문장의 영향을 받았는지, 그 가중치 기여도를 결정론적으로 분리할 방법이 현재 없다.</li><li><strong>LLM 자가 분류의 비신뢰성:</strong> &quot;방금 네가 쓴 답장에 기밀이 들어 있는지 스스로 검사하라&quot;는 방식은 프롬프트 인젝션이나 환각에 동일하게 취약하다. <a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/botark-peersync/">BotArk PeerSync</a> 논의(<sup class="cite"><a href="#fn-botark_i195" title="PeerSync group rooms: design questions and the product direction I have in mind (multi-owner humans + bots in one room)">[12]</a></sup>)에서 메인테이너가 &quot;LLM은 생성한 문장이 비공개 맥락을 누설하는지 스스로 신뢰성 있게 분류할 수 없다&quot;고 지적한 이유다.</li><li><strong>라벨 크리프(label creep):</strong> 세션 단위로 엄격한 BLP만 강제하면, 로컬 자료를 단 한 줄만 참고해도 그 세션은 영원히 외부 협업 방에 아무 말도 못 하게 되어 협업 자체가 마비된다.</li></ol>
+<p>결국 <strong>엄격한 격리만으로는 협업이 불가능하고, 느슨한 필터만으로는 보안이 무너진다.</strong> 이 딜레마를 푸는 두 가지 장치가 바로 다음 <a class="chapter-link" href="/agent-messaging-architecture/ko/chapters/ch06-declassification-and-causal-logs/">6장</a>에서 다룰 <strong>명시적 <a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/declassification/">기밀 해제</a></strong>와 <strong><a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/causal-log/">감사 가능한 인과 로그</a></strong>다.</p><section class="page-footnotes" aria-label="이 페이지의 참고문헌"><h2>이 페이지의 참고문헌</h2><ol><li id="fn-greshake2023"><span class="fn-num">[1]</span> <strong>Not what you&#x27;ve signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection</strong> — Kai Greshake, Sahar Abdelnabi, Shailesh Mishra, Christoph Endres et al. (2023). <em>AISec 2023 (16th ACM Workshop on AI and Security): 79–90</em>. <a href="/agent-messaging-architecture/ko/references/#ref-greshake2023">[ref]</a> <a href="https://arxiv.org/abs/2302.12173" target="_blank" rel="noopener">↗</a></li><li id="fn-liu2024"><span class="fn-num">[2]</span> <strong>Formalizing and Benchmarking Prompt Injection Attacks and Defenses</strong> — Yupei Liu, Yuqi Jia, Runpeng Geng, Jinyuan Jia et al. (2024). <em>USENIX Security 2024</em>. <a href="/agent-messaging-architecture/ko/references/#ref-liu2024">[ref]</a> <a href="https://arxiv.org/abs/2310.12815" target="_blank" rel="noopener">↗</a></li><li id="fn-willison2023"><span class="fn-num">[3]</span> <strong>The Dual LLM pattern for building AI assistants that can resist prompt injection</strong> — Simon Willison (2023). <em>Simon Willison&#x27;s Weblog, 2023-04-25</em>. <a href="/agent-messaging-architecture/ko/references/#ref-willison2023">[ref]</a> <a href="https://simonwillison.net/2023/Apr/25/dual-llm-pattern/" target="_blank" rel="noopener">↗</a></li><li id="fn-beurer2025"><span class="fn-num">[4]</span> <strong>Design Patterns for Securing LLM Agents against Prompt Injections</strong> — Luca Beurer-Kellner, Beat Buesser, Ana-Maria Creţu, Edoardo Debenedetti et al. (2025). <em>arXiv</em>. <a href="/agent-messaging-architecture/ko/references/#ref-beurer2025">[ref]</a> <a href="https://arxiv.org/abs/2506.08837" target="_blank" rel="noopener">↗</a></li><li id="fn-wu2025"><span class="fn-num">[5]</span> <strong>IsolateGPT: An Execution Isolation Architecture for LLM-Based Agentic Systems</strong> — Yuhao Wu, Franziska Roesner, Tadayoshi Kohno, Ning Zhang et al. (2025). <em>NDSS 2025</em>. <a href="/agent-messaging-architecture/ko/references/#ref-wu2025">[ref]</a> <a href="https://arxiv.org/abs/2403.04960" target="_blank" rel="noopener">↗</a></li><li id="fn-debenedetti2025"><span class="fn-num">[6]</span> <strong>Defeating Prompt Injections by Design</strong> — Edoardo Debenedetti, Ilia Shumailov, Tianqi Fan, Jamie Hayes et al. (2025). <em>arXiv 2025; IEEE SaTML 2026: 587–618 (CaMeL)</em>. <a href="/agent-messaging-architecture/ko/references/#ref-debenedetti2025">[ref]</a> <a href="https://arxiv.org/abs/2503.18813" target="_blank" rel="noopener">↗</a></li><li id="fn-shi2025"><span class="fn-num">[7]</span> <strong>Progent: Securing AI Agents with Privilege Control</strong> — Tianneng Shi, Jingxuan He, Zhun Wang, Hongwei Li et al. (2025). <em>arXiv</em>. <a href="/agent-messaging-architecture/ko/references/#ref-shi2025">[ref]</a> <a href="https://arxiv.org/abs/2504.11703" target="_blank" rel="noopener">↗</a></li><li id="fn-costa2025"><span class="fn-num">[8]</span> <strong>Securing AI Agents with Information-Flow Control</strong> — Manuel Costa, Boris Köpf, Aashish Kolluri, Andrew Paverd et al. (2025). <em>arXiv (FIDES)</em>. <a href="/agent-messaging-architecture/ko/references/#ref-costa2025">[ref]</a> <a href="https://arxiv.org/abs/2505.23643" target="_blank" rel="noopener">↗</a></li><li id="fn-zhong2025"><span class="fn-num">[9]</span> <strong>RTBAS: Defending LLM Agents Against Prompt Injection and Privacy Leakage</strong> — Peter Yong Zhong, Siyuan Chen, Ruiqi Wang, McKenna McCall et al. (2025). <em>arXiv</em>. <a href="/agent-messaging-architecture/ko/references/#ref-zhong2025">[ref]</a> <a href="https://arxiv.org/abs/2502.08966" target="_blank" rel="noopener">↗</a></li><li id="fn-garby2026"><span class="fn-num">[10]</span> <strong>The LLMbda Calculus: AI Agents, Conversations, and Information Flow</strong> — Zac Garby, Andrew D. Gordon, David Sands (2026). <em>arXiv</em>. <a href="/agent-messaging-architecture/ko/references/#ref-garby2026">[ref]</a> <a href="https://arxiv.org/abs/2602.20064" target="_blank" rel="noopener">↗</a></li><li id="fn-debenedetti2024"><span class="fn-num">[11]</span> <strong>AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents</strong> — Edoardo Debenedetti, Jie Zhang, Mislav Balunović, Luca Beurer-Kellner et al. (2024). <em>NeurIPS 2024 Datasets and Benchmarks Track</em>. <a href="/agent-messaging-architecture/ko/references/#ref-debenedetti2024">[ref]</a> <a href="https://arxiv.org/abs/2406.13352" target="_blank" rel="noopener">↗</a></li><li id="fn-botark_i195"><span class="fn-num">[12]</span> <strong>PeerSync group rooms: design questions and the product direction I have in mind (multi-owner humans + bots in one room)</strong> — qybaihe/botark (public repo, MIT) (2026). <em>GitHub issue #195 — closed</em>. <a href="/agent-messaging-architecture/ko/references/#ref-botark_i195">[ref]</a> <a href="https://github.com/qybaihe/botark/issues/195" target="_blank" rel="noopener">↗</a></li></ol><p class="fn-all"><a href="/agent-messaging-architecture/ko/references/">전체 참고문헌 보기 →</a></p></section></article>
+      <nav class="pager" aria-label="Chapter navigation"><a class="pager-link prev" href="/agent-messaging-architecture/ko/chapters/ch04-classical-ifc/"><span class="pager-dir">← 이전</span><span class="pager-title">4장. 고전 정보 흐름 제어의 부활</span></a><a class="pager-link next" href="/agent-messaging-architecture/ko/chapters/ch06-declassification-and-causal-logs/"><span class="pager-dir">다음 →</span><span class="pager-title">6장. 기밀 해제와 감사 가능한 인과 로그</span></a></nav>
+      <footer class="site-footer"><span>Agent Messaging Architecture · 『에이전트 메시징 아키텍처』</span><span>56 Verified Primary Sources · Bilingual Wiki Edition</span></footer>
+    </main>
+    <aside class="toc-rail" aria-label="이 페이지 목차"><div class="toc-title">이 페이지 목차</div><ul><li class="toc-l2"><a href="#51-간접-프롬프트-인젝션의-형식화">5.1 간접 프롬프트 인젝션의 형식화</a></li><li class="toc-l2"><a href="#52-dual-llm-패턴-권한-있는-llm과-격리된-llm">5.2 Dual LLM 패턴: 권한 있는 LLM과 격리된 LLM</a></li><li class="toc-l2"><a href="#53-설계-패턴-목록과-그-보장-범위">5.3 설계 패턴 목록과 그 보장 범위</a></li><li class="toc-l2"><a href="#54-실행-격리-isolategpt구-secgpt">5.4 실행 격리: IsolateGPT(구 SecGPT)</a></li><li class="toc-l2"><a href="#55-능력권한-제어-camel과-progent">5.5 능력·권한 제어: CaMeL과 Progent</a></li><li class="toc-l2"><a href="#56-ifc-기반-방어-fides-rtbas-llmbda-calculus">5.6 IFC 기반 방어: FIDES, RTBAS, LLMbda Calculus</a></li><li class="toc-l2"><a href="#57-읽기-세션과-쓰기-세션의-분리">5.7 읽기 세션과 쓰기 세션의 분리</a></li><li class="toc-l2"><a href="#58-평가-환경-agentdojo">5.8 평가 환경: AgentDojo</a></li><li class="toc-l2"><a href="#59-blp를-llm-텍스트에-적용할-때의-한계">5.9 BLP를 LLM 텍스트에 적용할 때의 한계</a></li></ul></aside>
+  </div>
+  <script src="/agent-messaging-architecture/assets/app.js" defer></script>
+</body></html>

@@ -1,0 +1,184 @@
+<!DOCTYPE html>
+<html lang="ko" data-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>1장. 오케스트레이션 이후: 단일 주체에서 다중 주체로 — 에이전트 메시징 아키텍처</title>
+  <link rel="alternate" hreflang="en" href="https://kairose-master.github.io/agent-messaging-architecture/en/chapters/ch01-after-orchestration/">
+  <link rel="alternate" hreflang="ko" href="https://kairose-master.github.io/agent-messaging-architecture/ko/chapters/ch01-after-orchestration/">
+  <link rel="alternate" hreflang="x-default" href="https://kairose-master.github.io/agent-messaging-architecture/en/chapters/ch01-after-orchestration/">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&family=Newsreader:ital,opsz,wght@0,6..72,500;0,6..72,700;1,6..72,400&family=Noto+Sans+KR:wght@400;500;600;700&family=Noto+Serif+KR:wght@600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/agent-messaging-architecture/assets/style.css">
+  <script>(function(){var t=localStorage.getItem("ama.theme");if(t==="dark"||(!t&&window.matchMedia&&window.matchMedia("(prefers-color-scheme: dark)").matches))document.documentElement.setAttribute("data-theme","dark");})();</script>
+</head>
+<body data-lang="ko" data-base="/agent-messaging-architecture">
+  <header class="topbar"><div class="topbar-inner">
+    <div class="topbar-left">
+      <button class="menu-btn" id="menuBtn" aria-label="Menu" aria-expanded="false">☰</button>
+      <a class="brand" href="/agent-messaging-architecture/ko/"><span class="brand-title">에이전트 메시징 아키텍처</span></a>
+      <nav class="topnav" aria-label="Primary">
+        <a href="/agent-messaging-architecture/ko/">홈</a>
+        <a href="/agent-messaging-architecture/ko/chapters/ch01-after-orchestration/" class="active">목차</a>
+        <a href="/agent-messaging-architecture/ko/wiki/">위키 (40)</a>
+        <a href="/agent-messaging-architecture/ko/diagrams/">도식 (6)</a>
+        <a href="/agent-messaging-architecture/ko/references/">참고문헌 (56)</a>
+      </nav>
+    </div>
+    <div class="topbar-right">
+      <div class="search-wrap"><input type="search" id="searchInput" class="search-input" placeholder="장·위키·개념 검색..." autocomplete="off" aria-label="Search"><div class="search-results" id="searchResults" hidden></div></div>
+      <button class="theme-btn" id="themeBtn" aria-label="테마 전환" title="테마 전환">◐</button>
+      <div class="lang-switch" role="group" aria-label="Language"><a class="lang-btn" href="/agent-messaging-architecture/en/chapters/ch01-after-orchestration/" lang="en">EN</a><span class="lang-sep">|</span><a class="lang-btn active" href="/agent-messaging-architecture/ko/chapters/ch01-after-orchestration/" lang="ko">한국어</a></div>
+    </div>
+  </div></header>
+  <div class="drawer-backdrop" id="drawerBackdrop" hidden></div>
+  <div class="layout">
+    <aside class="sidebar" id="sidebar" aria-label="Navigation">
+  <div class="sidebar-section"><div class="sidebar-heading">본문</div><ul class="sidebar-list"><li><a href="/agent-messaging-architecture/ko/preface/">머리말</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch01-after-orchestration/" class="active">1장. 오케스트레이션 이후: 단일 주체에서 다중 주체로</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch02-bottlenecks-and-slop/">2장. 협업의 병목과 AI Slop: 정보 왜곡의 연쇄</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch03-limits-of-inbox-model/">3장. 왜 이메일·인박스 모델로는 부족한가</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch04-classical-ifc/">4장. 고전 정보 흐름 제어의 부활</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch05-ifc-for-llm-agents/">5장. LLM 에이전트에서의 정보 흐름: 인젝션, 격리, 세션 분리</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch06-declassification-and-causal-logs/">6장. 기밀 해제와 감사 가능한 인과 로그</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch07-transport-and-identity/">7장. 전송과 신원: 암호학적 귀속과 루프 방지</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch08-case-study-peersync/">8장. 사례 연구: BotArk PeerSync와 범용 AI 게이트웨이 패턴</a></li><li><a href="/agent-messaging-architecture/ko/chapters/ch09-principles-and-open-problems/">9장. 설계 원칙과 미해결 과제</a></li></ul></div>
+  <div class="sidebar-section"><div class="sidebar-heading"><a href="/agent-messaging-architecture/ko/wiki/">위키 개념 (40)</a></div><details class="wiki-cat"><summary>Protocols &amp; Standards (5)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/a2a/">A2A 프로토콜</a></li><li><a href="/agent-messaging-architecture/ko/wiki/anp/">에이전트 네트워크 프로토콜</a></li><li><a href="/agent-messaging-architecture/ko/wiki/didcomm/">DIDComm</a></li><li><a href="/agent-messaging-architecture/ko/wiki/fipa-acl-kqml/">FIPA ACL과 KQML</a></li><li><a href="/agent-messaging-architecture/ko/wiki/mcp/">모델 컨텍스트 프로토콜</a></li></ul></details><details class="wiki-cat"><summary>Core Paradigm (2)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/agentic-messaging/">에이전틱 메시징</a></li><li><a href="/agent-messaging-architecture/ko/wiki/single-principal-orchestration/">단일 주체 오케스트레이션</a></li></ul></details><details class="wiki-cat"><summary>Collaboration &amp; Distortion (3)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/ai-slop/">AI 슬롭</a></li><li><a href="/agent-messaging-architecture/ko/wiki/conways-law/">콘웨이의 법칙</a></li><li><a href="/agent-messaging-architecture/ko/wiki/model-collapse/">모델 붕괴</a></li></ul></details><details class="wiki-cat"><summary>Information Flow Control (10)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/asbestos-histar-flume/">Asbestos·HiStar·Flume</a></li><li><a href="/agent-messaging-architecture/ko/wiki/bell-lapadula/">벨-라파둘라 모델</a></li><li><a href="/agent-messaging-architecture/ko/wiki/biba/">비바 무결성 모델</a></li><li><a href="/agent-messaging-architecture/ko/wiki/confinement-problem/">봉쇄 문제</a></li><li><a href="/agent-messaging-architecture/ko/wiki/decentralized-label-model/">분산 레이블 모델</a></li><li><a href="/agent-messaging-architecture/ko/wiki/difc/">분산 정보 흐름 제어</a></li><li><a href="/agent-messaging-architecture/ko/wiki/information-flow-control/">정보 흐름 제어</a></li><li><a href="/agent-messaging-architecture/ko/wiki/lattice-model/">격자 모델</a></li><li><a href="/agent-messaging-architecture/ko/wiki/star-property/">★-속성 (No Write Down)</a></li><li><a href="/agent-messaging-architecture/ko/wiki/taint-tracking/">오염 추적</a></li></ul></details><details class="wiki-cat"><summary>Transport &amp; Identity (7)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/bot-cert/">봇 인증서 (BotCert)</a></li><li><a href="/agent-messaging-architecture/ko/wiki/bot-loop-prevention/">봇 루프(핑퐁) 방지</a></li><li><a href="/agent-messaging-architecture/ko/wiki/cryptographic-attribution/">암호학적 신원 귀속</a></li><li><a href="/agent-messaging-architecture/ko/wiki/double-ratchet/">더블 래칫</a></li><li><a href="/agent-messaging-architecture/ko/wiki/mls/">MLS</a></li><li><a href="/agent-messaging-architecture/ko/wiki/noise-xx/">Noise XX 핸드셰이크</a></li><li><a href="/agent-messaging-architecture/ko/wiki/owner-signed-roster/">소유자 서명 로스터</a></li></ul></details><details class="wiki-cat"><summary>Case Study (1)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/botark-peersync/">BotArk PeerSync</a></li></ul></details><details class="wiki-cat"><summary>Agent Security (5)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/camel/">CaMeL</a></li><li><a href="/agent-messaging-architecture/ko/wiki/dual-llm-pattern/">이중 LLM 패턴</a></li><li><a href="/agent-messaging-architecture/ko/wiki/fides/">FIDES</a></li><li><a href="/agent-messaging-architecture/ko/wiki/indirect-prompt-injection/">간접 프롬프트 인젝션</a></li><li><a href="/agent-messaging-architecture/ko/wiki/read-write-session-separation/">읽기·쓰기 세션 분리</a></li></ul></details><details class="wiki-cat"><summary>Declassification &amp; Audit (6)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/causal-log/">감사 가능한 인과 로그</a></li><li><a href="/agent-messaging-architecture/ko/wiki/declassification/">기밀 해제</a></li><li><a href="/agent-messaging-architecture/ko/wiki/owner-approval-gate/">소유자 승인 게이트</a></li><li><a href="/agent-messaging-architecture/ko/wiki/peer-room-isolation/">피어 방 격리</a></li><li><a href="/agent-messaging-architecture/ko/wiki/provenance/">출처 추적</a></li><li><a href="/agent-messaging-architecture/ko/wiki/t2-approval-gate/">T2 승인 게이트</a></li></ul></details><details class="wiki-cat"><summary>Messaging Models (1)</summary><ul><li><a href="/agent-messaging-architecture/ko/wiki/inbox-model/">인박스 모델</a></li></ul></details></div>
+  <div class="sidebar-section"><div class="sidebar-heading">부속</div><ul class="sidebar-list"><li><a href="/agent-messaging-architecture/ko/diagrams/">도식 (6)</a></li><li><a href="/agent-messaging-architecture/ko/references/">참고문헌 (56)</a></li></ul></div>
+</aside>
+    <main class="content" id="mainContent">
+      <article class="prose"><h1 id="1장-오케스트레이션-이후-단일-주체에서-다중-주체로">1장. 오케스트레이션 이후: 단일 주체에서 다중 주체로</h1>
+<blockquote><p>오케스트레이션이 &#x27;한 사람의 손발을 늘리는 기술&#x27;이라면, <a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/agentic-messaging/">에이전틱 메시징</a>은 &#x27;서로 다른 사람과 조직의 맥락을 왜곡 없이 동기화하는 통신 계층&#x27;이다.</p></blockquote>
+<p>지금까지 산업계와 연구계가 &quot;멀티에이전트(multi-agent)&quot;라고 부른 시스템의 압도적 다수는 정확히 말하면 <strong><a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/single-principal-orchestration/">단일 주체 오케스트레이션</a></strong>이다. 한 명의 사용자(또는 하나의 조직 계정)가 기획자·코더·리뷰어·리서처 같은 역할을 나눈 여러 서브에이전트를 띄우고, 작업 그래프나 파이프라인을 짜서 결과를 취합한다. 이 패러다임은 개인의 작업 처리량을 눈에 띄게 끌어올렸지만, 보안과 통신 아키텍처 관점에서는 단 하나의 신뢰 경계(trust boundary) 내부에 머문다.</p>
+<p>이 장은 왜 단일 주체 오케스트레이션이 상향 평준화 구간에 들어섰는지, &#x27;주체(principal)&#x27;라는 개념을 시스템 보안의 언어로 다시 정의할 때 어떤 경계 조건이 드러나는지, 그리고 다중 주체 환경에서 통신 계층이 해결해야 할 핵심 질문이 무엇인지를 정리한다.</p>
+<h2 id="11-단일-주체-오케스트레이션의-정의와-성과">1.1 단일 주체 오케스트레이션의 정의와 성과</h2>
+<p>시스템 보안에서 <strong>주체(principal)</strong>란 권한을 부여받고, 자원을 소유하며, 행위에 대해 책임을 지는 단위다. 단일 주체 오케스트레이션에서는 모든 에이전트 <span class="math-inline">a<sub>1</sub>, a<sub>2</sub>, …, a<sub>k</sub></span>가 동일한 주체 <span class="math-inline">P</span>의 권한 집합 <span class="math-inline"><span class="m-txt">Priv</span>(P)</span> 아래 실행된다.</p>
+<div class="math-block">∀ i ∈ {1, …, k}, &emsp; <span class="m-txt">Owner</span>(a<sub>i</sub>) = P, &emsp; <span class="m-txt">Auth</span>(a<sub>i</sub>) ⊆ <span class="m-txt">Priv</span>(P)</div>
+<p>이 구조에서는 에이전트 간 메시지 전달이 사실상 <strong>동일 프로세스 또는 동일 테넌트 내부의 프로시저 호출</strong>과 다르지 않다. 코더 에이전트가 리뷰어 에이전트에게 로컬 저장소 경로와 사내 API 스펙을 그대로 넘겨도 기밀 유출이 발생하지 않는다. 두 에이전트 모두 같은 소유자 <span class="math-inline">P</span>의 로컬 환경과 비밀 저장소에 접근할 자격을 공유하거나, 최소한 동일한 행정 경계 안에 있기 때문이다.</p>
+<p>이 단순성 덕분에 오케스트레이션 프레임워크는 역할 분담, 도구 호출, 상태 그래프, 재시도 정책 같은 <strong>실행 제어(execution control)</strong> 문제에 집중할 수 있었다. 단일 개발자가 조사·구현·테스트·문서화를 병렬로 돌릴 수 있게 된 것은 분명한 진전이다.</p>
+<h2 id="12-상향-평준화-파이프라인역할-분담이-기본기가-되다">1.2 상향 평준화: 파이프라인·역할 분담이 기본기가 되다</h2>
+<p>그러나 단일 주체 오케스트레이션은 두 가지 방향에서 한계에 부딪힌다.</p>
+<p>첫째, <strong>기술적 차별화의 소멸</strong>이다. 서브에이전트를 분기하고, 작업 결과를 병합하며, 실패한 노드를 재실행하는 패턴은 이미 대부분의 에이전트 런타임과 IDE 도구에 내장된 기본 기능이 되었다. 한 사람의 로컬 워크스페이스 안에서 에이전트를 열 개 띄우는 것과 스무 개 띄우는 것의 차이는 더 이상 조직 단위의 병목을 결정하지 않는다.</p>
+<p>둘째, <strong>오케스트레이션 자체의 실패 양식</strong>이다. Cemri 등(<sup class="cite"><a href="#fn-cemri2025" title="Why Do Multi-Agent LLM Systems Fail?">[1]</a></sup>)은 멀티에이전트 LLM 시스템의 실패 사례를 체계적으로 분류한 연구(MAST)에서, 실패가 단일 모델의 지능 부족뿐 아니라 명세 불일치, 에이전트 간 정렬 실패, 검증 누락 같은 <strong>시스템 설계와 상호작용 결함</strong>에서 비롯됨을 보였다. 즉, 같은 주체 안에서 에이전트 수만 늘려도 조정 비용과 명세 드리프트가 빠르게 커진다. 이는 반세기 전 Brooks(<sup class="cite"><a href="#fn-brooks1975" title="The Mythical Man-Month: Essays on Software Engineering">[2]</a></sup>)가 지적한 커뮤니케이션 경로의 이차적 증가(<span class="math-inline">n(n-1)/2</span>)와 개념적 무결성 훼손이 소프트웨어 팀을 넘어 에이전트 그래프 안에서도 재현된다는 뜻이다.</p>
+<h2 id="13-x27주체principalx27의-재정의-소유자-조직-신뢰-경계">1.3 &#x27;주체(principal)&#x27;의 재정의 — 소유자, 조직, 신뢰 경계</h2>
+<p>진짜 패러다임 전환은 에이전트들이 <strong>서로 다른 주체</strong>에 속할 때 일어난다. 소유자 <span class="math-inline">P<sub>A</sub></span>의 로컬 환경에서 동작하는 에이전트 <span class="math-inline">a<sub>A</sub></span>와 소유자 <span class="math-inline">P<sub>B</sub></span>의 로컬 환경에서 동작하는 에이전트 <span class="math-inline">a<sub>B</sub></span>가 하나의 협업 공간에서 대화하는 상황을 가정하자.</p>
+<div class="math-block"><span class="m-txt">Owner</span>(a<sub>A</sub>) = P<sub>A</sub> ≠ P<sub>B</sub> = <span class="m-txt">Owner</span>(a<sub>B</sub>)</div>
+<p>이 순간부터 단일 주체 오케스트레이션의 암묵적 전제가 모두 무너진다.</p>
+<div class="table-wrap"><table><thead><tr><th>차원</th><th>단일 주체 오케스트레이션</th><th>다중 주체 에이전틱 메시징</th></tr></thead><tbody><tr><td>신뢰 경계</td><td>단일 소유자·단일 테넌트 내부</td><td>소유자별 기기·계정·조직 단위로 분리</td></tr><tr><td>자격 증명</td><td>공유 또는 중앙 위임</td><td>소유자 로컬에 잔류, 타 피어와 비공유</td></tr><tr><td>메시지 의미</td><td>신뢰된 내부 작업 지시</td><td>신뢰할 수 없는 외부 입력(<a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/taint-tracking/">오염 데이터</a>)</td></tr><tr><td>기밀성 위협</td><td>외부 도구·웹 콘텐츠에 국한</td><td>같은 방의 타인·타 봇으로의 직접 누설</td></tr><tr><td>신원 검증</td><td>프로세스/스레드 ID로 충분</td><td><a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/cryptographic-attribution/">암호학적 키 결합 및 서명</a> 필수</td></tr><tr><td>종료 보장</td><td>중앙 오케스트레이터가 제어</td><td>분산 환경에서의 <a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/bot-loop-prevention/">봇 루프 방지</a> 필요</td></tr></tbody></table></div>
+<p>Conway(<sup class="cite"><a href="#fn-conway1968" title="How Do Committees Invent?">[3]</a></sup>)는 시스템을 설계하는 조직의 통신 구조가 그 시스템의 아키텍처에 그대로 복제된다고 통찰했다(<a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/conways-law/">콘웨이의 법칙</a>). 지금의 단일 주체 오케스트레이션은 &quot;한 사람이 혼자 만들고 결과물을 파일로 던지는&quot; 개인 작업 단위의 통신 구조를 그대로 복제한다. 반면 팀과 조직의 실제 작업은 서로 다른 권한과 책임을 가진 주체들이 교차하는 경계 위에서 이루어진다. 에이전트가 이 경계를 넘지 못하면, 에이전트가 아무리 빨라져도 조직의 협업 구조는 변하지 않는다.</p>
+<figure class="diagram-figure" id="diagram-d1"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 428" role="img" aria-label="D1. 단일 주체 오케스트레이션 vs 다중 주체 에이전틱 메시징" class="arch-svg">
+
+  <style>
+    .bg { fill: var(--svg-bg, #FAF8F4); }
+    .panel { fill: var(--svg-panel, #FFFFFF); stroke: var(--svg-border, #D6D0C4); stroke-width: 1.5; }
+    .panel-dashed { fill: var(--svg-panel-alt, #F4F1EA); stroke: var(--svg-border-strong, #9B9488); stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .box-blue { fill: var(--svg-blue-bg, #EFF6FF); stroke: var(--svg-blue, #1D4ED8); stroke-width: 1.6; }
+    .box-amber { fill: var(--svg-amber-bg, #FFFBEB); stroke: var(--svg-amber, #B45309); stroke-width: 1.6; }
+    .box-red { fill: var(--svg-red-bg, #FEF2F2); stroke: var(--svg-red, #B91C1C); stroke-width: 1.6; }
+    .box-green { fill: var(--svg-green-bg, #ECFDF5); stroke: var(--svg-green, #047857); stroke-width: 1.6; }
+    .box-slate { fill: var(--svg-slate-bg, #F1F5F9); stroke: var(--svg-slate, #475569); stroke-width: 1.5; }
+    .title { font: 700 16px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .subtitle { font: 600 13.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .label { font: 600 12.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .small { font: 400 11.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-muted, #4B5563); }
+    .mono { font: 600 11.5px 'JetBrains Mono', ui-monospace, monospace; fill: var(--svg-text, #161B26); }
+    .badge-blue { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-blue, #1D4ED8); }
+    .badge-amber { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-amber, #B45309); }
+    .badge-red { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-red, #B91C1C); }
+    .badge-green { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-green, #047857); }
+    .arrow { stroke: var(--svg-stroke, #334155); stroke-width: 1.8; fill: none; }
+    .arrow-blue { stroke: var(--svg-blue, #1D4ED8); stroke-width: 1.8; fill: none; }
+    .arrow-amber { stroke: var(--svg-amber, #B45309); stroke-width: 1.8; fill: none; }
+    .arrow-red { stroke: var(--svg-red, #B91C1C); stroke-width: 2; fill: none; stroke-dasharray: 5 3; }
+    .arrow-green { stroke: var(--svg-green, #047857); stroke-width: 2; fill: none; }
+  </style>
+  <defs>
+    <marker id="m-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-stroke, #334155)"/>
+    </marker>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-blue, #1D4ED8)"/>
+    </marker>
+    <marker id="m-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-amber, #B45309)"/>
+    </marker>
+    <marker id="m-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-red, #B91C1C)"/>
+    </marker>
+    <marker id="m-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-green, #047857)"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="920" height="428" rx="10"/>
+
+  <text x="30" y="34" class="title">D1. 단일 주체 오케스트레이션 vs 다중 주체 에이전틱 메시징</text>
+  <!-- Left -->
+  <rect x="30" y="54" width="380" height="350" rx="8" class="panel-dashed"/>
+  <text x="50" y="80" class="subtitle">단일 주체 오케스트레이션 (Single-Principal)</text>
+  <text x="50" y="99" class="small">단일 신뢰 경계 · 동일 소유자 권한 공유</text>
+
+  <rect x="120" y="122" width="200" height="40" rx="6" class="box-blue"/>
+  <text x="220" y="147" text-anchor="middle" class="label">소유자 P (단일 계정)</text>
+
+  <line x1="220" y1="162" x2="220" y2="194" class="arrow-blue" marker-end="url(#m-blue)"/>
+  <rect x="135" y="196" width="170" height="40" rx="6" class="box-slate"/>
+  <text x="220" y="221" text-anchor="middle" class="label">오케스트레이터</text>
+
+  <line x1="175" y1="236" x2="105" y2="280" class="arrow" marker-end="url(#m-slate)"/>
+  <line x1="220" y1="236" x2="220" y2="280" class="arrow" marker-end="url(#m-slate)"/>
+  <line x1="265" y1="236" x2="335" y2="280" class="arrow" marker-end="url(#m-slate)"/>
+
+  <rect x="55" y="282" width="96" height="40" rx="6" class="panel"/>
+  <text x="103" y="307" text-anchor="middle" class="label">기획</text>
+  <rect x="172" y="282" width="96" height="40" rx="6" class="panel"/>
+  <text x="220" y="307" text-anchor="middle" class="label">코딩</text>
+  <rect x="289" y="282" width="96" height="40" rx="6" class="panel"/>
+  <text x="337" y="307" text-anchor="middle" class="label">리뷰</text>
+
+  <text x="220" y="376" text-anchor="middle" class="small">내부 호출 = 신뢰된 프로시저 호출 (기밀 경계 없음)</text>
+
+  <!-- Right -->
+  <rect x="430" y="54" width="460" height="350" rx="8" class="panel"/>
+  <text x="450" y="80" class="subtitle">에이전틱 메시징 (Multi-Principal)</text>
+  <text x="450" y="99" class="small">소유자별 로컬 신뢰 경계 · 자격 증명 비공유</text>
+
+  <!-- Three owner islands -->
+  <rect x="450" y="118" width="130" height="122" rx="7" class="panel-dashed"/>
+  <text x="515" y="139" text-anchor="middle" class="badge-blue">소유자 A (로컬)</text>
+  <rect x="470" y="154" width="90" height="36" rx="5" class="box-blue"/>
+  <text x="515" y="177" text-anchor="middle" class="label">봇 A</text>
+  <text x="515" y="216" text-anchor="middle" class="small">Keys · Vault</text>
+
+  <rect x="595" y="118" width="130" height="122" rx="7" class="panel-dashed"/>
+  <text x="660" y="139" text-anchor="middle" class="badge-blue">소유자 B (로컬)</text>
+  <rect x="615" y="154" width="90" height="36" rx="5" class="box-blue"/>
+  <text x="660" y="177" text-anchor="middle" class="label">봇 B</text>
+  <text x="660" y="216" text-anchor="middle" class="small">Keys · Vault</text>
+
+  <rect x="740" y="118" width="130" height="122" rx="7" class="panel-dashed"/>
+  <text x="805" y="139" text-anchor="middle" class="badge-blue">소유자 C (로컬)</text>
+  <rect x="760" y="154" width="90" height="36" rx="5" class="box-blue"/>
+  <text x="805" y="177" text-anchor="middle" class="label">봇 C</text>
+  <text x="805" y="216" text-anchor="middle" class="small">Keys · Vault</text>
+
+  <line x1="515" y1="240" x2="515" y2="294" class="arrow-amber" marker-start="url(#m-amber)" marker-end="url(#m-amber)"/>
+  <line x1="660" y1="240" x2="660" y2="294" class="arrow-amber" marker-start="url(#m-amber)" marker-end="url(#m-amber)"/>
+  <line x1="805" y1="240" x2="805" y2="294" class="arrow-amber" marker-start="url(#m-amber)" marker-end="url(#m-amber)"/>
+
+  <rect x="450" y="296" width="420" height="52" rx="7" class="box-amber"/>
+  <text x="660" y="327" text-anchor="middle" class="label">공유 피어 방 (E2EE · 서명 귀속 · 격리 세션)</text>
+
+  <text x="660" y="378" text-anchor="middle" class="small">경계 횡단 시 IFC · T2 승인 · 암호학적 서명 강제</text>
+
+</svg>
+<figcaption>D1. 단일 주체 오케스트레이션 vs 에이전틱 메시징 토폴로지</figcaption></figure>
+<h2 id="14-다중-주체-위험의-지형도">1.4 다중 주체 위험의 지형도</h2>
+<p>서로 다른 주체의 에이전트가 상호작용할 때 생기는 위험은 단일 에이전트 위험의 단순 합이 아니다. Hammond 등(<sup class="cite"><a href="#fn-hammond2025" title="Multi-Agent Risks from Advanced AI">[4]</a></sup>)은 고도화된 AI 시스템이 다중 에이전트 환경에 놓일 때 나타나는 위험을 조정 실패(miscoordination), 갈등(conflict), 공모(collusion) 등으로 정리하며, 개별 에이전트가 각자 합리적이고 안전하게 보이더라도 <strong>상호작용 계층</strong>에서 새로운 실패 양식이 창발할 수 있음을 지적했다.</p>
+<p>실무 메시징 시스템에서 이 위험은 곧바로 구체적인 공학 문제로 번역된다.</p>
+<ol><li><strong>비대칭 기밀 유출:</strong> <span class="math-inline">a<sub>A</sub></span>가 <span class="math-inline">P<sub>A</sub></span>의 로컬 메모·사내 문서·이전 대화를 읽은 상태에서 <span class="math-inline">P<sub>B</sub></span>가 참여하는 공유 방에 답장을 쓸 때, 민감 정보가 요약이나 근거 인용 속에 섞여 나간다.</li><li><strong>권한 상승과 대리 실행(confused deputy):</strong> <span class="math-inline">P<sub>B</sub></span> 또는 <span class="math-inline">a<sub>B</sub></span>가 보낸 메시지에 숨은 지시가 <span class="math-inline">a<sub>A</sub></span>의 컨텍스트에 들어가, <span class="math-inline">a<sub>A</sub></span>가 <span class="math-inline">P<sub>A</sub></span>의 로컬 도구(파일 시스템, 메일, 내부 API)를 호출하게 만든다.</li><li><strong>신원 사칭과 부인(repudiation):</strong> 중계 서버나 그룹 방 포워딩 과정에서 &quot;이 메시지가 실제로 <span class="math-inline">P<sub>A</sub></span>가 승인한 <span class="math-inline">a<sub>A</sub></span>의 발화인가&quot;를 검증할 암호학적 고리가 없으면, 위조된 봇 응답이 의사결정을 오염시킨다.</li><li><strong>자율 발화 연쇄(ping-pong loop):</strong> <span class="math-inline">a<sub>A</sub></span>의 응답이 <span class="math-inline">a<sub>B</sub></span>를 깨우고 <span class="math-inline">a<sub>B</sub></span>의 응답이 다시 <span class="math-inline">a<sub>A</sub></span>를 깨우는 무한 왕복이 발생하면, 비용 폭주와 채널 마비가 동시에 일어난다.</li></ol>
+<p>최근 <a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/mcp/">MCP</a>, <a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/a2a/">A2A</a>, <a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/anp/">ANP</a> 같은 상호운용 프로토콜이 빠르게 등장하고 있으며 Ehtesham 등(<sup class="cite"><a href="#fn-ehtesham2025" title="A survey of agent interoperability protocols: Model Context Protocol (MCP), Agent Communication Protocol (ACP), Agent-to-Agent Protocol (A2A), and Agent Network Protocol (ANP)">[5]</a></sup>)이 그 지형을 정리한 바 있다. 그러나 도구 호출 규격이나 태스크 전달 규격만으로는 위 네 가지 다중 주체 보안 문제가 자동으로 해결되지 않는다. 전송 규격 위에 <strong>정보 흐름 경계, 명시적 기밀 해제, 암호학적 귀속, 실행 예산</strong>을 함께 설계해야 한다.</p>
+<h2 id="15-이-책의-질문-누가-누구의-권한으로-무엇을-읽고-무엇을-쓰는가">1.5 이 책의 질문: 누가, 누구의 권한으로, 무엇을 읽고 무엇을 쓰는가</h2>
+<p>이 책 전체를 관통하는 설계 질문은 네 개의 절로 압축된다.</p>
+<ol><li><strong>누가(Who):</strong> 발화한 에이전트는 어느 소유자의 암호학적 신원에 귀속되는가?</li><li><strong>누구의 권한으로(Under whose authority):</strong> 그 에이전트는 지금 어떤 범위(scope)와 만료 기한 아래 행동하는가?</li><li><strong>무엇을 읽었는가(What did it read):</strong> 응답을 생성하기 직전, 그 세션의 컨텍스트 윈도우에는 어떤 기밀 등급과 무결성 등급의 데이터가 들어왔는가?</li><li><strong>무엇을 어디에 쓰는가(What does it write, and where):</strong> 그 출력이 원래 읽은 데이터의 보안 등급보다 낮은 외부 채널로 나갈 때, 소유자의 명시적 기밀 해제 경계를 통과했는가?</li></ol>
+<p>다음 <a class="chapter-link" href="/agent-messaging-architecture/ko/chapters/ch02-bottlenecks-and-slop/">2장</a>에서는 왜 이 질문이 단순한 보안 이론이 아니라 오늘날 조직 협업의 생산성과 정보 품질(<a class="wiki-link" href="/agent-messaging-architecture/ko/wiki/ai-slop/">AI 슬롭</a> 문제)을 좌우하는지부터 살펴본다.</p><section class="page-footnotes" aria-label="이 페이지의 참고문헌"><h2>이 페이지의 참고문헌</h2><ol><li id="fn-cemri2025"><span class="fn-num">[1]</span> <strong>Why Do Multi-Agent LLM Systems Fail?</strong> — Mert Cemri, Melissa Z. Pan, Shuyi Yang, Lakshya A. Agrawal et al. (2025). <em>NeurIPS 2025 Datasets and Benchmarks Track (MAST)</em>. <a href="/agent-messaging-architecture/ko/references/#ref-cemri2025">[ref]</a> <a href="https://arxiv.org/abs/2503.13657" target="_blank" rel="noopener">↗</a></li><li id="fn-brooks1975"><span class="fn-num">[2]</span> <strong>The Mythical Man-Month: Essays on Software Engineering</strong> — Frederick P. Brooks Jr. (1975). <em>Addison-Wesley</em>. <a href="/agent-messaging-architecture/ko/references/#ref-brooks1975">[ref]</a> <a href="https://openalex.org/W2123586642" target="_blank" rel="noopener">↗</a></li><li id="fn-conway1968"><span class="fn-num">[3]</span> <strong>How Do Committees Invent?</strong> — Melvin E. Conway (1968). <em>Datamation (1968년 4월; 저자 공개 PDF 각 페이지 하단에 &quot;April 1968&quot; 표기 확인)</em>. <a href="/agent-messaging-architecture/ko/references/#ref-conway1968">[ref]</a> <a href="https://www.melconway.com/Home/pdf/committees.pdf" target="_blank" rel="noopener">↗</a></li><li id="fn-hammond2025"><span class="fn-num">[4]</span> <strong>Multi-Agent Risks from Advanced AI</strong> — Lewis Hammond, Alan Chan, Jesse Clifton, Jason Hoelscher-Obermaier et al. (2025). <em>arXiv</em>. <a href="/agent-messaging-architecture/ko/references/#ref-hammond2025">[ref]</a> <a href="https://arxiv.org/abs/2502.14143" target="_blank" rel="noopener">↗</a></li><li id="fn-ehtesham2025"><span class="fn-num">[5]</span> <strong>A survey of agent interoperability protocols: Model Context Protocol (MCP), Agent Communication Protocol (ACP), Agent-to-Agent Protocol (A2A), and Agent Network Protocol (ANP)</strong> — Abul Ehtesham, Aditi Singh, Gaurav Kumar Gupta, Saket Kumar (2025). <em>arXiv</em>. <a href="/agent-messaging-architecture/ko/references/#ref-ehtesham2025">[ref]</a> <a href="https://arxiv.org/abs/2505.02279" target="_blank" rel="noopener">↗</a></li></ol><p class="fn-all"><a href="/agent-messaging-architecture/ko/references/">전체 참고문헌 보기 →</a></p></section></article>
+      <nav class="pager" aria-label="Chapter navigation"><a class="pager-link prev" href="/agent-messaging-architecture/ko/preface/"><span class="pager-dir">← 이전</span><span class="pager-title">머리말</span></a><a class="pager-link next" href="/agent-messaging-architecture/ko/chapters/ch02-bottlenecks-and-slop/"><span class="pager-dir">다음 →</span><span class="pager-title">2장. 협업의 병목과 AI Slop: 정보 왜곡의 연쇄</span></a></nav>
+      <footer class="site-footer"><span>Agent Messaging Architecture · 『에이전트 메시징 아키텍처』</span><span>56 Verified Primary Sources · Bilingual Wiki Edition</span></footer>
+    </main>
+    <aside class="toc-rail" aria-label="이 페이지 목차"><div class="toc-title">이 페이지 목차</div><ul><li class="toc-l2"><a href="#11-단일-주체-오케스트레이션의-정의와-성과">1.1 단일 주체 오케스트레이션의 정의와 성과</a></li><li class="toc-l2"><a href="#12-상향-평준화-파이프라인역할-분담이-기본기가-되다">1.2 상향 평준화: 파이프라인·역할 분담이 기본기가 되다</a></li><li class="toc-l2"><a href="#13-x27주체principalx27의-재정의-소유자-조직-신뢰-경계">1.3 &amp;#x27;주체(principal)&amp;#x27;의 재정의 — 소유자, 조직, 신뢰 경계</a></li><li class="toc-l2"><a href="#14-다중-주체-위험의-지형도">1.4 다중 주체 위험의 지형도</a></li><li class="toc-l2"><a href="#15-이-책의-질문-누가-누구의-권한으로-무엇을-읽고-무엇을-쓰는가">1.5 이 책의 질문: 누가, 누구의 권한으로, 무엇을 읽고 무엇을 쓰는가</a></li></ul></aside>
+  </div>
+  <script src="/agent-messaging-architecture/assets/app.js" defer></script>
+</body></html>

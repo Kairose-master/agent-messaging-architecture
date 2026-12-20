@@ -1,0 +1,80 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 920 440" role="img" aria-label="D6. BotArk PeerSync 계층별 현황 (2026-12-20 KST 실측 기준)" class="arch-svg">
+
+  <style>
+    .bg { fill: var(--svg-bg, #FAF8F4); }
+    .panel { fill: var(--svg-panel, #FFFFFF); stroke: var(--svg-border, #D6D0C4); stroke-width: 1.5; }
+    .panel-dashed { fill: var(--svg-panel-alt, #F4F1EA); stroke: var(--svg-border-strong, #9B9488); stroke-width: 1.5; stroke-dasharray: 6 4; }
+    .box-blue { fill: var(--svg-blue-bg, #EFF6FF); stroke: var(--svg-blue, #1D4ED8); stroke-width: 1.6; }
+    .box-amber { fill: var(--svg-amber-bg, #FFFBEB); stroke: var(--svg-amber, #B45309); stroke-width: 1.6; }
+    .box-red { fill: var(--svg-red-bg, #FEF2F2); stroke: var(--svg-red, #B91C1C); stroke-width: 1.6; }
+    .box-green { fill: var(--svg-green-bg, #ECFDF5); stroke: var(--svg-green, #047857); stroke-width: 1.6; }
+    .box-slate { fill: var(--svg-slate-bg, #F1F5F9); stroke: var(--svg-slate, #475569); stroke-width: 1.5; }
+    .title { font: 700 16px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .subtitle { font: 600 13.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .label { font: 600 12.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-text, #161B26); }
+    .small { font: 400 11.5px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-muted, #4B5563); }
+    .mono { font: 600 11.5px 'JetBrains Mono', ui-monospace, monospace; fill: var(--svg-text, #161B26); }
+    .badge-blue { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-blue, #1D4ED8); }
+    .badge-amber { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-amber, #B45309); }
+    .badge-red { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-red, #B91C1C); }
+    .badge-green { font: 700 11px system-ui, -apple-system, 'Noto Sans KR', sans-serif; fill: var(--svg-green, #047857); }
+    .arrow { stroke: var(--svg-stroke, #334155); stroke-width: 1.8; fill: none; }
+    .arrow-blue { stroke: var(--svg-blue, #1D4ED8); stroke-width: 1.8; fill: none; }
+    .arrow-amber { stroke: var(--svg-amber, #B45309); stroke-width: 1.8; fill: none; }
+    .arrow-red { stroke: var(--svg-red, #B91C1C); stroke-width: 2; fill: none; stroke-dasharray: 5 3; }
+    .arrow-green { stroke: var(--svg-green, #047857); stroke-width: 2; fill: none; }
+  </style>
+  <defs>
+    <marker id="m-slate" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-stroke, #334155)"/>
+    </marker>
+    <marker id="m-blue" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-blue, #1D4ED8)"/>
+    </marker>
+    <marker id="m-amber" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-amber, #B45309)"/>
+    </marker>
+    <marker id="m-red" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-red, #B91C1C)"/>
+    </marker>
+    <marker id="m-green" viewBox="0 0 10 10" refX="8.5" refY="5" markerWidth="6.5" markerHeight="6.5" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="var(--svg-green, #047857)"/>
+    </marker>
+  </defs>
+
+  <rect class="bg" x="0" y="0" width="920" height="440" rx="10"/>
+
+  <text x="30" y="38" class="title">D6. BotArk PeerSync 계층별 현황 (2026-12-20 KST 실측 기준)</text>
+
+  <rect x="30" y="66" width="860" height="50" rx="6" class="box-green"/>
+  <text x="48" y="96" class="mono">PR 2a-i (#212)</text>
+  <rect x="220" y="78" width="132" height="26" rx="13" class="panel"/>
+  <text x="286" y="95" text-anchor="middle" class="badge-green">구현·병합됨</text>
+  <text x="372" y="96" class="small">src/main/crypto/noise/ 순수 이동 · Muse Noise XX 벡터 바이트 동일 고정</text>
+  <rect x="30" y="126" width="860" height="50" rx="6" class="box-green"/>
+  <text x="48" y="156" class="mono">PR 2a-ii (#214)</text>
+  <rect x="220" y="138" width="132" height="26" rx="13" class="panel"/>
+  <text x="286" y="155" text-anchor="middle" class="badge-green">구현·병합됨</text>
+  <text x="372" y="156" class="small">영속 정적 키 주입 · NoiseXXResponder · destroy() 제로화 · nonce 상한 2³²</text>
+  <rect x="30" y="186" width="860" height="50" rx="6" class="box-blue"/>
+  <text x="48" y="216" class="mono">PR #217</text>
+  <rect x="220" y="198" width="132" height="26" rx="13" class="panel"/>
+  <text x="286" y="215" text-anchor="middle" class="badge-blue">리뷰 중 (열림)</text>
+  <text x="372" y="216" class="small">로컬 신원(peerId) · fail-closed safeStorage · 초대 URI · 재생 방지 · 고정 피어 저장소</text>
+  <rect x="30" y="246" width="860" height="50" rx="6" class="box-amber"/>
+  <text x="48" y="276" class="mono">PR 2b (RFC #180)</text>
+  <rect x="220" y="258" width="132" height="26" rx="13" class="panel"/>
+  <text x="286" y="275" text-anchor="middle" class="badge-amber">RFC 설계 단계</text>
+  <text x="372" y="276" class="small">직접 LAN/Tailscale WS · Noise 정합(IKpsk2 vs XX) · 영속 idempotency · 인간 전용 DM</text>
+  <rect x="30" y="306" width="860" height="50" rx="6" class="box-amber"/>
+  <text x="48" y="336" class="mono">PR 3a (RFC #180)</text>
+  <rect x="220" y="318" width="132" height="26" rx="13" class="panel"/>
+  <text x="286" y="335" text-anchor="middle" class="badge-amber">RFC 설계 단계</text>
+  <text x="372" y="336" class="small">관리자 Ed25519 서명 RoomRoster(epoch/prevHash) · 최대 16명 · 이중 제시 탐지</text>
+  <rect x="30" y="366" width="860" height="50" rx="6" class="box-amber"/>
+  <text x="48" y="396" class="mono">PR 3b (RFC #180/#195)</text>
+  <rect x="220" y="378" width="132" height="26" rx="13" class="panel"/>
+  <text x="286" y="395" text-anchor="middle" class="badge-amber">RFC 설계 단계</text>
+  <text x="372" y="396" class="small">BotCert(≤30일) · 무맥락 격리 러너 · 단방향 Taint · 발신 소유자 승인 · 봇 루프 예산</text>
+
+</svg>
