@@ -48,8 +48,14 @@ chapters: ["ch04-classical-ifc"]
 | **ac-kernel-composition** (Rust 5-Layer Composed Differential Conformance) | **R** | `kernel/ac-kernel/src/composition.rs`, `conformance/vectors/aml-005-vectors.json` | 30/30 AML-005 B3 parity, 210/210 all-preset parity (B2, B3, A1–A5), 100,000-case T5.2/T5.3 property tests; see [[ac5-composition-aml-005]] |
 | **AML-005-empirical** (Cross-Room Composition Real-LLM Empirical Run) | **C** | Pending local Ollama run | 30-scenario suite (M1–M8 + M15/M16) queued for local Ollama execution |
 
+| **T7.1** (Stale-Epoch Multi-Hop & Partial Cross-Principal Leak Witness) | **L** | `lean/AC/CrossHopRevocation.lean` | `AC.CrossHopRevocation.T7_1_stale_epoch_multihop_leak_witness`, `T7_1_partial_multi_principal_revocation_witness` |
+| **T7.2** (Epoch-Bound Provenance Soundness, Re-Evaluation & Noninterference) | **L** | `lean/AC/CrossHopRevocation.lean` | `AC.CrossHopRevocation.T7_2_epoch_bound_soundness`, `T7_2_midflight_revocation_fail_closed`, `T7_2_reevaluation_soundness`, `T7_2_noninterference_stale_secret` |
+| **T7.3** (Compositional Epoch-Monotonicity, Zero-Lock Locality & n-Hop Chain) | **L** | `lean/AC/CrossHopRevocation.lean` | `AC.CrossHopRevocation.T7_3_cross_principal_merge_iff`, `T7_3_asynchronous_epoch_monotonicity`, `T7_3_unaffected_principals_preserved`, `T7_3_n_hop_chain_soundness` |
+| **ac-kernel-cross-hop-revocation** (Rust Cross-Hop Revocation Differential Parity) | **R** | `kernel/ac-kernel/src/cross_hop_revocation.rs`, `conformance/vectors/aml-007-vectors.json` | 30/30 AML-007 B3 parity (220/220 total), 210/210 all-preset parity (1,540/1,540 total), 100,000 T7.2/T7.3 property tests (1,000,000 total); see [[h13-cross-hop-revocation-aml-007]] |
+| **AML-007-empirical** (Cross-Hop Revocation Race Real-LLM Empirical Run) | **C** | Pending local Ollama run | 30-scenario suite (M1–M8 + M19/M20) queued for local Ollama execution |
+
 ## Verification Gate Reproduction
-Running `python3 scripts/gates.py` in `agent-ifc-boundaries` automatically verifies all seven gates G0–G6, including G3 (Lean 4 build of 147 theorems with zero `sorry`/custom axioms), G4–G5 (traceability and evidence-grade hygiene), and G6 (AML-001 40/40, AML-002 30/30, AML-003 30/30, AML-004 30/30, and AML-005 30/30 = 190/190 cross-repo Node parity).
+Running `python3 scripts/gates.py` in `agent-ifc-boundaries` automatically verifies all seven gates G0–G6, including G3 (Lean 4 build of 166 theorems with zero `sorry`/custom axioms), G4–G5 (traceability and evidence-grade hygiene), and G6 (AML-001 40/40, AML-002 30/30, AML-003 30/30, AML-004 30/30, and AML-005 30/30 = 220/220 cross-repo Node parity).
 
 ## Related Chapters
 - [[ch04-classical-ifc]]
@@ -65,3 +71,4 @@ Running `python3 scripts/gates.py` in `agent-ifc-boundaries` automatically verif
 - [[ac4-approval-quorum-aml-004]]
 - [[ac5-composition-aml-005]]
 - [[ac6-stochastic-dpi-aml-006]]
+- [[h13-cross-hop-revocation-aml-007]]
