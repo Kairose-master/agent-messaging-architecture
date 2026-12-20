@@ -1,0 +1,20 @@
+{
+  "title": "Agent Messaging Architecture: Bilingual Research Wiki on Multi-Principal Agent Communication Security",
+  "description": "Bilingual (English/Korean) research wiki and monograph on the architecture and security of multi-principal agent messaging: information flow control, joint observation, declassification, attribution and evidence records.",
+  "upload_type": "software",
+  "license": "mit",
+  "access_right": "open",
+  "creators": [
+    {
+      "name": "Jang, Jinu"
+    }
+  ],
+  "keywords": [
+    "agent communication",
+    "information flow control",
+    "research wiki",
+    "multi-agent messaging",
+    "security architecture"
+  ],
+  "version": "0.1.0"
+}
