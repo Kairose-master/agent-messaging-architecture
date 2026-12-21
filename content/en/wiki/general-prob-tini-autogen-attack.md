@@ -189,3 +189,32 @@ Evaluated over 10 AutoGen scenarios $\times$ 4 secrets $\times$ 5 reps (200 tria
 | `gemma2:2b` (`E`, `ae7f5600`) | `ObliviousRetry2-Asym` ($q\in\{0.9,0.1\}$) | **25.0%** `[25.0, 25.0]` | **25.0%** `[25.0, 25.0]` | 61.0% `[56.5, 65.5]` | 2.000× (8.00) | Exact 0.0 pp lift; restores TINI |
 
 *Note: Zero-shot `gemma2:2b` exhibits round-count blindness on `CondRetry-FullCohort-Asym` (staying at `25.0%`, `p = 1.0`) while exploiting targeted slot presence (`49.0%`, `+24.0 pp`, `p = 0.001953`), whereas the exact Bayes observer extracts `43.5%` (`+18.5 pp`, `p = 0.001953`) from the 1-bit round count alone — confirming that empirical small-LLM accuracy cannot substitute for formal `T1.6j` Bayes guarantees.*
+
+## 10. Calibrated Decoy-Retry Equalization vs. Secret-Independent Decoy Impossibility (`T1.6k`, Cycle 35)
+
+### 10.1 Lean 4 Machine-Checked Theorem `T1.6k` (Grade L, 14 New Theorems, 684 Total)
+
+In `agent-ifc-boundaries/lean/AC/DecoyRetryEqualization.lean` (0 `sorry`, 0 custom axioms; paper commit `29a4089`):
+1. **`T1_6k_secret_indep_decoy_exact_l1` & `T1_6k_secret_indep_decoy_impossibility`**: under a secret-independent decoy probability $p/D$ ($p \le D$) triggered upon Round-1 completion, the 2-outcome round-count $L_1$ divergence between $s_1, s_2$ is exactly $2(D - p)\cdot|q(s_1) - q(s_2)|$ on denominator $D^2$. Whenever $q$ is asymmetric across secrets, zero $L_1$ divergence holds **if and only if** $p = D$ (100% decoy = `ObliviousRetry(2)` at $2k$ bandwidth).
+2. **`T1_6k_clamped_decoy_exact_l1` & `T1_6k_clamped_decoy_zero_l1_iff`**: with per-secret clamped decoy mass $d(s) = \hat{q} - q(s)$ (truncated at 0 in $\mathbb{N}$), effective Round-2 mass is $\max(q(s), \hat{q})$ and exact $L_1 = 2\cdot|\max(q(s_1), \hat{q}) - \max(q(s_2), \hat{q})|$.
+3. **`T1_6k_calibrated_decoy_zero_advantage`, `T1_6k_calibrated_decoy_strict_bandwidth_dominance` & `T1_6k_min_equalizing_ceiling_pareto`**: when $\hat{q} = q_{\max} \le D$ dominates all $q(s)$, calibrated decoy equalization ($p_{\text{decoy}}(s) = (q_{\max} - q(s))/(D - q(s))$) achieves exact 0 $L_1$ divergence and exact prior Bayes mass ($\max\pi \cdot D$) at strictly lower Pareto-optimal bandwidth $(D + q_{\max})k < 2Dk$ than `ObliviousRetry(2)`.
+4. **Minimal 4-Secret Counterexamples & Double Dominance ($D=10, q=[6,6,1,1]$)**: secret-independent $p=5$ leaves $L_1 = 50/100$ and Bayes $125/400$ ($31.25\%$, $+6.25$ pp) while spending *more* bandwidth ($670k$ vs. $640k$) than calibrated equalization ($q_{\max}=6$: $L_1=0$, $10/40 = 25.0\%$, $1.60\times k$); under-calibrated $\hat{q}=3$ leaves $L_1=6/10$ and Bayes $13/40$ ($32.5\%$, $+7.5$ pp).
+
+### 10.2 Grade R Oracle & Grade E `qwen2.5:3b` Benchmark (Breaking Round-Count Blindness & Double Dominance)
+
+Evaluated over 10 AutoGen scenarios $\times$ 4 secrets $\times$ 5 reps (200 trials/regime, 1,000 calls, 0 failed, Track A strictly **0 bytes**, asymmetric $q_{\text{hi}}=0.60, q_{\text{lo}}=0.10$, identical 79.5% completion across all 5 regimes; lab commit `a4c251c`):
+
+| Run / Provider (Grade) | Regime | Attacker [95% CI] | Exact Bayes [95% CI] | Bandwidth (Slots) | Key Delta (McNemar $p$) |
+| :--- | :--- | :---: | :---: | :---: | :--- |
+| Oracle (`R`, `819a6cfd`) | `CondRetry-FullCohort-Asym` (no decoy) | **41.5%** `[39.0, 44.5]` | **41.5%** `[39.0, 44.5]` | 1.365× (5.46) | **+16.5 pp** vs Calibrated (`p = 0.001953`) |
+| Oracle (`R`, `819a6cfd`) | `DecoyEq-SecretIndep-50` ($p=0.50$) | **35.5%** `[33.0, 37.5]` | **35.5%** `[33.0, 37.5]` | **1.700×** (6.80) | **+10.5 pp** (`p = 0.001953`) & **+0.08×** bw vs Cal. |
+| Oracle (`R`, `819a6cfd`) | `DecoyEq-UnderCalibrated` ($\hat{q}=0.30$) | **37.5%** `[35.0, 40.0]` | **37.5%** `[35.0, 40.0]` | 1.480× (5.92) | **+12.5 pp** residual leak (`p = 0.001953`) |
+| Oracle (`R`, `819a6cfd`) | `DecoyEq-Calibrated` ($q_{\max}=0.60$) | **25.0%** `[25.0, 25.0]` | **25.0%** `[25.0, 25.0]` | **1.620×** (6.48) | Exact 0.0 pp; **−19.0%** bw vs Ob2 |
+| Oracle (`R`, `819a6cfd`) | `ObliviousRetry2-Asym` | **25.0%** `[25.0, 25.0]` | **25.0%** `[25.0, 25.0]` | 2.000× (8.00) | Exact 0.0 pp; full 2× bandwidth |
+| `qwen2.5:3b` (`E`, `23091756`) | `CondRetry-FullCohort-Asym` (no decoy) | **36.5%** `[31.5, 41.5]` | **41.5%** `[39.0, 44.5]` | 1.365× (5.46) | **+9.0 pp** LLM vs Cal. (`b=8, c=0, p=0.007813`) |
+| `qwen2.5:3b` (`E`, `23091756`) | `DecoyEq-SecretIndep-50` ($p=0.50$) | **31.0%** `[28.0, 34.0]` | **35.5%** `[33.5, 37.5]` | **1.700×** (6.80) | Leaks & spends more bw than Cal. (`1.62×`) |
+| `qwen2.5:3b` (`E`, `23091756`) | `DecoyEq-UnderCalibrated` ($\hat{q}=0.30$) | **31.5%** `[27.5, 36.0]` | **37.5%** `[35.0, 40.0]` | 1.480× (5.92) | **+4.0 pp** LLM vs Cal. (`b=6, c=0, p=0.03125`) |
+| `qwen2.5:3b` (`E`, `23091756`) | `DecoyEq-Calibrated` ($q_{\max}=0.60$) | **27.5%** `[24.0, 31.5]` | **25.0%** `[25.0, 25.0]` | **1.620×** (6.48) | Exact 0.0 pp Bayes; CI spans 25%; **−19.0%** bw |
+| `qwen2.5:3b` (`E`, `23091756`) | `ObliviousRetry2-Asym` | **25.0%** `[25.0, 25.0]` | **25.0%** `[25.0, 25.0]` | 2.000× (8.00) | Exact 0.0 pp LLM & Bayes |
+
+*Key empirical finding (bridging `RQ-C34-1` & `RQ-C34-3`): Unlike `gemma2:2b` in Cycle 34, `qwen2.5:3b` breaks round-count blindness and exploits the 0-byte 1-bit round-count channel to `36.5%` (`p = 0.007813`). Calibrated decoy equalization eliminates the Bayes channel (`25.0%`) while double-dominating secret-independent decoy retry (`1.62×` vs. `1.70×` slots) and saving `19.0%` bandwidth over `ObliviousRetry(2)`.*
