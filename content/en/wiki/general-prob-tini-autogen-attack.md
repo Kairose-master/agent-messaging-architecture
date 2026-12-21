@@ -138,3 +138,27 @@ Evaluated over 10 AutoGen scenarios $\times$ 4 secrets $\times$ 5 reps (200 tria
 | `qwen2.5:3b` (`E`, `a0190936`) | `B3-Batch-Evict-Full` ($p_{\text{to}}=1.0$) | 25.0% `[25.0, 25.0]`* | **97.5%** `[92.5, 100.0]` | 2.5% / 2.5% | 3.0× | **+72.5 pp** (`p = 0.001953`) |
 
 *Note: Zero-shot `qwen2.5:3b` attacker exhibits absence/set-complement blindness (collapsing to prior `25.0%` when inferring a missing speaker from a 3-slot mask), whereas the exact Bayes metadata observer reaches `84.0%`–`97.5%`, confirming defenses must target the formal Bayes bound (`T1.6h`).*
+
+## 8. Oblivious Fixed-Round Retry vs. Conditional Retry (`T1.6i`, Cycle 33)
+
+### 8.1 Lean 4 Machine-Checked Theorem `T1.6i` (Grade L, 16 New Theorems, 658 Total)
+
+In `agent-ifc-boundaries/lean/AC/ObliviousRetry.lean` (0 `sorry`, 0 custom axioms; paper commit `cc21bc8`):
+1. **`T1_6i_oblivious_retry_zero_l1` & `T1_6i_oblivious_retry_zero_advantage`**: running a secret-independent fixed number $r \ge 1$ of full-cohort fixed-deadline dummy-substitution rounds preserves exact 0 adaptive $L_1$ divergence and exact prior Bayes mass ($\max\pi \cdot D^r$) across all $r$ rounds.
+2. **`T1_6i_cond_retry_round1_is_oblivious` & Conditional-Retry Counterexamples**: even when Round 1 is 100% oblivious ($L_1 = 0$, exact 25% prior), triggering a conditional Round-2 targeted retry re-opens 0-byte leakage: full straggling ($p_{\text{to}}=1$) jumps 2-round Bayes mass $1/4 \to 4/4$ ($100\%$), and partial straggling ($p_{\text{to}}=1/2$) jumps $4/16 \to 10/16$ ($62.5\%$, $+37.5$ pp).
+3. **`T1_6i_oblivious_retry_four_way_scaling_law`**: proves exact 4-way Privacy–Latency–Bandwidth–Reliability scaling — 0 adaptive Bayes advantage, $r \cdot T_{\text{bar}}$ deadline, $r \cdot k$ canonical slots, and geometric tail-failure decay $p_{\text{to}}^r / D^r$ strictly improving completion mass over 1-round `T1.6h` for every $r \ge 2$ when $0 < p_{\text{to}} < D$.
+
+### 8.2 Grade R Oracle & Grade E `gemma2:2b` Benchmark (`B3-Batch-ObliviousRetry` vs. `CondRetry-Targeted`)
+
+Evaluated over 10 AutoGen scenarios $\times$ 4 secrets $\times$ 5 reps (200 trials/regime, 1,000 calls, 0 failed, Track A strictly **0 bytes**, $p_{\text{to}} = 0.50$; lab commit `6d6597c`):
+
+| Run / Provider (Grade) | Regime | Attacker [95% CI] | Exact Bayes [95% CI] | Task Completion [95% CI] | Mean Slots | Key Delta (McNemar $p$) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
+| Oracle (`R`, `e1d603ab`) | `B3-Batch-DeadlineDummy-r1` | **25.0%** | **25.0%** | 50.0% | 4.0 | Baseline (`T1.6h`) |
+| Oracle (`R`, `e1d603ab`) | `B3-Batch-CondRetry-Targeted` | **62.5%** `[59.5, 65.5]` | **67.5%** `[63.5, 71.5]` | 75.0% | 4.5 | **+42.5 pp** Bayes (`p = 0.001953`) |
+| Oracle (`R`, `e1d603ab`) | `B3-Batch-ObliviousRetry-r2` | **25.0%** | **25.0%** | **75.0%** | 8.0 | **+25.0 pp** comp (`p = 0.001953`) |
+| Oracle (`R`, `e1d603ab`) | `B3-Batch-ObliviousRetry-r3` | **25.0%** | **25.0%** | **88.5%** | 12.0 | **+38.5 pp** comp (`p = 0.001953`) |
+| `gemma2:2b` (`E`, `6a699113`) | `B3-Batch-DeadlineDummy-r1` | **25.0%** | **25.0%** | 44.0% `[36.5, 52.0]` | 4.0 | Baseline (`T1.6h`) |
+| `gemma2:2b` (`E`, `6a699113`) | `B3-Batch-CondRetry-Targeted` | **38.5%** `[34.0, 42.5]` | **61.5%** `[54.5, 68.0]` | 63.5% | 4.5 | **+13.5 pp** LLM (`0.0039`) / **+36.5 pp** Bayes (`0.00195`) |
+| `gemma2:2b` (`E`, `6a699113`) | `B3-Batch-ObliviousRetry-r2` | **25.0%** | **25.0%** | **63.5%** `[56.0, 70.5]` | 8.0 | **+19.5 pp** comp (`p = 0.001953`) |
+| `gemma2:2b` (`E`, `6a699113`) | `B3-Batch-ObliviousRetry-r3` | **25.5%** | **25.0%** | **76.5%** `[67.0, 85.5]` | 12.0 | **+32.5 pp** comp (`p = 0.001953`) |
