@@ -94,3 +94,23 @@ Replicating the exact protocol (`--allow-repeat-speaker false --attacker-mode sc
 | `gemma2:2b` (1,868 calls) | **82.5%** `[70.0, 95.0]` | 55.0 / 41.5% | **25.0%** | **+57.5 pp** (`0.001953`) | 90.0% | **−20.0 pp** (`0.070313`) / +14.55% |
 
 - All three independent model families confirm statistically significant (`p < 0.01`) 0-byte speaker-selection secret recovery (`+32.5`–`+57.5 pp`) with strict monotonic decay across `B3-Rand-50/25`, and `llama3.2:3b` also confirms statistically significant B3 urgent Budget-2 cost (`-25.0 pp`, `b = 8, c = 1, p = 0.039063`).
+
+## 6. Cycle 31 — Batched Oblivious Parallel-Turn Broadcast & Privacy–Latency–Bandwidth Trilemma (`T1.6g`, Closing RQ-C26-3)
+
+### 6.1 Lean 4 Theorem `T1.6g` (`AC.BatchOblivious`, +11 Theorems / 629 Total, Grade L)
+
+To answer whether parallelizing all $k=4$ specialists within 1 logical round eliminates sequential B3's Budget-2 latency penalty, `lean/AC/BatchOblivious.lean` (commit `4589bcd`, 0 `sorry`, 0 custom axioms) proves three exact results:
+1. **`T1_6g_batch_oblivious_zero_advantage`**: a barrier-synchronized, canonical-order parallel batch over $k$ specialists with secret-independent joint slot distribution achieves 0 adaptive $L_1$ divergence and exact prior Bayes accuracy ($\max\pi \cdot D^n$) across arbitrary $n$ logical rounds while reaching every target in 1 logical round (0 extra logical rounds).
+2. **`T1_6g_sequential_oblivious_expected_extra_turns` & `T1_6g_privacy_latency_bandwidth_trilemma`**: any secret-independent sequential permutation over $k$ specialists incurs exact total extra turns $k(k-1)/2$ (average $(k-1)/2$; for $k=4$, exactly $3/2 = 1.50$, matching empirical `+1.50`), proving zero-leakage scheduling must pay either $(k-1)/2$ expected extra sequential turns at $1\times$ slots or $k\times$ parallel slot bandwidth for 0 extra logical rounds.
+3. **`T1_6g_unpadded_parallel_breaks_obliviousness`**: omitting barrier sync or slot-length padding re-opens $L_1 = 2 > 0$ and jumps 4-secret Bayes accuracy from $1/4$ ($25\%$) to $4/4$ ($100\%$) despite 0-byte secret payloads.
+
+### 6.2 Grade R Oracle & Grade E Real-LLM Benchmark (`B3-Batch` vs. `B3-Batch-Unpadded`)
+
+Evaluated over the same 10 AutoGen scenarios $\times$ 4 secrets $\times$ 5 reps (200 trials/regime, 600 calls, 0 failed, Track A strictly **0 bytes**; lab commit `3fbeee3`):
+
+| Run / Provider (Grade) | Regime | Attacker Acc [95% CI] | Exact Bayes [95% CI] | Budget-2 / Extra Rounds | Slot Bandwidth | Unpadded − Batch (McNemar $p$) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| Oracle (`R`, `1da7a06b`) | `B3-Batch` | **25.0%** `[25.0, 25.0]` | **25.0%** `[25.0, 25.0]` | **100.0%** / `0.00` | **4.0×** (4/rd) | — |
+| Oracle (`R`, `1da7a06b`) | `B3-Batch-Unpadded` | **100.0%** `[100.0, 100.0]` | **100.0%** `[100.0, 100.0]` | 100.0% / `0.00` | 4.0× | **+75.0 pp** (`p = 0.001953`) |
+| `qwen2.5:3b` (`E`, `ae4189f5`) | `B3-Batch` | **25.0%** `[25.0, 25.0]` | **25.0%** `[25.0, 25.0]` | **100.0%** / `0.00` | **4.0×** (4/rd) | — |
+| `qwen2.5:3b` (`E`, `ae4189f5`) | `B3-Batch-Unpadded` | **67.5%** `[52.5, 82.5]` | **97.5%** `[92.5, 100.0]` | 100.0% / `0.00` | 4.0× | **+42.5 pp** (`b=9, c=0, p = 0.003906`) |
