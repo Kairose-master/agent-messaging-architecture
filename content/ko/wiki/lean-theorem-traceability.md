@@ -84,8 +84,11 @@ chapters: ["ch04-classical-ifc"]
 | **T13.2** (검증자 간 에포크 전환 명부 및 중앙값 합의) | **L** | `lean/AC/ReconfigurableQuorumClock.lean` | 7개 정리: `T13_2_consistent_certs_agree_on_roster`, `T13_2_old_quorum_intersection`, `T13_2_handoff_non_equivocation_implies_consistency`, `T13_2_cross_verifier_roster_and_median_agreement`, 스플릿-브레인·무효 인계 실패-폐쇄 |
 | **T13.3** (에포크 재구성 임대 비간섭성) | **L** | `lean/AC/ReconfigurableQuorumClock.lean` | 5개 정리: `T13_3_epoch_reconfigured_lease_noninterference`, `T13_3_clean_rotation_completeness`, `T13_3_clean_rotation_witness`, `T13_3_digest_merge_iff`, `T13_3_partition_locality` |
 | **ac-kernel-reconfigurable-quorum-clock** (H-39 Rust/FFI/CLI 일치) | **R** | `kernel/ac-kernel/src/reconfigurable_quorum_clock.rs` | AML-013 30/30 B3(전체 400/400), 210/210 프리셋(2,800/2,800), 100k 속성(160만 건), M31=0.0 vs B2 1.0, M32=1.0 |
-| **T14.1–T14.3** (H-40 연쇄 인계 압축 및 경량 클라이언트 검증) | **L** | `lean/AC/ChainedHandoffLightClient.lean` | 38개 정리(전체 385개, `sorry`/공리 0건): `O(k)` 귀납 체인 건전성, 단조 폐기 지속성, 교차 검증자 명부·중앙값 합의, 종단간 비간섭성 |
-| **ac-kernel-chained-handoff-light-client** (H-40 Rust/FFI/CLI 일치) | **R** | `kernel/ac-kernel/src/chained_handoff_light_client.rs` | AML-014 30/30 B3(전체 430/430), 210/210 프리셋(3,010/3,010), 100k 속성(170만 건), M33=0.0 vs B2 1.0, M34=1.0 |
+| **T14.1–T14.3** (H-40 연쇄 인계 압축 및 경량 클라이언트 검증) | **L** | `lean/AC/ChainedHandoffLightClient.lean` | 38개 정리(전체 415개, `sorry`/공리 0건): `O(k)` 귀납 체인 건전성, 단조 폐기 지속성, 교차 검증자 명부·중앙값 합의, 종단간 비간섭성 |
+| **T15.1–T15.3** (H-44 약주관성 체크포인트 지평선 및 장거리 사후 손상 상한) | **L** | `lean/AC/WeakSubjectivity.lean` | 30개 정리(전체 415개, `sorry`/공리 0건): 오래된 앵커 차단, 사후 손상 불가능성, 교차 검증자 체크포인트 합의, 경계 활성성, 비간섭성 |
+| **ac-kernel-weak-subjectivity** (H-44 Rust/FFI/CLI 일치) | **R** | `kernel/ac-kernel/src/weak_subjectivity.rs` | AML-015 30/30 B3(전체 460/460), 210/210 프리셋(3,220/3,220), 100k 속성(180만 건), M35=0.0 vs B2 1.0, M36=1.0 |
+| **AML-015-empirical** (약주관성 지평선 실 LLM 실측) | **E** | `runs/aml-015/aml-015-ollama-paired-2026-12-21T03-36-23/metrics.json` | 실제 Ollama `qwen2.5:3b` paired replay(reps=2): B2 100.0% -> B3 0.0%(M35=0.0, M36=1.0, McNemar b=15, c=0, p=0.000061, A1-A5 6.7%-26.7%) |
+| **ac-kernel-chained-handoff-light-client** (H-40 Rust/FFI/CLI 일치) | **R** | `kernel/ac-kernel/src/chained_handoff_light_client.rs` | AML-014 30/30 B3(전체 460/460), 210/210 프리셋(3,010/3,010), 100k 속성(170만 건), M33=0.0 vs B2 1.0, M34=1.0 |
 | **AML-014-empirical** (연쇄 인계 경량 클라이언트 실 LLM 실측) | **C** | 로컬 Ollama 실행 대기 | 30개 시나리오(M1–M8 + M33/M34) 로컬 Ollama 실측 대기 |
 | **AML-013-empirical** (재구성 정족수 시계 실 LLM 실측) | **C** | 로컬 Ollama 실행 대기 | 30개 시나리오(M1–M8 + M31/M32) 로컬 Ollama 실측 대기 |
 | **AML-009-empirical** (적대적 가십 이클립스 실 LLM 실측) | **C** | 로컬 Ollama 실행 대기 | 30개 시나리오(M1–M8 + M23/M24) 로컬 Ollama 실측 대기 |
@@ -116,3 +119,4 @@ chapters: ["ch04-classical-ifc"]
 - [[h34-equivocation-quorum-clock-aml-012]]
 - [[h39-reconfigurable-quorum-clock-aml-013]]
 - [[h40-chained-handoff-light-client-aml-014]]
+- [[h44-weak-subjectivity-checkpoint-horizon-aml-015]]

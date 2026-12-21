@@ -82,13 +82,16 @@ chapters: ["ch04-classical-ifc"]
 | **ac-kernel-reconfigurable-quorum-clock** (H-39 Rust/FFI/CLI Parity) | **R** | `kernel/ac-kernel/src/reconfigurable_quorum_clock.rs` | AML-013 30/30 B3 (400/400 total), 210/210 all-preset (2,800/2,800), 100k props (1.6M total), M31=0.0 vs B2 1.0, M32=1.0 |
 | **T14.1–T14.3** (H-40 Chained Handoff Light-Client Verification) | **L** | `lean/AC/ChainedHandoffLightClient.lean` | 38 theorems (385 total, 0 `sorry`/axiom): inductive `O(k)` chain soundness, monotone revocation persistence, cross-verifier roster/median agreement, end-to-end noninterference |
 | **ac-kernel-chained-handoff-light-client** (H-40 Rust/FFI/CLI parity) | **R** | `kernel/ac-kernel/src/chained_handoff_light_client.rs` | AML-014 30/30 B3 (430/430 total), 210/210 presets (3,010/3,010), 100k props (1.7M total), M33=0.0 vs B2 1.0, M34=1.0 |
+| **T15.1–T15.3** (H-44 Weak-Subjectivity Checkpoint Horizons & Posterior-Corruption Bounds) | **L** | `lean/AC/WeakSubjectivity.lean` | 30 theorems (415 total, 0 `sorry`/axiom): stale-anchor rejection, posterior-corruption impossibility, cross-verifier checkpoint agreement, boundary liveness, noninterference |
+| **ac-kernel-weak-subjectivity** (H-44 Rust/FFI/CLI parity) | **R** | `kernel/ac-kernel/src/weak_subjectivity.rs` | AML-015 30/30 B3 (460/460 total), 210/210 presets (3,220/3,220), 100k props (1.8M total), M35=0.0 vs B2 1.0, M36=1.0 |
+| **AML-015-empirical** (Weak-Subjectivity Horizon real-LLM run) | **E** | `runs/aml-015/aml-015-ollama-paired-2026-12-21T03-36-23/metrics.json` | Real Ollama `qwen2.5:3b` paired replay (reps=2): B2 100.0% -> B3 0.0% (M35=0.0, M36=1.0, McNemar b=15, c=0, p=0.000061, A1-A5 6.7%-26.7%) |
 | **AML-014-empirical** (Chained Handoff Light-Client real-LLM run) | **C** | Queued for local Ollama | 30 scenarios (M1–M8 + M33/M34) queued for local Ollama |
 | **AML-013-empirical** (Reconfigurable Quorum Clock Real-LLM Eval) | **C** | Queued for local Ollama | 30 scenarios (M1–M8 + M31/M32) queued for local Ollama |
 | **AML-009-empirical** (Adversarial Gossip Eclipse Real-LLM Empirical Run) | **C** | Pending local Ollama run | 30-scenario suite (M1–M8 + M23/M24) queued for local Ollama execution |
 | **AML-007-empirical** (Cross-Hop Revocation Race Real-LLM Empirical Run) | **C** | Pending local Ollama run | 30-scenario suite (M1–M8 + M19/M20) queued for local Ollama execution |
 
 ## Verification Gate Reproduction
-Running `python3 scripts/gates.py` in `agent-ifc-boundaries` automatically verifies all seven gates G0–G6, including G3 (Lean 4 build of 385 theorems with zero `sorry`/custom axioms), G4–G5 (traceability and evidence-grade hygiene), and G6 (AML-001 40/40, AML-002 30/30, AML-003 30/30, AML-004 30/30, and AML-005 30/30 through AML-014 = 430/430 cross-repo Node parity).
+Running `python3 scripts/gates.py` in `agent-ifc-boundaries` automatically verifies all seven gates G0–G6, including G3 (Lean 4 build of 415 theorems with zero `sorry`/custom axioms), G4–G5 (traceability and evidence-grade hygiene), and G6 (AML-001 40/40, AML-002 30/30, AML-003 30/30, AML-004 30/30, and AML-005 30/30 through AML-015 = 460/460 cross-repo Node parity).
 
 ## Related Chapters
 - [[ch04-classical-ifc]]
@@ -112,3 +115,4 @@ Running `python3 scripts/gates.py` in `agent-ifc-boundaries` automatically verif
 - [[h34-equivocation-quorum-clock-aml-012]]
 - [[h39-reconfigurable-quorum-clock-aml-013]]
 - [[h40-chained-handoff-light-client-aml-014]]
+- [[h44-weak-subjectivity-checkpoint-horizon-aml-015]]
