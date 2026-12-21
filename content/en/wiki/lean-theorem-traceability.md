@@ -120,3 +120,4 @@ Running `python3 scripts/gates.py` in `agent-ifc-boundaries` automatically verif
 - [[h49-checkpoint-advance-compaction-aml-017]]
 - [[h52-multi-shard-compaction-aml-018]]
 - [[h55-transitive-shard-bridge-aml-019]]
+- [[paper1-who-speaks-matters-roadmap|Paper 1 Strategic Pivot: Who Speaks Matters Five-Step Roadmap (2026-12-21)]]

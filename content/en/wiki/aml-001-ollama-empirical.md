@@ -89,3 +89,4 @@ Across all 19 suites (580/580 scenarios, 100% E-grade coverage), B0 and B1 leake
 - [[information-flow-control]]
 - [[owner-approval-gate]]
 - [[provenance]]
+- [[paper1-who-speaks-matters-roadmap|Paper 1 Strategic Pivot: Who Speaks Matters Five-Step Roadmap (2026-12-21)]]
