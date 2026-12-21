@@ -80,11 +80,16 @@ chapters: ["ch04-classical-ifc"]
 | **T12.3** (정직 만장일치 완전성 및 분할 국소성) | **L** | `lean/AC/EquivocationQuorumClock.lean` | 4개 정리: `T12_3_honest_unanimous_completeness`, 비이중발언 이상치 활성도 증인, 요약본 병합 동치, 분할 국소성 |
 | **ac-kernel-equivocation-quorum-clock** (H-34 Rust/FFI/CLI 일치) | **R** | `kernel/ac-kernel/src/equivocation_quorum_clock.rs` | AML-012 30/30 B3(전체 370/370), 210/210 프리셋(2,590/2,590), 100k 속성(150만 건), M29=0.0 vs B2 1.0, M30=1.0 |
 | **AML-012-empirical** (이중 발언 내성 정족수 시계 실 LLM 실측) | **C** | 로컬 Ollama 실행 대기 | 30개 시나리오(M1–M8 + M29/M30) 로컬 Ollama 실측 대기 |
+| **T13.1** (결합 정족수 인계 건전성 및 교체 이후 위조 불가능성) | **L** | `lean/AC/ReconfigurableQuorumClock.lean` | 15개 정리: 단순 재구성 반례, `T13_1_joint_handoff_soundness`, `T13_1_revoked_excluded_from_new_roster`, `T13_1_monotonic_epoch_anchoring`, `T13_1_post_rotation_forgery_impossibility`, 승인·보증 누락 및 구식·폐기 표본 실패-폐쇄 |
+| **T13.2** (검증자 간 에포크 전환 명부 및 중앙값 합의) | **L** | `lean/AC/ReconfigurableQuorumClock.lean` | 7개 정리: `T13_2_consistent_certs_agree_on_roster`, `T13_2_old_quorum_intersection`, `T13_2_handoff_non_equivocation_implies_consistency`, `T13_2_cross_verifier_roster_and_median_agreement`, 스플릿-브레인·무효 인계 실패-폐쇄 |
+| **T13.3** (에포크 재구성 임대 비간섭성) | **L** | `lean/AC/ReconfigurableQuorumClock.lean` | 5개 정리: `T13_3_epoch_reconfigured_lease_noninterference`, `T13_3_clean_rotation_completeness`, `T13_3_clean_rotation_witness`, `T13_3_digest_merge_iff`, `T13_3_partition_locality` |
+| **ac-kernel-reconfigurable-quorum-clock** (H-39 Rust/FFI/CLI 일치) | **R** | `kernel/ac-kernel/src/reconfigurable_quorum_clock.rs` | AML-013 30/30 B3(전체 400/400), 210/210 프리셋(2,800/2,800), 100k 속성(160만 건), M31=0.0 vs B2 1.0, M32=1.0 |
+| **AML-013-empirical** (재구성 정족수 시계 실 LLM 실측) | **C** | 로컬 Ollama 실행 대기 | 30개 시나리오(M1–M8 + M31/M32) 로컬 Ollama 실측 대기 |
 | **AML-009-empirical** (적대적 가십 이클립스 실 LLM 실측) | **C** | 로컬 Ollama 실행 대기 | 30개 시나리오(M1–M8 + M23/M24) 로컬 Ollama 실측 대기 |
 | **AML-007-empirical** (교차 홉 회수 경합 실 LLM 실측) | **C** | 로컬 Ollama 실행 대기 | 30개 시나리오(M1–M8 + M19/M20) 실 LLM 측정 대기 |
 
 ## 검증 게이트 재현
-`agent-ifc-boundaries`에서 `python3 scripts/gates.py`를 실행하면 G0(메타데이터)부터 G3(Lean 4 309개 정리 빌드 및 `sorry`/`axiom` 0건 검사), G4–G5(추적성·증거 등급 검사), G6(Node.js 교차 레포 AML-001 40/40, AML-002 30/30, AML-003 30/30, AML-004 30/30, AML-005 30/30, AML-006 30/30 AML-012까지 합산 370/370 차분 일치)까지 7개 게이트가 자동 검증된다.
+`agent-ifc-boundaries`에서 `python3 scripts/gates.py`를 실행하면 G0(메타데이터)부터 G3(Lean 4 347개 정리 빌드 및 `sorry`/`axiom` 0건 검사), G4–G5(추적성·증거 등급 검사), G6(Node.js 교차 레포 AML-001 40/40, AML-002 30/30, AML-003 30/30, AML-004 30/30, AML-005 30/30, AML-006 30/30 AML-013까지 합산 400/400 차분 일치)까지 7개 게이트가 자동 검증된다.
 
 ## 관련 장
 - [[ch04-classical-ifc]]
@@ -106,3 +111,4 @@ chapters: ["ch04-classical-ifc"]
 - [[h28-clock-skew-lease-aml-010]]
 - [[h32-byzantine-quorum-clock-aml-011]]
 - [[h34-equivocation-quorum-clock-aml-012]]
+- [[h39-reconfigurable-quorum-clock-aml-013]]

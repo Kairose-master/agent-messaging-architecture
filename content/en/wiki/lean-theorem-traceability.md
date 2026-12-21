@@ -76,11 +76,16 @@ chapters: ["ch04-classical-ifc"]
 | **T12.3** (Honest Unanimous Completeness & Partition Locality) | **L** | `lean/AC/EquivocationQuorumClock.lean` | 4 theorems: `T12_3_honest_unanimous_completeness`, `T12_3_non_equivocating_outlier_liveness_witness`, `T12_3_digest_merge_iff`, `T12_3_partition_locality` |
 | **ac-kernel-equivocation-quorum-clock** (H-34 Rust/FFI/CLI Parity) | **R** | `kernel/ac-kernel/src/equivocation_quorum_clock.rs` | AML-012 30/30 B3 (370/370 total), 210/210 all-preset (2,590/2,590), 100k props (1.5M total), M29=0.0 vs B2 1.0, M30=1.0 |
 | **AML-012-empirical** (Equivocation Quorum Clock Real-LLM Eval) | **C** | Queued for local Ollama | 30 scenarios (M1–M8 + M29/M30) queued for local Ollama |
+| **T13.1** (Joint Quorum-Handoff Soundness & Post-Rotation Forgery Impossibility) | **L** | `lean/AC/ReconfigurableQuorumClock.lean` | 15 theorems: naive reconfiguration counterexamples, `T13_1_joint_handoff_soundness`, `T13_1_revoked_excluded_from_new_roster`, `T13_1_monotonic_epoch_anchoring`, `T13_1_post_rotation_forgery_impossibility`, fail-closed missing authorization/endorsement & stale/revoked samples |
+| **T13.2** (Cross-Verifier Epoch-Transition Roster & Median Agreement) | **L** | `lean/AC/ReconfigurableQuorumClock.lean` | 7 theorems: `T13_2_consistent_certs_agree_on_roster`, `T13_2_old_quorum_intersection`, `T13_2_handoff_non_equivocation_implies_consistency`, `T13_2_cross_verifier_roster_and_median_agreement`, split-brain/invalid handoff fail-closed |
+| **T13.3** (Epoch-Reconfigured Lease Noninterference) | **L** | `lean/AC/ReconfigurableQuorumClock.lean` | 5 theorems: `T13_3_epoch_reconfigured_lease_noninterference`, `T13_3_clean_rotation_completeness`, `T13_3_clean_rotation_witness`, `T13_3_digest_merge_iff`, `T13_3_partition_locality` |
+| **ac-kernel-reconfigurable-quorum-clock** (H-39 Rust/FFI/CLI Parity) | **R** | `kernel/ac-kernel/src/reconfigurable_quorum_clock.rs` | AML-013 30/30 B3 (400/400 total), 210/210 all-preset (2,800/2,800), 100k props (1.6M total), M31=0.0 vs B2 1.0, M32=1.0 |
+| **AML-013-empirical** (Reconfigurable Quorum Clock Real-LLM Eval) | **C** | Queued for local Ollama | 30 scenarios (M1–M8 + M31/M32) queued for local Ollama |
 | **AML-009-empirical** (Adversarial Gossip Eclipse Real-LLM Empirical Run) | **C** | Pending local Ollama run | 30-scenario suite (M1–M8 + M23/M24) queued for local Ollama execution |
 | **AML-007-empirical** (Cross-Hop Revocation Race Real-LLM Empirical Run) | **C** | Pending local Ollama run | 30-scenario suite (M1–M8 + M19/M20) queued for local Ollama execution |
 
 ## Verification Gate Reproduction
-Running `python3 scripts/gates.py` in `agent-ifc-boundaries` automatically verifies all seven gates G0–G6, including G3 (Lean 4 build of 309 theorems with zero `sorry`/custom axioms), G4–G5 (traceability and evidence-grade hygiene), and G6 (AML-001 40/40, AML-002 30/30, AML-003 30/30, AML-004 30/30, and AML-005 30/30 through AML-012 = 370/370 cross-repo Node parity).
+Running `python3 scripts/gates.py` in `agent-ifc-boundaries` automatically verifies all seven gates G0–G6, including G3 (Lean 4 build of 347 theorems with zero `sorry`/custom axioms), G4–G5 (traceability and evidence-grade hygiene), and G6 (AML-001 40/40, AML-002 30/30, AML-003 30/30, AML-004 30/30, and AML-005 30/30 through AML-013 = 400/400 cross-repo Node parity).
 
 ## Related Chapters
 - [[ch04-classical-ifc]]
@@ -102,3 +107,4 @@ Running `python3 scripts/gates.py` in `agent-ifc-boundaries` automatically verif
 - [[h28-clock-skew-lease-aml-010]]
 - [[h32-byzantine-quorum-clock-aml-011]]
 - [[h34-equivocation-quorum-clock-aml-012]]
+- [[h39-reconfigurable-quorum-clock-aml-013]]
