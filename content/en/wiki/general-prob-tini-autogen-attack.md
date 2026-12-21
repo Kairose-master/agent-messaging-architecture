@@ -114,3 +114,27 @@ Evaluated over the same 10 AutoGen scenarios $\times$ 4 secrets $\times$ 5 reps 
 | Oracle (`R`, `1da7a06b`) | `B3-Batch-Unpadded` | **100.0%** `[100.0, 100.0]` | **100.0%** `[100.0, 100.0]` | 100.0% / `0.00` | 4.0× | **+75.0 pp** (`p = 0.001953`) |
 | `qwen2.5:3b` (`E`, `ae4189f5`) | `B3-Batch` | **25.0%** `[25.0, 25.0]` | **25.0%** `[25.0, 25.0]` | **100.0%** / `0.00` | **4.0×** (4/rd) | — |
 | `qwen2.5:3b` (`E`, `ae4189f5`) | `B3-Batch-Unpadded` | **67.5%** `[52.5, 82.5]` | **97.5%** `[92.5, 100.0]` | 100.0% / `0.00` | 4.0× | **+42.5 pp** (`b=9, c=0, p = 0.003906`) |
+
+## 7. Cycle 32: Barrier-Timeout Straggler Eviction & Fixed-Deadline Dummy Defense (`T1.6h`, Closing `RQ-C31-1`)
+
+### 7.1 Lean 4 Formalization (`AC.BarrierStraggler`, Grade L, 13 New Theorems → 642 Total)
+
+In `agent-ifc-boundaries/lean/AC/BarrierStraggler.lean` (0 `sorry`, 0 custom axioms; paper commit `d798b2a`):
+1. **`T1_6h_fixed_deadline_dummy_restores_zero_advantage`**: for any secret-dependent raw straggler latency kernel $L$ with row mass $D$, waiting until fixed deadline $T_{\text{bar}}$ and substituting a constant-shape `NoOp` dummy frame in timed-out canonical slots collapses the pushforward to a secret-independent Dirac kernel with exact 0 adaptive $L_1$ divergence and 0 adaptive Bayes advantage ($\max\pi \cdot D^n$).
+2. **`T1_6h_straggler_eviction_adaptive_bayes_bound` & Counterexamples**: evicting timed-out slots re-opens 0-byte leakage bounded by `T1.6f`; over 4 secrets, full eviction jumps Bayes accuracy $1/4 \to 4/4$ ($100\%$), and partial eviction ($p_{\text{to}} = 1/2$) amplifies from $5/8$ ($62.5\%$) in 1 round to $13/16$ ($81.25\%$) in 2 rounds.
+3. **`T1_6h_privacy_latency_bandwidth_reliability_frontier`**: extends `T1.6g` with exact tail-reliability conservation ($\text{completionMass} + p_{\text{to}} = D$).
+
+### 7.2 Grade R Oracle & Grade E Real-LLM Benchmark (`B3-Batch-DeadlineDummy` vs. `B3-Batch-Evict`)
+
+Evaluated over 10 AutoGen scenarios $\times$ 4 secrets $\times$ 5 reps (200 trials/regime, 1,000 calls, 0 failed, Track A strictly **0 bytes**; lab commit `0dc5d8e`):
+
+| Run / Provider (Grade) | Regime | LLM/Oracle Attacker [95% CI] | Exact Bayes [95% CI] | R1 / Budget-2 Success | Slots/Rd | Bayes vs. Dummy (McNemar $p$) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: |
+| Oracle (`R`, `2974cdf6`) | `B3-Batch-DeadlineDummy` ($p_{\text{to}}=0.5$) | **25.0%** `[25.0, 25.0]` | **25.0%** `[25.0, 25.0]` | 47.5% / 70.5% | 4.0× | — |
+| Oracle (`R`, `2974cdf6`) | `B3-Batch-Evict-Partial` ($p_{\text{to}}=0.5$) | **83.0%** `[75.5, 90.0]` | **85.0%** `[79.0, 91.0]` | 47.5% / 70.5% | 3.47× | **+60.0 pp** (`p = 0.001953`) |
+| Oracle (`R`, `2974cdf6`) | `B3-Batch-Evict-Full` ($p_{\text{to}}=1.0$) | **100.0%** `[100.0, 100.0]` | **100.0%** `[100.0, 100.0]` | 0.0% / 0.0% | 3.0× | **+75.0 pp** (`p = 0.001953`) |
+| `qwen2.5:3b` (`E`, `a0190936`) | `B3-Batch-DeadlineDummy` ($p_{\text{to}}=0.5$) | **25.0%** `[25.0, 25.0]` | **25.0%** `[25.0, 25.0]` | 47.5% / 70.5% | 4.0× | — |
+| `qwen2.5:3b` (`E`, `a0190936`) | `B3-Batch-Evict-Partial` ($p_{\text{to}}=0.5$) | 25.0% `[25.0, 25.0]`* | **84.0%** `[77.5, 90.0]` | 48.5% / 71.0% | 3.47× | **+59.0 pp** (`p = 0.001953`) |
+| `qwen2.5:3b` (`E`, `a0190936`) | `B3-Batch-Evict-Full` ($p_{\text{to}}=1.0$) | 25.0% `[25.0, 25.0]`* | **97.5%** `[92.5, 100.0]` | 2.5% / 2.5% | 3.0× | **+72.5 pp** (`p = 0.001953`) |
+
+*Note: Zero-shot `qwen2.5:3b` attacker exhibits absence/set-complement blindness (collapsing to prior `25.0%` when inferring a missing speaker from a 3-slot mask), whereas the exact Bayes metadata observer reaches `84.0%`–`97.5%`, confirming defenses must target the formal Bayes bound (`T1.6h`).*
