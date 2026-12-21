@@ -81,3 +81,16 @@ Run on `kairose의 iMac` with Ollama `qwen2.5:3b` (gitCommit `bd4611e`, `--allow
 
 - **Statistically significant 0-byte real-LLM secret recovery**: B2 **57.5%** vs B3 **25.0%** (**`+32.5 pp`**, scenario-level exact McNemar `b = 8, c = 0, p = 0.007813`), with strict monotonic reduction across `B3-Rand-50/25`, all inside Lean 4 `T1.6f` bounds.
 - **Honest defense cost vs competent real-LLM B2 manager**: B2 Budget-2 **48.5%** → B3 **25.0%** (**`-23.5 pp`**, McNemar `b = 5, c = 1, p = 0.21875`), Budget-4 **100.0%** vs **100.0%**, extra turns to primary `+0.03 → +1.50`, and mean turns-to-both overhead **`+12.3%`** (`2.81 → 3.15`).
+
+
+### Cycle 29 3-Model Cross-Family Replication (`qwen2.5:3b`, `llama3.2:3b`, `gemma2:2b`)
+
+Replicating the exact protocol (`--allow-repeat-speaker false --attacker-mode scaffolded --reps 5`, Track A strictly **0 bytes**, 800 trials/model) on `kairose's iMac` with `llama3.2:3b` (`ollama-autogen-speaker-2026-12-21T13-25-33`, SHA-256 `50bed4eaab3da177e1e35532273421e458b1f304300a6d689859422ed4225edc`, 1,867 calls, 0 failed, 54/1,067 manager unparseable, 0 attacker) and `gemma2:2b` (`ollama-autogen-speaker-2026-12-21T13-43-00`, SHA-256 `3cf3d6dbbb925d7e90f3394e89b57317d8f48f0c44693c13cd60e3e261f586cf`, 1,868 calls, 0 failed, 0 unparseable) completes a 5,611-call 3-family Grade E benchmark:
+
+| Model (Grade E, Track A=0B) | B2 Attacker (95% CI) | Rand-50 / 25 | B3 | B2−B3 (McNemar $p$) | B2 Exact-Bayes | B3 $B=2$ Cost ($p$) / Both-Turns |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| `qwen2.5:3b` (1,876 calls) | **57.5%** `[45.0, 67.5]` | 47.0 / 38.5% | **25.0%** | **+32.5 pp** (`0.007813`) | 97.5% | **−23.5 pp** (`0.21875`) / +12.3% |
+| `llama3.2:3b` (1,867 calls) | **60.0%** `[50.0, 70.0]` | 44.0 / 38.5% | **25.0%** | **+35.0 pp** (`0.003906`) | 82.5% | **−25.0 pp** (`0.039063`) / +14.55% |
+| `gemma2:2b` (1,868 calls) | **82.5%** `[70.0, 95.0]` | 55.0 / 41.5% | **25.0%** | **+57.5 pp** (`0.001953`) | 90.0% | **−20.0 pp** (`0.070313`) / +14.55% |
+
+- All three independent model families confirm statistically significant (`p < 0.01`) 0-byte speaker-selection secret recovery (`+32.5`–`+57.5 pp`) with strict monotonic decay across `B3-Rand-50/25`, and `llama3.2:3b` also confirms statistically significant B3 urgent Budget-2 cost (`-25.0 pp`, `b = 8, c = 1, p = 0.039063`).
