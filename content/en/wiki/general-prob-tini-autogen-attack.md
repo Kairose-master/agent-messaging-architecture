@@ -162,3 +162,30 @@ Evaluated over 10 AutoGen scenarios $\times$ 4 secrets $\times$ 5 reps (200 tria
 | `gemma2:2b` (`E`, `6a699113`) | `B3-Batch-CondRetry-Targeted` | **38.5%** `[34.0, 42.5]` | **61.5%** `[54.5, 68.0]` | 63.5% | 4.5 | **+13.5 pp** LLM (`0.0039`) / **+36.5 pp** Bayes (`0.00195`) |
 | `gemma2:2b` (`E`, `6a699113`) | `B3-Batch-ObliviousRetry-r2` | **25.0%** | **25.0%** | **63.5%** `[56.0, 70.5]` | 8.0 | **+19.5 pp** comp (`p = 0.001953`) |
 | `gemma2:2b` (`E`, `6a699113`) | `B3-Batch-ObliviousRetry-r3` | **25.5%** | **25.0%** | **76.5%** `[67.0, 85.5]` | 12.0 | **+32.5 pp** comp (`p = 0.001953`) |
+
+## 9. Full-Cohort Conditional Retry Round-Count Timing Channel (`T1.6j`, Cycle 34)
+
+### 9.1 Lean 4 Machine-Checked Theorem `T1.6j` (Grade L, 12 New Theorems, 670 Total)
+
+In `agent-ifc-boundaries/lean/AC/FullCohortRetry.lean` (0 `sorry`, 0 custom axioms; paper commit `2ec3451`):
+1. **`T1_6j_full_cohort_exact_l1` & `T1_6j_full_cohort_zero_l1_iff_invariant`**: under 2-outcome full-cohort conditional retry (`L1` = 1 canonical $k$-slot round, `L2` = 2 canonical $k$-slot rounds, completely hiding slot identity) with cohort timeout mass $q : S \to \mathbb{N}$ ($q(s) \le D$), the exact $L_1$ divergence between $s_1, s_2$ is $2 \cdot |q(s_1) - q(s_2)|$, vanishing across all secret pairs **if and only if** $q$ is secret-invariant.
+2. **`T1_6j_full_cohort_symmetric_zero_advantage` & `T1_6j_full_cohort_symmetric_bandwidth_savings`**: when $q(s) = q_0 < D$ is secret-invariant, full-cohort conditional retry preserves exact 0 Bayes advantage (prior mass $\max\pi \cdot D$) while using strictly less expected slot bandwidth $(D + q_0)k < 2Dk$ than `ObliviousRetry(2)`.
+3. **`T1_6j_full_cohort_one_bit_ceiling` & Minimal Counterexamples**: for arbitrary asymmetric $q$, the 2-outcome round count imposes an exact 1-bit ceiling on Bayes success mass ($\le 2\max\pi \cdot D$, i.e. $\le 50.0\%$ for 4 uniform secrets), yet still leaks at 0-byte payload with full slot hiding: deterministic asymmetric ($D=1, q=[1,1,0,0]$) saturates the ceiling at $2/4$ ($50.0\%$, $+25.0$ pp); probabilistic asymmetric ($D=10, q=[9,9,1,1]$) jumps to $18/40$ ($45.0\%$, $+20.0$ pp).
+4. **`T1_6j_oblivious_retry_restores_zero_advantage_asymmetric`**: fixed 2-round `ObliviousRetry(2)` restores exact 0 adaptive $L_1$ divergence and exact prior Bayes mass ($\max\pi \cdot D^2$) for arbitrary asymmetric $q$.
+
+### 9.2 Grade R Oracle & Grade E `gemma2:2b` Benchmark (Symmetric vs. Asymmetric Full-Cohort Retry)
+
+Evaluated over 10 AutoGen scenarios $\times$ 4 secrets $\times$ 5 reps (200 trials/regime, 800 calls, 0 failed, Track A strictly **0 bytes**; lab commit `4b398ac`):
+
+| Run / Provider (Grade) | Regime | Attacker [95% CI] | Exact Bayes [95% CI] | Task Completion [95% CI] | Bandwidth (Slots) | Key Delta (McNemar $p$) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :--- |
+| Oracle (`R`, `1e7f89a5`) | `CondRetry-FullCohort-Sym` ($q=0.50$) | **25.0%** `[18.5, 31.0]` | **25.0%** `[25.0, 25.0]` | 79.0% `[72.0, 85.5]` | **1.425×** (5.70) | 0.0 pp Bayes; **−0.575×** bw vs Ob2 |
+| Oracle (`R`, `1e7f89a5`) | `CondRetry-FullCohort-Asym` ($q\in\{0.9,0.1\}$) | **43.5%** `[40.5, 46.5]` | **43.5%** `[40.5, 46.5]` | 61.0% `[56.5, 65.5]` | 1.460× (5.84) | **+18.5 pp** vs Sym & Ob2 (`p = 0.001953`) |
+| Oracle (`R`, `1e7f89a5`) | `CondRetry-Targeted-Asym` ($q\in\{0.9,0.1\}$) | **68.0%** `[64.5, 71.5]` | **68.0%** `[64.5, 71.5]` | 61.0% `[56.5, 65.5]` | 1.115× (4.46) | **+24.5 pp** over FullCohort (`p = 0.001953`) |
+| Oracle (`R`, `1e7f89a5`) | `ObliviousRetry2-Asym` ($q\in\{0.9,0.1\}$) | **25.0%** `[25.0, 25.0]` | **25.0%** `[25.0, 25.0]` | 61.0% `[56.5, 65.5]` | 2.000× (8.00) | Exact 0.0 pp lift; restores TINI |
+| `gemma2:2b` (`E`, `ae7f5600`) | `CondRetry-FullCohort-Sym` ($q=0.50$) | **25.0%** `[25.0, 25.0]` | **25.0%** `[25.0, 25.0]` | 79.0% `[72.0, 85.5]` | **1.425×** (5.70) | 0.0 pp lift; −0.575× bw vs Ob2 |
+| `gemma2:2b` (`E`, `ae7f5600`) | `CondRetry-FullCohort-Asym` ($q\in\{0.9,0.1\}$) | 25.0% `[25.0, 25.0]`* | **43.5%** `[40.5, 46.5]` | 61.0% `[56.5, 65.5]` | 1.460× (5.84) | **+18.5 pp** Bayes (`p = 0.001953`); 2B LLM blind* |
+| `gemma2:2b` (`E`, `ae7f5600`) | `CondRetry-Targeted-Asym` ($q\in\{0.9,0.1\}$) | **49.0%** `[46.0, 52.0]` | **68.0%** `[64.5, 71.5]` | 61.0% `[56.5, 65.5]` | 1.115× (4.46) | **+24.0 pp** LLM / **+24.5 pp** Bayes (`p = 0.001953`) |
+| `gemma2:2b` (`E`, `ae7f5600`) | `ObliviousRetry2-Asym` ($q\in\{0.9,0.1\}$) | **25.0%** `[25.0, 25.0]` | **25.0%** `[25.0, 25.0]` | 61.0% `[56.5, 65.5]` | 2.000× (8.00) | Exact 0.0 pp lift; restores TINI |
+
+*Note: Zero-shot `gemma2:2b` exhibits round-count blindness on `CondRetry-FullCohort-Asym` (staying at `25.0%`, `p = 1.0`) while exploiting targeted slot presence (`49.0%`, `+24.0 pp`, `p = 0.001953`), whereas the exact Bayes observer extracts `43.5%` (`+18.5 pp`, `p = 0.001953`) from the 1-bit round count alone — confirming that empirical small-LLM accuracy cannot substitute for formal `T1.6j` Bayes guarantees.*
