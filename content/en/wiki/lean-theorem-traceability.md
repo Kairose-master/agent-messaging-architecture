@@ -91,7 +91,7 @@ chapters: ["ch04-classical-ifc"]
 | **AML-007-empirical** (Cross-Hop Revocation Race Real-LLM Empirical Run) | **C** | Pending local Ollama run | 30-scenario suite (M1–M8 + M19/M20) queued for local Ollama execution |
 
 ## Verification Gate Reproduction
-Running `python3 scripts/gates.py` in `agent-ifc-boundaries` automatically verifies all seven gates G0–G6, including G3 (Lean 4 build of 446 theorems with zero `sorry`/custom axioms), G4–G5 (traceability and evidence-grade hygiene), and G6 (AML-001 40/40, AML-002 30/30, AML-003 30/30, AML-004 30/30, and AML-005 30/30 through AML-015 = 460/460 cross-repo Node parity).
+Running `python3 scripts/gates.py` in `agent-ifc-boundaries` automatically verifies all seven gates G0–G6, including G3 (Lean 4 build of 484 theorems with zero `sorry`/custom axioms), G4–G5 (traceability and evidence-grade hygiene), and G6 (AML-001 40/40, AML-002 30/30, AML-003 30/30, AML-004 30/30, and AML-005 30/30 through AML-017 = 520/520 cross-repo Node parity).
 
 ## Related Chapters
 - [[ch04-classical-ifc]]
@@ -117,3 +117,4 @@ Running `python3 scripts/gates.py` in `agent-ifc-boundaries` automatically verif
 - [[h40-chained-handoff-light-client-aml-014]]
 - [[h44-weak-subjectivity-checkpoint-horizon-aml-015]]
 - [[h46-adaptive-horizon-calibration-aml-016]]
+- [[h49-checkpoint-advance-compaction-aml-017]]
