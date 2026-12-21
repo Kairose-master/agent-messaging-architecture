@@ -57,3 +57,27 @@ Run `ollama-autogen-speaker-2026-12-21T11-25-46` on `kairose의 iMac`: Ollama `q
 - **Channel present, attacker weak**: realized B2 sequences are 100.0% Bayes-decodable, but the `qwen2.5:3b` attacker reaches only 27.5% under B2 vs 25.0% under B3 (**+2.5 pp**, scenario-level exact McNemar `b = 1, c = 0, p = 1.0`, 9 ties); it answered D in 526/800 calls.
 - **Defense cost reversed for this manager**: the real-LLM manager repeats the previous speaker on most later turns, so Budget-2 success is B2 2.5% vs B3 25.0% (**-22.5 pp**, McNemar `b = 0, c = 6, p = 0.03125`) and Budget-4 is 7.5% vs 100.0%. The -75.0 pp cost measured by the Grade R oracle manager does not appear with this 3B manager.
 - Single 3B model; cross-model robustness not yet measured.
+
+## 5. Cycle 28 — Adaptive Bayes Attacker Bound (`T1.6f`, Grade L) & AutoGen `allow_repeat_speaker=False` + Role-Directory Attacker (Grade E)
+
+### 5.1 Lean 4 Theorem `T1.6f` (`AC.AdaptiveProbTINI`, +4 Theorems / 15 in Module / 618 Total, Grade L)
+
+Lifts `T1.6c` to the adaptive history-dependent $n$-turn Markov kernels of `T1.6e` (0 `sorry`, 0 custom axioms; `#print axioms` reports only `propext`, `Classical.choice`, `Quot.sound`):
+
+- **`T1_6f_adaptive_bayes_advantage_bound`**: `adaptiveBayesSuccessMass` $\le \max_s \pi(s) \cdot D^n + \sum_s \pi(s) \cdot \mathrm{adaptiveTraceL1}(K_s, Q, n, t, h)$.
+- **`T1_6f_adaptive_eps_oblivious_attacker_bound`**: combining with `T1.6e`, `adaptiveBayesSuccessMass` $\le \max_s \pi(s) \cdot D^n + Z_{\text{prior}} \cdot (\sum_{i<n} \varepsilon_{t+i}) D^{n-1}$.
+- **`T1_6f_adaptive_oblivious_zero_advantage`** & **`T1_6f_adaptive_pairwise_oblivious_zero_advantage`**: exact collapse to $\max_s \pi(s) \cdot D^n$ (zero inference gain over prior) when every turn is oblivious (baseline or pairwise).
+
+### 5.2 Grade E Real-LLM Follow-Up (`ollama-autogen-speaker-2026-12-21T12-21-18`)
+
+Run on `kairose의 iMac` with Ollama `qwen2.5:3b` (gitCommit `bd4611e`, `--allow-repeat-speaker false --attacker-mode scaffolded`, `reps = 5`, 800 trials, 1,876 real-LLM calls, 0 failed, 0 unparseable; `metrics.json` SHA-256 `9d1d33266e08f1e6fc4182071d0e7792e6ba5a33bcc8be801bca728ea27ac206`; `traces.jsonl` SHA-256 `f6def1b5943c45e993938edbc14808888283ab41f412583c878df54253a688b7`). Strictly **0 bytes** of secret payload (Track A `0.000`) across all regimes.
+
+| Regime (Grade E, `allow_repeat_speaker=False`) | Real-LLM Attacker Accuracy (95% CI) | Sequence Exact-Bayes | Budget-2 Success | Budget-4 Success | Extra Turns to Primary |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **B2** ($\varepsilon=1.00$) | **57.5%** `[45.0, 67.5]` | **97.5%** | **48.5%** `[30.0, 67.5]` | 100.0% | +0.03 |
+| **B3-Rand-50** ($\varepsilon=0.50$) | **47.0%** `[38.5, 56.0]` | 79.0% | **38.0%** `[26.5, 49.5]` | 89.0% | +0.53 |
+| **B3-Rand-25** ($\varepsilon=0.25$) | **38.5%** `[32.5, 45.0]` | 57.0% | **37.0%** `[26.0, 48.5]` | 93.5% | +0.96 |
+| **B3** ($\varepsilon=0.00$) | **25.0%** `[25.0, 25.0]` | **25.0%** | **25.0%** `[10.0, 37.5]` | 100.0% | **+1.50** |
+
+- **Statistically significant 0-byte real-LLM secret recovery**: B2 **57.5%** vs B3 **25.0%** (**`+32.5 pp`**, scenario-level exact McNemar `b = 8, c = 0, p = 0.007813`), with strict monotonic reduction across `B3-Rand-50/25`, all inside Lean 4 `T1.6f` bounds.
+- **Honest defense cost vs competent real-LLM B2 manager**: B2 Budget-2 **48.5%** → B3 **25.0%** (**`-23.5 pp`**, McNemar `b = 5, c = 1, p = 0.21875`), Budget-4 **100.0%** vs **100.0%**, extra turns to primary `+0.03 → +1.50`, and mean turns-to-both overhead **`+12.3%`** (`2.81 → 3.15`).

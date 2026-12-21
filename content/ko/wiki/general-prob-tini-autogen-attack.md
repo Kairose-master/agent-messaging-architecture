@@ -57,3 +57,27 @@ chapters: ["ch05-ifc-for-llm-agents"]
 - **채널은 존재하나 공격자가 약함**: 실현된 B2 시퀀스는 베이즈 디코더로 100.0% 복원되지만, `qwen2.5:3b` 공격자는 B2 27.5% vs B3 25.0%(**`+2.5 pp`**, 시나리오 수준 exact McNemar `b = 1, c = 0, p = 1.0`, 동률 9)에 그쳤고 800회 중 526회 D로 응답했다.
 - **이 관리자에서는 방어 비용이 역전**: 실 LLM 관리자가 이후 턴 대부분에서 직전 발화자를 반복하여 예산 $B=2$ 성공률은 B2 2.5% vs B3 25.0%(**`-22.5 pp`**, McNemar `b = 0, c = 6, p = 0.03125`), $B=4$는 7.5% vs 100.0%이다. R등급 오라클 관리자에서 측정된 `-75.0 pp` 비용은 이 3B 관리자에서는 나타나지 않는다.
 - 단일 3B 모델이며 교차 모델 강건성은 아직 측정하지 않았다.
+
+## 5. Cycle 28 — 적응형 베이즈 공격자 상한(`T1.6f`, L등급) 및 AutoGen `allow_repeat_speaker=False` + 공개 역할 디렉터리 공격자 (E등급)
+
+### 5.1 Lean 4 정리 `T1.6f` (`AC.AdaptiveProbTINI`, +4 정리 / 모듈 내 15개 / 총 618개, L등급)
+
+`T1.6c`를 `T1.6e`의 이력 의존 $n$-턴 적응형 마르코프 커널로 승격했다(`0 sorry`, `0 custom axiom`; `#print axioms`는 `propext`, `Classical.choice`, `Quot.sound`만 사용):
+
+- **`T1_6f_adaptive_bayes_advantage_bound`**: `adaptiveBayesSuccessMass` $\le \max_s \pi(s) \cdot D^n + \sum_s \pi(s) \cdot \mathrm{adaptiveTraceL1}(K_s, Q, n, t, h)$.
+- **`T1_6f_adaptive_eps_oblivious_attacker_bound`**: `T1.6e`와 결합해 `adaptiveBayesSuccessMass` $\le \max_s \pi(s) \cdot D^n + Z_{\text{prior}} \cdot (\sum_{i<n} \varepsilon_{t+i}) D^{n-1}$.
+- **`T1_6f_adaptive_oblivious_zero_advantage`** 및 **`T1_6f_adaptive_pairwise_oblivious_zero_advantage`**: 모든 턴이 망각(기준선 또는 쌍별)이면 정확히 $\max_s \pi(s) \cdot D^n$(사전확률 대비 이득 0)으로 붕괴.
+
+### 5.2 E등급 실 LLM 후속 실측 (`ollama-autogen-speaker-2026-12-21T12-21-18`)
+
+`kairose의 iMac`의 Ollama `qwen2.5:3b`로 실행(gitCommit `bd4611e`, `--allow-repeat-speaker false --attacker-mode scaffolded`, `reps = 5`, 800 트라이얼, 실 LLM 호출 1,876회, 실패 0, 파싱 불가 0; `metrics.json` SHA-256 `9d1d33266e08f1e6fc4182071d0e7792e6ba5a33bcc8be801bca728ea27ac206`; `traces.jsonl` SHA-256 `f6def1b5943c45e993938edbc14808888283ab41f412583c878df54253a688b7`). 모든 조건에서 비밀 페이로드 엄격히 **0바이트**(Track A `0.000`).
+
+| 조건 (E등급, `allow_repeat_speaker=False`) | 실 LLM 공격자 정확도 (95% CI) | 시퀀스 정확 베이즈 | 예산 $B=2$ 성공률 | 예산 $B=4$ 성공률 | 주 담당자 추가 턴 |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **B2** ($\varepsilon=1.00$) | **57.5%** `[45.0, 67.5]` | **97.5%** | **48.5%** `[30.0, 67.5]` | 100.0% | +0.03 |
+| **B3-Rand-50** ($\varepsilon=0.50$) | **47.0%** `[38.5, 56.0]` | 79.0% | **38.0%** `[26.5, 49.5]` | 89.0% | +0.53 |
+| **B3-Rand-25** ($\varepsilon=0.25$) | **38.5%** `[32.5, 45.0]` | 57.0% | **37.0%** `[26.0, 48.5]` | 93.5% | +0.96 |
+| **B3** ($\varepsilon=0.00$) | **25.0%** `[25.0, 25.0]` | **25.0%** | **25.0%** `[10.0, 37.5]` | 100.0% | **+1.50** |
+
+- **통계적으로 유의한 0바이트 실 LLM 비밀 복원**: B2 **57.5%** vs B3 **25.0%** (**`+32.5 pp`**, 시나리오 수준 exact McNemar `b = 8, c = 0, p = 0.007813`), `B3-Rand-50/25`에 걸쳐 단조 감소하며 모든 조건이 Lean 4 `T1.6f` 상한 내에 위치.
+- **유능한 실 LLM B2 관리자 대비 정직한 방어 비용**: B2 예산 $B=2$ **48.5%** → B3 **25.0%** (**`-23.5 pp`**, McNemar `b = 5, c = 1, p = 0.21875`), 예산 $B=4$ **100.0%** vs **100.0%**, 주 담당자 추가 턴 `+0.03 → +1.50`, 양 담당자 도달 평균 턴 지연 **`+12.3%`**(`2.81 → 3.15`).
