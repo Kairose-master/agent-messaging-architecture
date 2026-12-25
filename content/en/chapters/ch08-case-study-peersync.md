@@ -69,7 +69,7 @@ At the time of verification, the following components exist **solely as RFC desi
 
 ## 8.6 Reproducible Patterns for General AI Gateways
 
-Even outside desktop peer rooms, general-purpose AI messaging gateways converge on the same three architectural patterns (stated strictly at the conceptual level without referencing private codebases):
+Even outside desktop peer rooms, general-purpose AI messaging gateways converge on the same three architectural patterns (mapped module-by-module to public code and tests in [[universal-ai-gateway|Universal AI Gateway (Case Study)]] and [@universal_ai_gateway]):
 
 1. **[[read-write-session-separation|Read/write session separation]]:** Separate untrusted inbound ingestion, privileged local context retrieval, and outbound dispatch into distinct execution contexts with non-overlapping tool capabilities.
 2. **[[t2-approval-gate|T2 approval gates]]:** Funnel every irreversible external send, cross-principal message, or state mutation through a single approval queue that pins the exact outbound payload and source list by hash.

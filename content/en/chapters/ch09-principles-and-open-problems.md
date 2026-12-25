@@ -54,9 +54,10 @@ The durable architecture is **[[agentic-messaging|agentic messaging]]**: locally
 
 ## 9.5 Companion Repositories and Implementations
 
-Two public companion repositories extend this monograph with executable experiments:
+Three public companion repositories extend this monograph with executable experiments and a gateway reference implementation:
 
 - **Agent IFC Boundaries** ([@ifcboundaries_v3]): the third-edition pre-review manuscript (42 pages) with a release planner and signed local executor, partition logic for disconnected operation, JSON schemas, and 40 tests. Its stated limits: finite state tables, fixed distributions, enumerated observer coalitions, and task choices independent of the secret; it does not certify arbitrary natural-language summaries, and deployed MCP servers, remote atomicity, cross-organization trust services, and user studies are out of scope. Its three Rattle functions are code sketches that were not compiled or proved.
 - **Agent Message Lab** ([@messagelab], [@messagelab_novelty]): the local workbench described in [[ch08-case-study-peersync|Chapter 8]] §8.8, plus the novelty and reproduction study that qualifies the manuscript's priority claims.
+- **Universal AI Gateway** ([@universal_ai_gateway]): a public MIT gateway implementing BLP/Biba labels, session taint, read/write session separation, Ed25519 T2 approvals, single-use capabilities, and x402 payment binding; see [[universal-ai-gateway]] for the concept mapping and gaps.
 
 The manuscript's own list of deployment questions still open (§15) includes missing observers, distribution shift, cancellation and delay, and sharing release history across organizations—closely related to open problems 2–4 in §9.2.

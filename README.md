@@ -10,17 +10,18 @@ Bilingual (EN / KO) technical monograph & cross-linked wiki on multi-principal a
 Public companion research and experiments that build on this wiki:
 
 - **[Agent IFC Boundaries](https://github.com/Kairose-master/agent-ifc-boundaries)** — *Enforcing Information Flow in Multi-Principal LLM Agents: Release Planning under Joint Observation*, pre-review manuscript, 3rd edition (42 pages). [Paper PDF](https://github.com/Kairose-master/agent-ifc-boundaries/blob/main/paper/agent-ifc-boundaries.pdf) · [Manuscript (KO, with English abstract)](https://github.com/Kairose-master/agent-ifc-boundaries/blob/main/paper/manuscript.ko.md)
-- **[Agent Message Lab](https://github.com/Kairose-master/agent-message-lab)** — local BotArk-based workbench for joint disclosure, agent handoff, approval reuse, and provenance experiments. [Standalone HTML](https://github.com/Kairose-master/agent-message-lab/blob/main/standalone/Agent-Message-Lab.html) · [Novelty & reproduction study PDF (KO)](https://github.com/Kairose-master/agent-message-lab/blob/main/research/agent-message-lab-novelty.pdf) · [Study manuscript (KO)](https://github.com/Kairose-master/agent-message-lab/blob/main/research/novelty.ko.md)
+- **[Agent Message Lab](https://github.com/Kairose-master/agent-message-lab)** — local BotArk-based workbench for joint disclosure, agent handoff, approval reuse, and provenance experiments. [Standalone HTML](https://github.com/Kairose-master/agent-message-lab/blob/main/standalone/Agent-Message-Lab/) · [Novelty & reproduction study PDF (KO)](https://github.com/Kairose-master/agent-message-lab/blob/main/research/agent-message-lab-novelty.pdf) · [Study manuscript (KO)](https://github.com/Kairose-master/agent-message-lab/blob/main/research/novelty.ko.md)
+- **[Universal AI Gateway](https://github.com/Kairose-master/universal-ai-gateway)** — MIT-licensed gateway implementing BLP/Biba labels, session taint, read/write session separation, Ed25519 T2 approvals, single-use capabilities, x402 payment binding, and a local mesh gateway node. [Architecture link & mapping (KO/EN summary)](https://github.com/Kairose-master/universal-ai-gateway/blob/main/docs/agent-messaging-link.md) · [Case study wiki (KO)](https://kairose-master.github.io/agent-messaging-architecture/ko/wiki/universal-ai-gateway/) · [EN](https://kairose-master.github.io/agent-messaging-architecture/en/wiki/universal-ai-gateway/)
 
 이 위키를 바탕으로 한 공개 동반 연구·실험 저장소입니다. 요약은 6장 §6.8, 8장 §8.8, 9장 §9.5(영문판 동일 위치)에 정리했습니다. 최초성·재현 검토는 제3판 명제 4의 독립된 수학적 최초성 주장을 철회합니다.
 
 ## Repository Layout
 
-- `content/{en,ko}/` — 100 Markdown sources (Preface, Chapters 1–9, 40 Wiki concept entries per language)
+- `content/{en,ko}/` — 154 Markdown sources (Preface, Chapters 1–9, 67 Wiki concept entries per language)
 - `figures/` — 12 custom theme-aware SVG architecture diagrams (D1–D6 × EN/KO)
-- `research/` — 59 verified references (`bibliography.json`, `verified_papers.md`): primary literature and standards, public BotArk PeerSync notes, and the companion repositories below
+- `research/` — 60 verified references (`bibliography.json`, `verified_papers.md`): primary literature and standards, public BotArk PeerSync notes, and the companion repositories below
 - `scripts/` — Diagram generator, static wiki builder, content/site verifiers, Playwright QA script
-- `docs/` — Built static site deployed via GitHub Pages (109 HTML pages, search indices, inline SVGs)
+- `docs/` — Built static site deployed via GitHub Pages (163 HTML pages, search indices, inline SVGs)
 
 ## Rebuild Locally
 

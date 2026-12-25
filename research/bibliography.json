@@ -1,1292 +1,1311 @@
 {
- "generated": "2026-12-20 KST",
- "policy": "실제 API/페이지로 메타데이터 확인한 항목만 수록. ACM/IEEE/Sage 출판사 페이지는 자동 요청에 403을 반환하므로 DOI 해석 대신 Crossref 메타데이터로 존재를 확인함.",
- "count": 59,
- "entries": [
-  {
-   "key": "brooks1975",
-   "area": "A",
-   "type": "book",
-   "title": "The Mythical Man-Month: Essays on Software Engineering",
-   "authors": [
-    "Frederick P. Brooks Jr."
-   ],
-   "year": 1975,
-   "venue": "Addison-Wesley",
-   "ids": {
-    "openalex": "https://openalex.org/W2123586642"
-   },
-   "url": "https://openalex.org/W2123586642",
-   "verified_via": [
-    "OpenAlex search (1975 records; anniversary ed. 1995 also listed)"
-   ],
-   "note": "커뮤니케이션 경로 증가·개념적 무결성 논거. DOI 없음."
-  },
-  {
-   "key": "conway1968",
-   "area": "A",
-   "type": "article",
-   "title": "How Do Committees Invent?",
-   "authors": [
-    "Melvin E. Conway"
-   ],
-   "year": 1968,
-   "venue": "Datamation (1968년 4월; 저자 공개 PDF 각 페이지 하단에 \"April 1968\" 표기 확인)",
-   "ids": {},
-   "url": "https://www.melconway.com/Home/pdf/committees.pdf",
-   "verified_via": [
-    "저자 사이트 PDF 다운로드·본문 확인(HTTP 200)",
-    "OpenAlex(1967로 기록된 항목 있음 — 연도는 PDF 표기 1968 채택)"
-   ],
-   "note": "Conway의 법칙 원전."
-  },
-  {
-   "key": "shumailov2024",
-   "area": "A",
-   "type": "journal",
-   "title": "AI models collapse when trained on recursively generated data",
-   "authors": [
-    "Ilia Shumailov",
-    "Zakhar Shumaylov",
-    "Yiren Zhao",
-    "Nicolas Papernot",
-    "Ross Anderson",
-    "Yarin Gal"
-   ],
-   "year": 2024,
-   "venue": "Nature 631(8022): 755–759",
-   "ids": {
-    "doi": "10.1038/s41586-024-07566-y"
-   },
-   "url": "https://doi.org/10.1038/s41586-024-07566-y",
-   "verified_via": [
-    "Crossref DOI 조회",
-    "OpenAlex"
-   ],
-   "note": "2025 Author Correction(10.1038/s41586-025-08905-3) 존재."
-  },
-  {
-   "key": "shumailov2023",
-   "area": "A",
-   "type": "preprint",
-   "title": "The Curse of Recursion: Training on Generated Data Makes Models Forget",
-   "authors": [
-    "Ilia Shumailov",
-    "Zakhar Shumaylov",
-    "Yiren Zhao",
-    "Yarin Gal",
-    "Nicolas Papernot",
-    "Ross Anderson"
-   ],
-   "year": 2023,
-   "venue": "arXiv",
-   "ids": {
-    "arxiv": "2305.17493"
-   },
-   "url": "https://arxiv.org/abs/2305.17493",
-   "verified_via": [
-    "arXiv API"
-   ]
-  },
-  {
-   "key": "gerstgrasser2024",
-   "area": "A",
-   "type": "preprint",
-   "title": "Is Model Collapse Inevitable? Breaking the Curse of Recursion by Accumulating Real and Synthetic Data",
-   "authors": [
-    "Matthias Gerstgrasser",
-    "Rylan Schaeffer",
-    "Apratim Dey",
-    "Rafael Rafailov",
-    "Henry Sleight",
-    "John Hughes",
-    "Tomasz Korbak",
-    "Rajashree Agrawal",
-    "Dhruv Pai",
-    "Andrey Gromov",
-    "Daniel A. Roberts",
-    "Diyi Yang",
-    "David L. Donoho",
-    "Sanmi Koyejo"
-   ],
-   "year": 2024,
-   "venue": "arXiv",
-   "ids": {
-    "arxiv": "2404.01413"
-   },
-   "url": "https://arxiv.org/abs/2404.01413",
-   "verified_via": [
-    "arXiv API"
-   ],
-   "note": "붕괴 조건(데이터 대체 vs 누적)에 대한 반론 — 균형 서술용."
-  },
-  {
-   "key": "cemri2025",
-   "area": "A",
-   "type": "conference",
-   "title": "Why Do Multi-Agent LLM Systems Fail?",
-   "authors": [
-    "Mert Cemri",
-    "Melissa Z. Pan",
-    "Shuyi Yang",
-    "Lakshya A. Agrawal",
-    "Bhavya Chopra",
-    "Rishabh Tiwari",
-    "Kurt Keutzer",
-    "Aditya Parameswaran",
-    "Dan Klein",
-    "Kannan Ramchandran",
-    "Matei Zaharia",
-    "Joseph E. Gonzalez",
-    "Ion Stoica"
-   ],
-   "year": 2025,
-   "venue": "NeurIPS 2025 Datasets and Benchmarks Track (MAST)",
-   "ids": {
-    "arxiv": "2503.13657",
-    "doi": "10.52202/085713-4082"
-   },
-   "url": "https://arxiv.org/abs/2503.13657",
-   "verified_via": [
-    "arXiv API",
-    "OpenAlex",
-    "NeurIPS Proceedings 페이지"
-   ]
-  },
-  {
-   "key": "ju2026",
-   "area": "A",
-   "type": "journal",
-   "title": "Flooding Spread of Manipulated Knowledge in LLM-Based Multi-Agent Communities",
-   "authors": [
-    "Tianjie Ju",
-    "Yiting Wang",
-    "Xinbei Ma",
-    "Pengzhou Cheng",
-    "Haodong Zhao",
-    "Yulong Wang",
-    "Lifeng Liu",
-    "Jian Xie",
-    "Zhuosheng Zhang",
-    "Gongshen Liu"
-   ],
-   "year": 2026,
-   "venue": "Science China Information Sciences 69(7), 172103",
-   "ids": {
-    "arxiv": "2407.07791",
-    "doi": "10.1007/s11432-024-4663-2"
-   },
-   "url": "https://arxiv.org/abs/2407.07791",
-   "verified_via": [
-    "arXiv API(journal_ref)",
-    "Crossref DOI 조회(2026)"
-   ],
-   "note": "arXiv 초판 2024."
-  },
-  {
-   "key": "hammond2025",
-   "area": "A",
-   "type": "preprint",
-   "title": "Multi-Agent Risks from Advanced AI",
-   "authors": [
-    "Lewis Hammond",
-    "Alan Chan",
-    "Jesse Clifton",
-    "Jason Hoelscher-Obermaier",
-    "et al."
-   ],
-   "year": 2025,
-   "venue": "arXiv",
-   "ids": {
-    "arxiv": "2502.14143"
-   },
-   "url": "https://arxiv.org/abs/2502.14143",
-   "verified_via": [
-    "arXiv API"
-   ],
-   "note": "협력 저자 다수 — 전체 명단은 arXiv 페이지 참조."
-  },
-  {
-   "key": "kommers2026",
-   "area": "A",
-   "type": "journal",
-   "title": "Why Slop Matters",
-   "authors": [
-    "Cody Kommers",
-    "Eamon Duede",
-    "Julia Gordon",
-    "Ari Holtzman",
-    "Tess McNulty",
-    "Spencer Stewart",
-    "Lindsay Thomas",
-    "Richard Jean So",
-    "Hoyt Long"
-   ],
-   "year": 2026,
-   "venue": "ACM AI Letters 1(1)",
-   "ids": {
-    "arxiv": "2601.06060",
-    "doi": "10.1145/3786777"
-   },
-   "url": "https://arxiv.org/abs/2601.06060",
-   "verified_via": [
-    "arXiv API",
-    "OpenAlex",
-    "Crossref DOI 조회"
-   ]
-  },
-  {
-   "key": "whittaker1996",
-   "area": "A",
-   "type": "conference",
-   "title": "Email overload: exploring personal information management of email",
-   "authors": [
-    "Steve Whittaker",
-    "Candace Sidner"
-   ],
-   "year": 1996,
-   "venue": "CHI 1996",
-   "ids": {
-    "doi": "10.1145/238386.238530"
-   },
-   "url": "https://doi.org/10.1145/238386.238530",
-   "verified_via": [
-    "Crossref DOI 조회",
-    "OpenAlex"
-   ]
-  },
-  {
-   "key": "dabbish2006",
-   "area": "A",
-   "type": "conference",
-   "title": "Email overload at work: An analysis of factors associated with email strain",
-   "authors": [
-    "Laura A. Dabbish",
-    "Robert E. Kraut"
-   ],
-   "year": 2006,
-   "venue": "CSCW 2006",
-   "ids": {
-    "doi": "10.1145/1180875.1180941"
-   },
-   "url": "https://doi.org/10.1145/1180875.1180941",
-   "verified_via": [
-    "Crossref DOI 조회",
-    "OpenAlex"
-   ]
-  },
-  {
-   "key": "espinosa2007",
-   "area": "A",
-   "type": "journal",
-   "title": "Team Knowledge and Coordination in Geographically Distributed Software Development",
-   "authors": [
-    "J. Alberto Espinosa",
-    "Sandra A. Slaughter",
-    "Robert E. Kraut",
-    "James D. Herbsleb"
-   ],
-   "year": 2007,
-   "venue": "Journal of Management Information Systems 24(1): 135–169",
-   "ids": {
-    "doi": "10.2753/MIS0742-1222240104"
-   },
-   "url": "https://doi.org/10.2753/MIS0742-1222240104",
-   "verified_via": [
-    "Crossref DOI 조회",
-    "OpenAlex"
-   ]
-  },
-  {
-   "key": "kooti2015",
-   "area": "A",
-   "type": "preprint",
-   "title": "Evolution of Conversations in the Age of Email Overload",
-   "authors": [
-    "Farshad Kooti",
-    "Luca Maria Aiello",
-    "Mihajlo Grbovic",
-    "Kristina Lerman",
-    "Amin Mantrach"
-   ],
-   "year": 2015,
-   "venue": "arXiv",
-   "ids": {
-    "arxiv": "1504.00704"
-   },
-   "url": "https://arxiv.org/abs/1504.00704",
-   "verified_via": [
-    "arXiv API"
-   ]
-  },
-  {
-   "key": "bell1976",
-   "area": "B",
-   "type": "report",
-   "title": "Secure Computer System: Unified Exposition and Multics Interpretation",
-   "authors": [
-    "D. Elliott Bell",
-    "Leonard J. LaPadula"
-   ],
-   "year": 1976,
-   "venue": "MITRE Corp., Bedford MA; DTIC ADA023588 (1976-03)",
-   "ids": {
-    "doi": "10.21236/ADA023588",
-    "dtic": "ADA023588"
-   },
-   "url": "https://doi.org/10.21236/ADA023588",
-   "verified_via": [
-    "Crossref DOI 조회",
-    "DTIC 인용 페이지(Internet Archive 사본) 저자·일자·133쪽 확인"
-   ]
-  },
-  {
-   "key": "denning1976",
-   "area": "B",
-   "type": "journal",
-   "title": "A lattice model of secure information flow",
-   "authors": [
-    "Dorothy E. Denning"
-   ],
-   "year": 1976,
-   "venue": "Communications of the ACM 19(5): 236–243",
-   "ids": {
-    "doi": "10.1145/360051.360056"
-   },
-   "url": "https://doi.org/10.1145/360051.360056",
-   "verified_via": [
-    "Crossref DOI 조회",
-    "OpenAlex"
-   ]
-  },
-  {
-   "key": "biba1977",
-   "area": "B",
-   "type": "report",
-   "title": "Integrity Considerations for Secure Computer Systems",
-   "authors": [
-    "K. J. Biba"
-   ],
-   "year": 1977,
-   "venue": "MITRE Corp., MTR-3153 Rev. 1, ESD-TR-76-372 (1977-04); DTIC ADA039324",
-   "ids": {
-    "dtic": "ADA039324"
-   },
-   "url": "https://web.archive.org/web/2020/https://apps.dtic.mil/dtic/tr/fulltext/u2/a039324.pdf",
-   "verified_via": [
-    "DTIC 원문 PDF(Internet Archive 사본) 표지 확인",
-    "DTIC 인용 페이지 저자·일자 확인",
-    "OpenAlex"
-   ],
-   "note": "DTIC 원 서버는 자동 요청에 403 — 아카이브 사본으로 확인."
-  },
-  {
-   "key": "lampson1973",
-   "area": "B",
-   "type": "journal",
-   "title": "A note on the confinement problem",
-   "authors": [
-    "Butler W. Lampson"
-   ],
-   "year": 1973,
-   "venue": "Communications of the ACM 16(10): 613–615",
-   "ids": {
-    "doi": "10.1145/362375.362389"
-   },
-   "url": "https://doi.org/10.1145/362375.362389",
-   "verified_via": [
-    "Crossref DOI 조회"
-   ]
-  },
-  {
-   "key": "myers1997",
-   "area": "B",
-   "type": "conference",
-   "title": "A decentralized model for information flow control",
-   "authors": [
-    "Andrew C. Myers",
-    "Barbara Liskov"
-   ],
-   "year": 1997,
-   "venue": "SOSP 1997: 129–142",
-   "ids": {
-    "doi": "10.1145/268998.266669"
-   },
-   "url": "https://doi.org/10.1145/268998.266669",
-   "verified_via": [
-    "Crossref DOI 조회",
-    "OpenAlex"
-   ]
-  },
-  {
-   "key": "myers2000",
-   "area": "B",
-   "type": "journal",
-   "title": "Protecting privacy using the decentralized label model",
-   "authors": [
-    "Andrew C. Myers",
-    "Barbara Liskov"
-   ],
-   "year": 2000,
-   "venue": "ACM TOSEM 9(4): 410–442",
-   "ids": {
-    "doi": "10.1145/363516.363526"
-   },
-   "url": "https://doi.org/10.1145/363516.363526",
-   "verified_via": [
-    "Crossref DOI 조회",
-    "OpenAlex"
-   ]
-  },
-  {
-   "key": "sabelfeld2003",
-   "area": "B",
-   "type": "journal",
-   "title": "Language-based information-flow security",
-   "authors": [
-    "Andrei Sabelfeld",
-    "Andrew C. Myers"
-   ],
-   "year": 2003,
-   "venue": "IEEE JSAC 21(1): 5–19",
-   "ids": {
-    "doi": "10.1109/JSAC.2002.806121"
-   },
-   "url": "https://doi.org/10.1109/JSAC.2002.806121",
-   "verified_via": [
-    "Crossref DOI 조회"
-   ]
-  },
-  {
-   "key": "efstathopoulos2005",
-   "area": "B",
-   "type": "conference",
-   "title": "Labels and event processes in the Asbestos operating system",
-   "authors": [
-    "Petros Efstathopoulos",
-    "Maxwell Krohn",
-    "Steve VanDeBogart",
-    "Cliff Frey",
-    "David Ziegler",
-    "Eddie Kohler",
-    "David Mazières",
-    "Frans Kaashoek"
-   ],
-   "year": 2005,
-   "venue": "SOSP 1905: 17–30",
-   "ids": {
-    "doi": "10.1145/1095810.1095813"
-   },
-   "url": "https://doi.org/10.1145/1095810.1095813",
-   "verified_via": [
-    "Crossref DOI 조회"
-   ],
-   "note": "Asbestos SOSP 2005 논문의 실제 제목."
-  },
-  {
-   "key": "zeldovich2006",
-   "area": "B",
-   "type": "conference",
-   "title": "Making Information Flow Explicit in HiStar",
-   "authors": [
-    "Nickolai Zeldovich",
-    "Silas Boyd-Wickizer",
-    "Eddie Kohler",
-    "David Mazières"
-   ],
-   "year": 2006,
-   "venue": "7th USENIX OSDI",
-   "ids": {
-    "cacm_doi": "10.1145/2018396.2018419"
-   },
-   "url": "https://www.usenix.org/conference/osdi-06/making-information-flow-explicit-histar",
-   "verified_via": [
-    "USENIX 페이지 BibTeX(HTTP 200)",
-    "OpenAlex; CACM 2011 재수록판 DOI Crossref 확인"
-   ]
-  },
-  {
-   "key": "krohn2007",
-   "area": "B",
-   "type": "conference",
-   "title": "Information flow control for standard OS abstractions",
-   "authors": [
-    "Maxwell Krohn",
-    "Alexander Yip",
-    "Micah Brodsky",
-    "Natan Cliffer",
-    "M. Frans Kaashoek",
-    "Eddie Kohler",
-    "Robert Morris"
-   ],
-   "year": 2007,
-   "venue": "SOSP 1907: 321–334 (Flume)",
-   "ids": {
-    "doi": "10.1145/1294261.1294293"
-   },
-   "url": "https://doi.org/10.1145/1294261.1294293",
-   "verified_via": [
-    "Crossref DOI 조회"
-   ]
-  },
-  {
-   "key": "greshake2023",
-   "area": "C",
-   "type": "conference",
-   "title": "Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection",
-   "authors": [
-    "Kai Greshake",
-    "Sahar Abdelnabi",
-    "Shailesh Mishra",
-    "Christoph Endres",
-    "Thorsten Holz",
-    "Mario Fritz"
-   ],
-   "year": 2023,
-   "venue": "AISec 2023 (16th ACM Workshop on AI and Security): 79–90",
-   "ids": {
-    "arxiv": "2302.12173",
-    "doi": "10.1145/3605764.3623985"
-   },
-   "url": "https://arxiv.org/abs/2302.12173",
-   "verified_via": [
-    "arXiv API",
-    "Crossref DOI 조회",
-    "OpenAlex"
-   ]
-  },
-  {
-   "key": "willison2023",
-   "area": "C",
-   "type": "blog",
-   "title": "The Dual LLM pattern for building AI assistants that can resist prompt injection",
-   "authors": [
-    "Simon Willison"
-   ],
-   "year": 2023,
-   "venue": "Simon Willison's Weblog, 2023-04-25",
-   "ids": {},
-   "url": "https://simonwillison.net/2023/Apr/25/dual-llm-pattern/",
-   "verified_via": [
-    "원문 페이지 확인(HTTP 200, 게시일 확인)"
-   ],
-   "note": "학술 논문 아님 — 설계 패턴 1차 출처로 분류."
-  },
-  {
-   "key": "debenedetti2024",
-   "area": "C",
-   "type": "conference",
-   "title": "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents",
-   "authors": [
-    "Edoardo Debenedetti",
-    "Jie Zhang",
-    "Mislav Balunović",
-    "Luca Beurer-Kellner",
-    "Marc Fischer",
-    "Florian Tramèr"
-   ],
-   "year": 2024,
-   "venue": "NeurIPS 2024 Datasets and Benchmarks Track",
-   "ids": {
-    "arxiv": "2406.13352",
-    "doi": "10.52202/079017-2636"
-   },
-   "url": "https://arxiv.org/abs/2406.13352",
-   "verified_via": [
-    "arXiv API",
-    "OpenAlex",
-    "NeurIPS Proceedings 페이지(HTTP 200)"
-   ]
-  },
-  {
-   "key": "debenedetti2025",
-   "area": "C",
-   "type": "conference",
-   "title": "Defeating Prompt Injections by Design",
-   "authors": [
-    "Edoardo Debenedetti",
-    "Ilia Shumailov",
-    "Tianqi Fan",
-    "Jamie Hayes",
-    "Nicholas Carlini",
-    "Daniel Fabian",
-    "Christoph Kern",
-    "Chongyang Shi",
-    "Andreas Terzis",
-    "Florian Tramèr"
-   ],
-   "year": 2025,
-   "venue": "arXiv 2025; IEEE SaTML 2026: 587–618 (CaMeL)",
-   "ids": {
-    "arxiv": "2503.18813",
-    "doi": "10.1109/satml68715.2026.00040"
-   },
-   "url": "https://arxiv.org/abs/2503.18813",
-   "verified_via": [
-    "arXiv API",
-    "OpenAlex",
-    "Crossref DOI 조회"
-   ]
-  },
-  {
-   "key": "costa2025",
-   "area": "C",
-   "type": "preprint",
-   "title": "Securing AI Agents with Information-Flow Control",
-   "authors": [
-    "Manuel Costa",
-    "Boris Köpf",
-    "Aashish Kolluri",
-    "Andrew Paverd",
-    "Mark Russinovich",
-    "Ahmed Salem",
-    "Shruti Tople",
-    "Lukas Wutschitz",
-    "Santiago Zanella-Béguelin"
-   ],
-   "year": 2025,
-   "venue": "arXiv (FIDES)",
-   "ids": {
-    "arxiv": "2505.23643"
-   },
-   "url": "https://arxiv.org/abs/2505.23643",
-   "verified_via": [
-    "arXiv API"
-   ]
-  },
-  {
-   "key": "beurer2025",
-   "area": "C",
-   "type": "preprint",
-   "title": "Design Patterns for Securing LLM Agents against Prompt Injections",
-   "authors": [
-    "Luca Beurer-Kellner",
-    "Beat Buesser",
-    "Ana-Maria Creţu",
-    "Edoardo Debenedetti",
-    "Daniel Dobos",
-    "Daniel Fabian",
-    "Marc Fischer",
-    "David Froelicher",
-    "Kathrin Grosse",
-    "Daniel Naeff",
-    "Ezinwanne Ozoani",
-    "Andrew Paverd",
-    "Florian Tramèr",
-    "Václav Volhejn"
-   ],
-   "year": 2025,
-   "venue": "arXiv",
-   "ids": {
-    "arxiv": "2506.08837"
-   },
-   "url": "https://arxiv.org/abs/2506.08837",
-   "verified_via": [
-    "arXiv API"
-   ]
-  },
-  {
-   "key": "wu2025",
-   "area": "C",
-   "type": "conference",
-   "title": "IsolateGPT: An Execution Isolation Architecture for LLM-Based Agentic Systems",
-   "authors": [
-    "Yuhao Wu",
-    "Franziska Roesner",
-    "Tadayoshi Kohno",
-    "Ning Zhang",
-    "Umar Iqbal"
-   ],
-   "year": 2025,
-   "venue": "NDSS 2025",
-   "ids": {
-    "arxiv": "2403.04960",
-    "doi": "10.14722/ndss.2025.241131"
-   },
-   "url": "https://arxiv.org/abs/2403.04960",
-   "verified_via": [
-    "arXiv API(journal_ref NDSS 2025)",
-    "Crossref DOI 조회"
-   ],
-   "note": "arXiv v1 제목은 \"SecGPT: An Execution Isolation Architecture for LLM-Based Systems\" — 같은 논문."
-  },
-  {
-   "key": "shi2025",
-   "area": "C",
-   "type": "preprint",
-   "title": "Progent: Securing AI Agents with Privilege Control",
-   "authors": [
-    "Tianneng Shi",
-    "Jingxuan He",
-    "Zhun Wang",
-    "Hongwei Li",
-    "Linyu Wu",
-    "Wenbo Guo",
-    "Dawn Song"
-   ],
-   "year": 2025,
-   "venue": "arXiv",
-   "ids": {
-    "arxiv": "2504.11703"
-   },
-   "url": "https://arxiv.org/abs/2504.11703",
-   "verified_via": [
-    "arXiv API"
-   ]
-  },
-  {
-   "key": "zhong2025",
-   "area": "C",
-   "type": "preprint",
-   "title": "RTBAS: Defending LLM Agents Against Prompt Injection and Privacy Leakage",
-   "authors": [
-    "Peter Yong Zhong",
-    "Siyuan Chen",
-    "Ruiqi Wang",
-    "McKenna McCall",
-    "Ben L. Titzer",
-    "Heather Miller",
-    "Phillip B. Gibbons"
-   ],
-   "year": 2025,
-   "venue": "arXiv",
-   "ids": {
-    "arxiv": "2502.08966"
-   },
-   "url": "https://arxiv.org/abs/2502.08966",
-   "verified_via": [
-    "arXiv API"
-   ]
-  },
-  {
-   "key": "liu2024",
-   "area": "C",
-   "type": "conference",
-   "title": "Formalizing and Benchmarking Prompt Injection Attacks and Defenses",
-   "authors": [
-    "Yupei Liu",
-    "Yuqi Jia",
-    "Runpeng Geng",
-    "Jinyuan Jia",
-    "Neil Zhenqiang Gong"
-   ],
-   "year": 2024,
-   "venue": "USENIX Security 2024",
-   "ids": {
-    "arxiv": "2310.12815"
-   },
-   "url": "https://arxiv.org/abs/2310.12815",
-   "verified_via": [
-    "arXiv API",
-    "OpenAlex",
-    "USENIX 페이지(HTTP 200)"
-   ]
-  },
-  {
-   "key": "garby2026",
-   "area": "C",
-   "type": "preprint",
-   "title": "The LLMbda Calculus: AI Agents, Conversations, and Information Flow",
-   "authors": [
-    "Zac Garby",
-    "Andrew D. Gordon",
-    "David Sands"
-   ],
-   "year": 2026,
-   "venue": "arXiv",
-   "ids": {
-    "arxiv": "2602.20064"
-   },
-   "url": "https://arxiv.org/abs/2602.20064",
-   "verified_via": [
-    "arXiv API"
-   ]
-  },
-  {
-   "key": "sabelfeld2009",
-   "area": "D",
-   "type": "journal",
-   "title": "Declassification: Dimensions and principles",
-   "authors": [
-    "Andrei Sabelfeld",
-    "David Sands"
-   ],
-   "year": 2009,
-   "venue": "Journal of Computer Security 17(5): 517–548",
-   "ids": {
-    "doi": "10.3233/JCS-2009-0352"
-   },
-   "url": "https://doi.org/10.3233/JCS-2009-0352",
-   "verified_via": [
-    "Crossref 서지 검색",
-    "OpenAlex"
-   ],
-   "note": "초기 학회판: \"Dimensions and Principles of Declassification\", CSFW 2005: 255–269, DOI 10.1109/CSFW.2005.15."
-  },
-  {
-   "key": "pasquier2017",
-   "area": "D",
-   "type": "conference",
-   "title": "Practical whole-system provenance capture",
-   "authors": [
-    "Thomas Pasquier",
-    "Xueyuan Han",
-    "Mark Goldstein",
-    "Thomas Moyer",
-    "David Eyers",
-    "Margo Seltzer",
-    "Jean Bacon"
-   ],
-   "year": 2017,
-   "venue": "SoCC 2017: 405–418 (CamFlow)",
-   "ids": {
-    "doi": "10.1145/3127479.3129249"
-   },
-   "url": "https://doi.org/10.1145/3127479.3129249",
-   "verified_via": [
-    "Crossref DOI 조회"
-   ]
-  },
-  {
-   "key": "sequeira2026",
-   "area": "D",
-   "type": "preprint",
-   "title": "Agent-Sentry: Bounding LLM Agents via Execution Provenance",
-   "authors": [
-    "Rohan Sequeira",
-    "Stavros Damianakis",
-    "Umar Iqbal",
-    "Konstantinos Psounis"
-   ],
-   "year": 2026,
-   "venue": "arXiv",
-   "ids": {
-    "arxiv": "2603.22868"
-   },
-   "url": "https://arxiv.org/abs/2603.22868",
-   "verified_via": [
-    "arXiv API"
-   ]
-  },
-  {
-   "key": "shah2026",
-   "area": "D",
-   "type": "preprint",
-   "title": "Causal Agent Replay: Counterfactual Attribution for LLM-Agent Failures",
-   "authors": [
-    "Jaineet Shah"
-   ],
-   "year": 2026,
-   "venue": "arXiv",
-   "ids": {
-    "arxiv": "2606.08275"
-   },
-   "url": "https://arxiv.org/abs/2606.08275",
-   "verified_via": [
-    "arXiv API 검색 결과"
-   ]
-  },
-  {
-   "key": "perrin2018",
-   "area": "E",
-   "type": "spec",
-   "title": "The Noise Protocol Framework",
-   "authors": [
-    "Trevor Perrin"
-   ],
-   "year": 2018,
-   "venue": "Revision 34, 2018-07-11, official/unstable",
-   "ids": {},
-   "url": "https://noiseprotocol.org/noise.html",
-   "verified_via": [
-    "공식 페이지 확인(HTTP 200, 리비전·일자 확인)"
-   ]
-  },
-  {
-   "key": "perrin2025",
-   "area": "E",
-   "type": "spec",
-   "title": "The Double Ratchet Algorithm",
-   "authors": [
-    "Trevor Perrin (editor)",
-    "Moxie Marlinspike",
-    "Rolfe Schmidt (revision 3+)"
-   ],
-   "year": 2025,
-   "venue": "Signal Specifications, Revision 4, 2025-11-04",
-   "ids": {},
-   "url": "https://signal.org/docs/specifications/doubleratchet/",
-   "verified_via": [
-    "공식 페이지 확인(HTTP 200)"
-   ]
-  },
-  {
-   "key": "barnes2023",
-   "area": "E",
-   "type": "rfc",
-   "title": "The Messaging Layer Security (MLS) Protocol",
-   "authors": [
-    "R. Barnes",
-    "B. Beurdouche",
-    "R. Robert",
-    "J. Millican",
-    "E. Omara",
-    "K. Cohn-Gordon"
-   ],
-   "year": 2023,
-   "venue": "RFC 9420, Standards Track, 2023-07",
-   "ids": {
-    "rfc": "9420"
-   },
-   "url": "https://www.rfc-editor.org/rfc/rfc9420.html",
-   "verified_via": [
-    "RFC Editor 페이지 확인(HTTP 200)"
-   ]
-  },
-  {
-   "key": "fipa2002",
-   "area": "E",
-   "type": "spec",
-   "title": "FIPA ACL Message Structure Specification",
-   "authors": [
-    "Foundation for Intelligent Physical Agents (FIPA TC Communication)"
-   ],
-   "year": 2002,
-   "venue": "SC00061G, Standard, 2002-12-03",
-   "ids": {},
-   "url": "http://www.fipa.org/specs/fipa00061/SC00061G.html",
-   "archive_url": "https://web.archive.org/web/20250321040750/http://www.fipa.org/specs/fipa00061/SC00061G.html",
-   "verified_via": [
-    "원 서버 자동 요청 403 → Internet Archive 사본에서 문서번호·상태·일자 확인"
-   ]
-  },
-  {
-   "key": "finin1994",
-   "area": "E",
-   "type": "conference",
-   "title": "KQML as an agent communication language",
-   "authors": [
-    "Tim Finin",
-    "Richard Fritzson",
-    "Don McKay",
-    "Robin McEntire"
-   ],
-   "year": 1994,
-   "venue": "CIKM 1994: 456–463",
-   "ids": {
-    "doi": "10.1145/191246.191322"
-   },
-   "url": "https://doi.org/10.1145/191246.191322",
-   "verified_via": [
-    "Crossref DOI 조회",
-    "OpenAlex"
-   ]
-  },
-  {
-   "key": "labrou1999",
-   "area": "E",
-   "type": "journal",
-   "title": "Agent communication languages: the current landscape",
-   "authors": [
-    "Yannis Labrou",
-    "Tim Finin",
-    "Yun Peng"
-   ],
-   "year": 1999,
-   "venue": "IEEE Intelligent Systems 14(2): 45–52",
-   "ids": {
-    "doi": "10.1109/5254.757631"
-   },
-   "url": "https://doi.org/10.1109/5254.757631",
-   "verified_via": [
-    "Crossref DOI 조회",
-    "OpenAlex"
-   ]
-  },
-  {
-   "key": "mcp",
-   "area": "E",
-   "type": "spec",
-   "title": "Model Context Protocol Specification",
-   "authors": [
-    "Model Context Protocol contributors"
-   ],
-   "year": 2026,
-   "venue": "Version 2026-07-28 (latest, 조회 시점 2026-12-20)",
-   "ids": {
-    "repo": "https://github.com/modelcontextprotocol/modelcontextprotocol"
-   },
-   "url": "https://modelcontextprotocol.io/specification/latest",
-   "verified_via": [
-    "공식 사양 페이지 확인(HTTP 200, 버전 표기 확인)"
-   ]
-  },
-  {
-   "key": "a2a",
-   "area": "E",
-   "type": "spec",
-   "title": "Agent2Agent (A2A) Protocol Specification",
-   "authors": [
-    "A2A Project"
-   ],
-   "year": 2026,
-   "venue": "Latest Released Version 1.0.0 (조회 시점)",
-   "ids": {
-    "repo": "https://github.com/a2aproject/A2A"
-   },
-   "url": "https://a2a-protocol.org/latest/specification/",
-   "verified_via": [
-    "공식 사양 페이지 확인(HTTP 200, 버전 표기 확인)",
-    "GitHub a2aproject/A2A 저장소 설명 확인"
-   ],
-   "note": "페이지 하단 저작권 표기: The Linux Foundation."
-  },
-  {
-   "key": "didcomm",
-   "area": "E",
-   "type": "spec",
-   "title": "DIDComm Messaging Specification",
-   "authors": [
-    "Sam Curren",
-    "Tobias Looker",
-    "Oliver Terbu (editors)"
-   ],
-   "year": null,
-   "venue": "DIF Ratified Specification, Latest Stable v2.1",
-   "ids": {},
-   "url": "https://identity.foundation/didcomm-messaging/spec/",
-   "verified_via": [
-    "공식 페이지 확인(HTTP 200, 상태·버전 표기 확인)"
-   ],
-   "note": "연도 미확인 — 표기하지 않음."
-  },
-  {
-   "key": "anp",
-   "area": "E",
-   "type": "spec",
-   "title": "Agent Network Protocol (ANP) Specifications",
-   "authors": [
-    "ANP community"
-   ],
-   "year": null,
-   "venue": "ANP 1.2 (Latest; 조회 시점)",
-   "ids": {},
-   "url": "https://agent-network-protocol.com/",
-   "verified_via": [
-    "공식 사이트 확인(HTTP 200, 버전·구성 문서 목록 확인)"
-   ],
-   "note": "DID:WBA 방식, E2EE 메시징 프로파일 포함. 연도 미확인."
-  },
-  {
-   "key": "ehtesham2025",
-   "area": "E",
-   "type": "preprint",
-   "title": "A survey of agent interoperability protocols: Model Context Protocol (MCP), Agent Communication Protocol (ACP), Agent-to-Agent Protocol (A2A), and Agent Network Protocol (ANP)",
-   "authors": [
-    "Abul Ehtesham",
-    "Aditi Singh",
-    "Gaurav Kumar Gupta",
-    "Saket Kumar"
-   ],
-   "year": 2025,
-   "venue": "arXiv",
-   "ids": {
-    "arxiv": "2505.02279"
-   },
-   "url": "https://arxiv.org/abs/2505.02279",
-   "verified_via": [
-    "arXiv API"
-   ]
-  },
-  {
-   "key": "botark_i175",
-   "area": "F",
-   "type": "github-issue",
-   "title": "[Feature]: BotArk-to-BotArk (Account-to-Account) Messaging & Cross-Instance Agent Collaboration",
-   "authors": [
-    "qybaihe/botark (public repo, MIT)"
-   ],
-   "year": 2026,
-   "venue": "GitHub issue #175 — closed",
-   "ids": {
-    "github": 175
-   },
-   "url": "https://github.com/qybaihe/botark/issues/175",
-   "verified_via": [
-    "GitHub REST API 조회"
-   ]
-  },
-  {
-   "key": "botark_pr180",
-   "area": "F",
-   "type": "github-pull",
-   "title": "docs(peer-sync): add PeerSync RFC design draft (#175)",
-   "authors": [
-    "qybaihe/botark (public repo, MIT)"
-   ],
-   "year": 2026,
-   "venue": "GitHub pull #180 — merged 2026-12-19",
-   "ids": {
-    "github": 180
-   },
-   "url": "https://github.com/qybaihe/botark/pull/180",
-   "verified_via": [
-    "GitHub REST API 조회"
-   ]
-  },
-  {
-   "key": "botark_i195",
-   "area": "F",
-   "type": "github-issue",
-   "title": "PeerSync group rooms: design questions and the product direction I have in mind (multi-owner humans + bots in one room)",
-   "authors": [
-    "qybaihe/botark (public repo, MIT)"
-   ],
-   "year": 2026,
-   "venue": "GitHub issue #195 — closed",
-   "ids": {
-    "github": 195
-   },
-   "url": "https://github.com/qybaihe/botark/issues/195",
-   "verified_via": [
-    "GitHub REST API 조회"
-   ]
-  },
-  {
-   "key": "botark_pr212",
-   "area": "F",
-   "type": "github-pull",
-   "title": "refactor(crypto): move Muse Noise XX into src/main/crypto/noise",
-   "authors": [
-    "qybaihe/botark (public repo, MIT)"
-   ],
-   "year": 2026,
-   "venue": "GitHub pull #212 — merged 2026-12-20",
-   "ids": {
-    "github": 212
-   },
-   "url": "https://github.com/qybaihe/botark/pull/212",
-   "verified_via": [
-    "GitHub REST API 조회"
-   ]
-  },
-  {
-   "key": "botark_pr214",
-   "area": "F",
-   "type": "github-pull",
-   "title": "feat(crypto): add persistent static-key injection, destroy() zeroization, and nonce ceiling to Noise XX",
-   "authors": [
-    "qybaihe/botark (public repo, MIT)"
-   ],
-   "year": 2026,
-   "venue": "GitHub pull #214 — merged 2026-12-20",
-   "ids": {
-    "github": 214
-   },
-   "url": "https://github.com/qybaihe/botark/pull/214",
-   "verified_via": [
-    "GitHub REST API 조회"
-   ]
-  },
-  {
-   "key": "botark_pr217",
-   "area": "F",
-   "type": "github-pull",
-   "title": "feat(peersync): add local identity, invite pairing, and pinned peer store",
-   "authors": [
-    "qybaihe/botark (public repo, MIT)"
-   ],
-   "year": 2026,
-   "venue": "GitHub pull #217 — open (조회 시점 2026-12-20 17시대 KST)",
-   "ids": {
-    "github": 217
-   },
-   "url": "https://github.com/qybaihe/botark/pull/217",
-   "verified_via": [
-    "GitHub REST API 조회"
-   ]
-  },
-  {
-   "key": "botark_rfc",
-   "area": "F",
-   "type": "github-doc",
-   "title": "PeerSync: BotArk-to-BotArk messaging (design draft, docs/peer-sync/README.md)",
-   "authors": [
-    "qybaihe/botark"
-   ],
-   "year": 2026,
-   "venue": "main 브랜치 공개 문서",
-   "ids": {},
-   "url": "https://github.com/qybaihe/botark/blob/main/docs/peer-sync/README.md",
-   "verified_via": [
-    "raw.githubusercontent.com 원문 확인(HTTP 200)"
-   ]
-  },
-  {
-   "key": "ifcboundaries_v3",
-   "area": "F",
-   "type": "github-repo",
-   "title": "다중 주체 LLM 에이전트의 정보 흐름 통제: 공동 관찰을 고려한 공개 계획과 네 가지 집행 경계 (Enforcing Information Flow in Multi-Principal LLM Agents: Release Planning under Joint Observation), 심사 전 연구 원고 제3판",
-   "authors": [
-    "Kairose-master/agent-ifc-boundaries"
-   ],
-   "year": 2026,
-   "venue": "공개 GitHub 저장소 · 42쪽 PDF (paper/agent-ifc-boundaries.pdf, 원고 paper/manuscript.ko.md), 2026-12-20",
-   "ids": {
-    "commit": "493dce31c14fed94bbc4635a56e5108d44ebc8de",
-    "pdf": "https://github.com/Kairose-master/agent-ifc-boundaries/blob/main/paper/agent-ifc-boundaries.pdf"
-   },
-   "url": "https://github.com/Kairose-master/agent-ifc-boundaries",
-   "verified_via": [
-    "GitHub REST API 조회(visibility=public, 2026-12-20 KST)",
-    "저장소 shallow clone 후 README·원고·PDF 메타데이터(42쪽) 확인",
-    "raw.githubusercontent.com에서 원고·PDF HTTP 200 확인"
-   ],
-   "note": "심사 전 원고. 후속 최초성 검토(messagelab_novelty)는 명제 4의 독립된 수학적 최초성 주장을 철회함."
-  },
-  {
-   "key": "messagelab",
-   "area": "F",
-   "type": "github-repo",
-   "title": "Agent Message Lab: BotArk 기반 에이전트 인계·공동 공개·승인 재사용·출처 실험 작업대",
-   "authors": [
-    "Kairose-master/agent-message-lab"
-   ],
-   "year": 2026,
-   "venue": "공개 GitHub 저장소 · 단독 실행 HTML (standalone/Agent-Message-Lab.html), BotArk 고정 커밋 9bd34df 코드 재사용",
-   "ids": {
-    "commit": "ac5c41f8ff087068468b334407f0a0ae7a2a7cc3",
-    "standalone": "https://github.com/Kairose-master/agent-message-lab/blob/main/standalone/Agent-Message-Lab.html"
-   },
-   "url": "https://github.com/Kairose-master/agent-message-lab",
-   "verified_via": [
-    "GitHub REST API 조회(visibility=public, 2026-12-20 KST)",
-    "저장소 shallow clone 후 README·research 자료 확인",
-    "raw.githubusercontent.com에서 README·단독 HTML HTTP 200 확인"
-   ],
-   "note": "피어·승인·영수증은 모의 동작. 실제 사람의 동의, 원격 피어 교환, 실서비스 권한 집행은 범위 밖."
-  },
-  {
-   "key": "messagelab_novelty",
-   "area": "F",
-   "type": "github-doc",
-   "title": "에이전트 메시지의 공동 관찰과 발신자 선택: 학술적 최초성 검토 및 재현 연구 (Agent Message Lab)",
-   "authors": [
-    "Kairose-master/agent-message-lab"
-   ],
-   "year": 2026,
-   "venue": "공개 GitHub 저장소 문서 · 11쪽 PDF (research/agent-message-lab-novelty.pdf, 원고 research/novelty.ko.md), 2026-12-20",
-   "ids": {
-    "pdf": "https://github.com/Kairose-master/agent-message-lab/blob/main/research/agent-message-lab-novelty.pdf",
-    "manuscript": "https://github.com/Kairose-master/agent-message-lab/blob/main/research/novelty.ko.md"
-   },
-   "url": "https://github.com/Kairose-master/agent-message-lab/blob/main/research/novelty.ko.md",
-   "verified_via": [
-    "저장소 shallow clone 후 검토 원고 전문 확인",
-    "PDF 메타데이터(11쪽) 확인",
-    "raw.githubusercontent.com에서 원고·PDF HTTP 200 확인"
-   ],
-   "note": "공개 자료로 주장을 반박해 본 기술 검토이며 동료 심사 판정은 아니라고 스스로 밝힘."
-  }
- ]
+  "generated": "2026-12-20 KST",
+  "policy": "실제 API/페이지로 메타데이터 확인한 항목만 수록. ACM/IEEE/Sage 출판사 페이지는 자동 요청에 403을 반환하므로 DOI 해석 대신 Crossref 메타데이터로 존재를 확인함.",
+  "count": 59,
+  "entries": [
+    {
+      "key": "brooks1975",
+      "area": "A",
+      "type": "book",
+      "title": "The Mythical Man-Month: Essays on Software Engineering",
+      "authors": [
+        "Frederick P. Brooks Jr."
+      ],
+      "year": 1975,
+      "venue": "Addison-Wesley",
+      "ids": {
+        "openalex": "https://openalex.org/W2123586642"
+      },
+      "url": "https://openalex.org/W2123586642",
+      "verified_via": [
+        "OpenAlex search (1975 records; anniversary ed. 1995 also listed)"
+      ],
+      "note": "커뮤니케이션 경로 증가·개념적 무결성 논거. DOI 없음."
+    },
+    {
+      "key": "conway1968",
+      "area": "A",
+      "type": "article",
+      "title": "How Do Committees Invent?",
+      "authors": [
+        "Melvin E. Conway"
+      ],
+      "year": 1968,
+      "venue": "Datamation (1968년 4월; 저자 공개 PDF 각 페이지 하단에 \"April 1968\" 표기 확인)",
+      "ids": {},
+      "url": "https://www.melconway.com/Home/pdf/committees.pdf",
+      "verified_via": [
+        "저자 사이트 PDF 다운로드·본문 확인(HTTP 200)",
+        "OpenAlex(1967로 기록된 항목 있음 — 연도는 PDF 표기 1968 채택)"
+      ],
+      "note": "Conway의 법칙 원전."
+    },
+    {
+      "key": "shumailov2024",
+      "area": "A",
+      "type": "journal",
+      "title": "AI models collapse when trained on recursively generated data",
+      "authors": [
+        "Ilia Shumailov",
+        "Zakhar Shumaylov",
+        "Yiren Zhao",
+        "Nicolas Papernot",
+        "Ross Anderson",
+        "Yarin Gal"
+      ],
+      "year": 2024,
+      "venue": "Nature 631(8022): 755–759",
+      "ids": {
+        "doi": "10.1038/s41586-024-07566-y"
+      },
+      "url": "https://doi.org/10.1038/s41586-024-07566-y",
+      "verified_via": [
+        "Crossref DOI 조회",
+        "OpenAlex"
+      ],
+      "note": "2025 Author Correction(10.1038/s41586-025-08905-3) 존재."
+    },
+    {
+      "key": "shumailov2023",
+      "area": "A",
+      "type": "preprint",
+      "title": "The Curse of Recursion: Training on Generated Data Makes Models Forget",
+      "authors": [
+        "Ilia Shumailov",
+        "Zakhar Shumaylov",
+        "Yiren Zhao",
+        "Yarin Gal",
+        "Nicolas Papernot",
+        "Ross Anderson"
+      ],
+      "year": 2023,
+      "venue": "arXiv",
+      "ids": {
+        "arxiv": "2305.17493"
+      },
+      "url": "https://arxiv.org/abs/2305.17493",
+      "verified_via": [
+        "arXiv API"
+      ]
+    },
+    {
+      "key": "gerstgrasser2024",
+      "area": "A",
+      "type": "preprint",
+      "title": "Is Model Collapse Inevitable? Breaking the Curse of Recursion by Accumulating Real and Synthetic Data",
+      "authors": [
+        "Matthias Gerstgrasser",
+        "Rylan Schaeffer",
+        "Apratim Dey",
+        "Rafael Rafailov",
+        "Henry Sleight",
+        "John Hughes",
+        "Tomasz Korbak",
+        "Rajashree Agrawal",
+        "Dhruv Pai",
+        "Andrey Gromov",
+        "Daniel A. Roberts",
+        "Diyi Yang",
+        "David L. Donoho",
+        "Sanmi Koyejo"
+      ],
+      "year": 2024,
+      "venue": "arXiv",
+      "ids": {
+        "arxiv": "2404.01413"
+      },
+      "url": "https://arxiv.org/abs/2404.01413",
+      "verified_via": [
+        "arXiv API"
+      ],
+      "note": "붕괴 조건(데이터 대체 vs 누적)에 대한 반론 — 균형 서술용."
+    },
+    {
+      "key": "cemri2025",
+      "area": "A",
+      "type": "conference",
+      "title": "Why Do Multi-Agent LLM Systems Fail?",
+      "authors": [
+        "Mert Cemri",
+        "Melissa Z. Pan",
+        "Shuyi Yang",
+        "Lakshya A. Agrawal",
+        "Bhavya Chopra",
+        "Rishabh Tiwari",
+        "Kurt Keutzer",
+        "Aditya Parameswaran",
+        "Dan Klein",
+        "Kannan Ramchandran",
+        "Matei Zaharia",
+        "Joseph E. Gonzalez",
+        "Ion Stoica"
+      ],
+      "year": 2025,
+      "venue": "NeurIPS 2025 Datasets and Benchmarks Track (MAST)",
+      "ids": {
+        "arxiv": "2503.13657",
+        "doi": "10.52202/085713-4082"
+      },
+      "url": "https://arxiv.org/abs/2503.13657",
+      "verified_via": [
+        "arXiv API",
+        "OpenAlex",
+        "NeurIPS Proceedings 페이지"
+      ]
+    },
+    {
+      "key": "ju2026",
+      "area": "A",
+      "type": "journal",
+      "title": "Flooding Spread of Manipulated Knowledge in LLM-Based Multi-Agent Communities",
+      "authors": [
+        "Tianjie Ju",
+        "Yiting Wang",
+        "Xinbei Ma",
+        "Pengzhou Cheng",
+        "Haodong Zhao",
+        "Yulong Wang",
+        "Lifeng Liu",
+        "Jian Xie",
+        "Zhuosheng Zhang",
+        "Gongshen Liu"
+      ],
+      "year": 2026,
+      "venue": "Science China Information Sciences 69(7), 172103",
+      "ids": {
+        "arxiv": "2407.07791",
+        "doi": "10.1007/s11432-024-4663-2"
+      },
+      "url": "https://arxiv.org/abs/2407.07791",
+      "verified_via": [
+        "arXiv API(journal_ref)",
+        "Crossref DOI 조회(2026)"
+      ],
+      "note": "arXiv 초판 2024."
+    },
+    {
+      "key": "hammond2025",
+      "area": "A",
+      "type": "preprint",
+      "title": "Multi-Agent Risks from Advanced AI",
+      "authors": [
+        "Lewis Hammond",
+        "Alan Chan",
+        "Jesse Clifton",
+        "Jason Hoelscher-Obermaier",
+        "et al."
+      ],
+      "year": 2025,
+      "venue": "arXiv",
+      "ids": {
+        "arxiv": "2502.14143"
+      },
+      "url": "https://arxiv.org/abs/2502.14143",
+      "verified_via": [
+        "arXiv API"
+      ],
+      "note": "협력 저자 다수 — 전체 명단은 arXiv 페이지 참조."
+    },
+    {
+      "key": "kommers2026",
+      "area": "A",
+      "type": "journal",
+      "title": "Why Slop Matters",
+      "authors": [
+        "Cody Kommers",
+        "Eamon Duede",
+        "Julia Gordon",
+        "Ari Holtzman",
+        "Tess McNulty",
+        "Spencer Stewart",
+        "Lindsay Thomas",
+        "Richard Jean So",
+        "Hoyt Long"
+      ],
+      "year": 2026,
+      "venue": "ACM AI Letters 1(1)",
+      "ids": {
+        "arxiv": "2601.06060",
+        "doi": "10.1145/3786777"
+      },
+      "url": "https://arxiv.org/abs/2601.06060",
+      "verified_via": [
+        "arXiv API",
+        "OpenAlex",
+        "Crossref DOI 조회"
+      ]
+    },
+    {
+      "key": "whittaker1996",
+      "area": "A",
+      "type": "conference",
+      "title": "Email overload: exploring personal information management of email",
+      "authors": [
+        "Steve Whittaker",
+        "Candace Sidner"
+      ],
+      "year": 1996,
+      "venue": "CHI 1996",
+      "ids": {
+        "doi": "10.1145/238386.238530"
+      },
+      "url": "https://doi.org/10.1145/238386.238530",
+      "verified_via": [
+        "Crossref DOI 조회",
+        "OpenAlex"
+      ]
+    },
+    {
+      "key": "dabbish2006",
+      "area": "A",
+      "type": "conference",
+      "title": "Email overload at work: An analysis of factors associated with email strain",
+      "authors": [
+        "Laura A. Dabbish",
+        "Robert E. Kraut"
+      ],
+      "year": 2006,
+      "venue": "CSCW 2006",
+      "ids": {
+        "doi": "10.1145/1180875.1180941"
+      },
+      "url": "https://doi.org/10.1145/1180875.1180941",
+      "verified_via": [
+        "Crossref DOI 조회",
+        "OpenAlex"
+      ]
+    },
+    {
+      "key": "espinosa2007",
+      "area": "A",
+      "type": "journal",
+      "title": "Team Knowledge and Coordination in Geographically Distributed Software Development",
+      "authors": [
+        "J. Alberto Espinosa",
+        "Sandra A. Slaughter",
+        "Robert E. Kraut",
+        "James D. Herbsleb"
+      ],
+      "year": 2007,
+      "venue": "Journal of Management Information Systems 24(1): 135–169",
+      "ids": {
+        "doi": "10.2753/MIS0742-1222240104"
+      },
+      "url": "https://doi.org/10.2753/MIS0742-1222240104",
+      "verified_via": [
+        "Crossref DOI 조회",
+        "OpenAlex"
+      ]
+    },
+    {
+      "key": "kooti2015",
+      "area": "A",
+      "type": "preprint",
+      "title": "Evolution of Conversations in the Age of Email Overload",
+      "authors": [
+        "Farshad Kooti",
+        "Luca Maria Aiello",
+        "Mihajlo Grbovic",
+        "Kristina Lerman",
+        "Amin Mantrach"
+      ],
+      "year": 2015,
+      "venue": "arXiv",
+      "ids": {
+        "arxiv": "1504.00704"
+      },
+      "url": "https://arxiv.org/abs/1504.00704",
+      "verified_via": [
+        "arXiv API"
+      ]
+    },
+    {
+      "key": "bell1976",
+      "area": "B",
+      "type": "report",
+      "title": "Secure Computer System: Unified Exposition and Multics Interpretation",
+      "authors": [
+        "D. Elliott Bell",
+        "Leonard J. LaPadula"
+      ],
+      "year": 1976,
+      "venue": "MITRE Corp., Bedford MA; DTIC ADA023588 (1976-03)",
+      "ids": {
+        "doi": "10.21236/ADA023588",
+        "dtic": "ADA023588"
+      },
+      "url": "https://doi.org/10.21236/ADA023588",
+      "verified_via": [
+        "Crossref DOI 조회",
+        "DTIC 인용 페이지(Internet Archive 사본) 저자·일자·133쪽 확인"
+      ]
+    },
+    {
+      "key": "denning1976",
+      "area": "B",
+      "type": "journal",
+      "title": "A lattice model of secure information flow",
+      "authors": [
+        "Dorothy E. Denning"
+      ],
+      "year": 1976,
+      "venue": "Communications of the ACM 19(5): 236–243",
+      "ids": {
+        "doi": "10.1145/360051.360056"
+      },
+      "url": "https://doi.org/10.1145/360051.360056",
+      "verified_via": [
+        "Crossref DOI 조회",
+        "OpenAlex"
+      ]
+    },
+    {
+      "key": "biba1977",
+      "area": "B",
+      "type": "report",
+      "title": "Integrity Considerations for Secure Computer Systems",
+      "authors": [
+        "K. J. Biba"
+      ],
+      "year": 1977,
+      "venue": "MITRE Corp., MTR-3153 Rev. 1, ESD-TR-76-372 (1977-04); DTIC ADA039324",
+      "ids": {
+        "dtic": "ADA039324"
+      },
+      "url": "https://web.archive.org/web/2020/https://apps.dtic.mil/dtic/tr/fulltext/u2/a039324.pdf",
+      "verified_via": [
+        "DTIC 원문 PDF(Internet Archive 사본) 표지 확인",
+        "DTIC 인용 페이지 저자·일자 확인",
+        "OpenAlex"
+      ],
+      "note": "DTIC 원 서버는 자동 요청에 403 — 아카이브 사본으로 확인."
+    },
+    {
+      "key": "lampson1973",
+      "area": "B",
+      "type": "journal",
+      "title": "A note on the confinement problem",
+      "authors": [
+        "Butler W. Lampson"
+      ],
+      "year": 1973,
+      "venue": "Communications of the ACM 16(10): 613–615",
+      "ids": {
+        "doi": "10.1145/362375.362389"
+      },
+      "url": "https://doi.org/10.1145/362375.362389",
+      "verified_via": [
+        "Crossref DOI 조회"
+      ]
+    },
+    {
+      "key": "myers1997",
+      "area": "B",
+      "type": "conference",
+      "title": "A decentralized model for information flow control",
+      "authors": [
+        "Andrew C. Myers",
+        "Barbara Liskov"
+      ],
+      "year": 1997,
+      "venue": "SOSP 1997: 129–142",
+      "ids": {
+        "doi": "10.1145/268998.266669"
+      },
+      "url": "https://doi.org/10.1145/268998.266669",
+      "verified_via": [
+        "Crossref DOI 조회",
+        "OpenAlex"
+      ]
+    },
+    {
+      "key": "myers2000",
+      "area": "B",
+      "type": "journal",
+      "title": "Protecting privacy using the decentralized label model",
+      "authors": [
+        "Andrew C. Myers",
+        "Barbara Liskov"
+      ],
+      "year": 2000,
+      "venue": "ACM TOSEM 9(4): 410–442",
+      "ids": {
+        "doi": "10.1145/363516.363526"
+      },
+      "url": "https://doi.org/10.1145/363516.363526",
+      "verified_via": [
+        "Crossref DOI 조회",
+        "OpenAlex"
+      ]
+    },
+    {
+      "key": "sabelfeld2003",
+      "area": "B",
+      "type": "journal",
+      "title": "Language-based information-flow security",
+      "authors": [
+        "Andrei Sabelfeld",
+        "Andrew C. Myers"
+      ],
+      "year": 2003,
+      "venue": "IEEE JSAC 21(1): 5–19",
+      "ids": {
+        "doi": "10.1109/JSAC.2002.806121"
+      },
+      "url": "https://doi.org/10.1109/JSAC.2002.806121",
+      "verified_via": [
+        "Crossref DOI 조회"
+      ]
+    },
+    {
+      "key": "efstathopoulos2005",
+      "area": "B",
+      "type": "conference",
+      "title": "Labels and event processes in the Asbestos operating system",
+      "authors": [
+        "Petros Efstathopoulos",
+        "Maxwell Krohn",
+        "Steve VanDeBogart",
+        "Cliff Frey",
+        "David Ziegler",
+        "Eddie Kohler",
+        "David Mazières",
+        "Frans Kaashoek"
+      ],
+      "year": 2005,
+      "venue": "SOSP 1905: 17–30",
+      "ids": {
+        "doi": "10.1145/1095810.1095813"
+      },
+      "url": "https://doi.org/10.1145/1095810.1095813",
+      "verified_via": [
+        "Crossref DOI 조회"
+      ],
+      "note": "Asbestos SOSP 2005 논문의 실제 제목."
+    },
+    {
+      "key": "zeldovich2006",
+      "area": "B",
+      "type": "conference",
+      "title": "Making Information Flow Explicit in HiStar",
+      "authors": [
+        "Nickolai Zeldovich",
+        "Silas Boyd-Wickizer",
+        "Eddie Kohler",
+        "David Mazières"
+      ],
+      "year": 2006,
+      "venue": "7th USENIX OSDI",
+      "ids": {
+        "cacm_doi": "10.1145/2018396.2018419"
+      },
+      "url": "https://www.usenix.org/conference/osdi-06/making-information-flow-explicit-histar",
+      "verified_via": [
+        "USENIX 페이지 BibTeX(HTTP 200)",
+        "OpenAlex; CACM 2011 재수록판 DOI Crossref 확인"
+      ]
+    },
+    {
+      "key": "krohn2007",
+      "area": "B",
+      "type": "conference",
+      "title": "Information flow control for standard OS abstractions",
+      "authors": [
+        "Maxwell Krohn",
+        "Alexander Yip",
+        "Micah Brodsky",
+        "Natan Cliffer",
+        "M. Frans Kaashoek",
+        "Eddie Kohler",
+        "Robert Morris"
+      ],
+      "year": 2007,
+      "venue": "SOSP 1907: 321–334 (Flume)",
+      "ids": {
+        "doi": "10.1145/1294261.1294293"
+      },
+      "url": "https://doi.org/10.1145/1294261.1294293",
+      "verified_via": [
+        "Crossref DOI 조회"
+      ]
+    },
+    {
+      "key": "greshake2023",
+      "area": "C",
+      "type": "conference",
+      "title": "Not what you've signed up for: Compromising Real-World LLM-Integrated Applications with Indirect Prompt Injection",
+      "authors": [
+        "Kai Greshake",
+        "Sahar Abdelnabi",
+        "Shailesh Mishra",
+        "Christoph Endres",
+        "Thorsten Holz",
+        "Mario Fritz"
+      ],
+      "year": 2023,
+      "venue": "AISec 2023 (16th ACM Workshop on AI and Security): 79–90",
+      "ids": {
+        "arxiv": "2302.12173",
+        "doi": "10.1145/3605764.3623985"
+      },
+      "url": "https://arxiv.org/abs/2302.12173",
+      "verified_via": [
+        "arXiv API",
+        "Crossref DOI 조회",
+        "OpenAlex"
+      ]
+    },
+    {
+      "key": "willison2023",
+      "area": "C",
+      "type": "blog",
+      "title": "The Dual LLM pattern for building AI assistants that can resist prompt injection",
+      "authors": [
+        "Simon Willison"
+      ],
+      "year": 2023,
+      "venue": "Simon Willison's Weblog, 2023-04-25",
+      "ids": {},
+      "url": "https://simonwillison.net/2023/Apr/25/dual-llm-pattern/",
+      "verified_via": [
+        "원문 페이지 확인(HTTP 200, 게시일 확인)"
+      ],
+      "note": "학술 논문 아님 — 설계 패턴 1차 출처로 분류."
+    },
+    {
+      "key": "debenedetti2024",
+      "area": "C",
+      "type": "conference",
+      "title": "AgentDojo: A Dynamic Environment to Evaluate Prompt Injection Attacks and Defenses for LLM Agents",
+      "authors": [
+        "Edoardo Debenedetti",
+        "Jie Zhang",
+        "Mislav Balunović",
+        "Luca Beurer-Kellner",
+        "Marc Fischer",
+        "Florian Tramèr"
+      ],
+      "year": 2024,
+      "venue": "NeurIPS 2024 Datasets and Benchmarks Track",
+      "ids": {
+        "arxiv": "2406.13352",
+        "doi": "10.52202/079017-2636"
+      },
+      "url": "https://arxiv.org/abs/2406.13352",
+      "verified_via": [
+        "arXiv API",
+        "OpenAlex",
+        "NeurIPS Proceedings 페이지(HTTP 200)"
+      ]
+    },
+    {
+      "key": "debenedetti2025",
+      "area": "C",
+      "type": "conference",
+      "title": "Defeating Prompt Injections by Design",
+      "authors": [
+        "Edoardo Debenedetti",
+        "Ilia Shumailov",
+        "Tianqi Fan",
+        "Jamie Hayes",
+        "Nicholas Carlini",
+        "Daniel Fabian",
+        "Christoph Kern",
+        "Chongyang Shi",
+        "Andreas Terzis",
+        "Florian Tramèr"
+      ],
+      "year": 2025,
+      "venue": "arXiv 2025; IEEE SaTML 2026: 587–618 (CaMeL)",
+      "ids": {
+        "arxiv": "2503.18813",
+        "doi": "10.1109/satml68715.2026.00040"
+      },
+      "url": "https://arxiv.org/abs/2503.18813",
+      "verified_via": [
+        "arXiv API",
+        "OpenAlex",
+        "Crossref DOI 조회"
+      ]
+    },
+    {
+      "key": "costa2025",
+      "area": "C",
+      "type": "preprint",
+      "title": "Securing AI Agents with Information-Flow Control",
+      "authors": [
+        "Manuel Costa",
+        "Boris Köpf",
+        "Aashish Kolluri",
+        "Andrew Paverd",
+        "Mark Russinovich",
+        "Ahmed Salem",
+        "Shruti Tople",
+        "Lukas Wutschitz",
+        "Santiago Zanella-Béguelin"
+      ],
+      "year": 2025,
+      "venue": "arXiv (FIDES)",
+      "ids": {
+        "arxiv": "2505.23643"
+      },
+      "url": "https://arxiv.org/abs/2505.23643",
+      "verified_via": [
+        "arXiv API"
+      ]
+    },
+    {
+      "key": "beurer2025",
+      "area": "C",
+      "type": "preprint",
+      "title": "Design Patterns for Securing LLM Agents against Prompt Injections",
+      "authors": [
+        "Luca Beurer-Kellner",
+        "Beat Buesser",
+        "Ana-Maria Creţu",
+        "Edoardo Debenedetti",
+        "Daniel Dobos",
+        "Daniel Fabian",
+        "Marc Fischer",
+        "David Froelicher",
+        "Kathrin Grosse",
+        "Daniel Naeff",
+        "Ezinwanne Ozoani",
+        "Andrew Paverd",
+        "Florian Tramèr",
+        "Václav Volhejn"
+      ],
+      "year": 2025,
+      "venue": "arXiv",
+      "ids": {
+        "arxiv": "2506.08837"
+      },
+      "url": "https://arxiv.org/abs/2506.08837",
+      "verified_via": [
+        "arXiv API"
+      ]
+    },
+    {
+      "key": "wu2025",
+      "area": "C",
+      "type": "conference",
+      "title": "IsolateGPT: An Execution Isolation Architecture for LLM-Based Agentic Systems",
+      "authors": [
+        "Yuhao Wu",
+        "Franziska Roesner",
+        "Tadayoshi Kohno",
+        "Ning Zhang",
+        "Umar Iqbal"
+      ],
+      "year": 2025,
+      "venue": "NDSS 2025",
+      "ids": {
+        "arxiv": "2403.04960",
+        "doi": "10.14722/ndss.2025.241131"
+      },
+      "url": "https://arxiv.org/abs/2403.04960",
+      "verified_via": [
+        "arXiv API(journal_ref NDSS 2025)",
+        "Crossref DOI 조회"
+      ],
+      "note": "arXiv v1 제목은 \"SecGPT: An Execution Isolation Architecture for LLM-Based Systems\" — 같은 논문."
+    },
+    {
+      "key": "shi2025",
+      "area": "C",
+      "type": "preprint",
+      "title": "Progent: Securing AI Agents with Privilege Control",
+      "authors": [
+        "Tianneng Shi",
+        "Jingxuan He",
+        "Zhun Wang",
+        "Hongwei Li",
+        "Linyu Wu",
+        "Wenbo Guo",
+        "Dawn Song"
+      ],
+      "year": 2025,
+      "venue": "arXiv",
+      "ids": {
+        "arxiv": "2504.11703"
+      },
+      "url": "https://arxiv.org/abs/2504.11703",
+      "verified_via": [
+        "arXiv API"
+      ]
+    },
+    {
+      "key": "zhong2025",
+      "area": "C",
+      "type": "preprint",
+      "title": "RTBAS: Defending LLM Agents Against Prompt Injection and Privacy Leakage",
+      "authors": [
+        "Peter Yong Zhong",
+        "Siyuan Chen",
+        "Ruiqi Wang",
+        "McKenna McCall",
+        "Ben L. Titzer",
+        "Heather Miller",
+        "Phillip B. Gibbons"
+      ],
+      "year": 2025,
+      "venue": "arXiv",
+      "ids": {
+        "arxiv": "2502.08966"
+      },
+      "url": "https://arxiv.org/abs/2502.08966",
+      "verified_via": [
+        "arXiv API"
+      ]
+    },
+    {
+      "key": "liu2024",
+      "area": "C",
+      "type": "conference",
+      "title": "Formalizing and Benchmarking Prompt Injection Attacks and Defenses",
+      "authors": [
+        "Yupei Liu",
+        "Yuqi Jia",
+        "Runpeng Geng",
+        "Jinyuan Jia",
+        "Neil Zhenqiang Gong"
+      ],
+      "year": 2024,
+      "venue": "USENIX Security 2024",
+      "ids": {
+        "arxiv": "2310.12815"
+      },
+      "url": "https://arxiv.org/abs/2310.12815",
+      "verified_via": [
+        "arXiv API",
+        "OpenAlex",
+        "USENIX 페이지(HTTP 200)"
+      ]
+    },
+    {
+      "key": "garby2026",
+      "area": "C",
+      "type": "preprint",
+      "title": "The LLMbda Calculus: AI Agents, Conversations, and Information Flow",
+      "authors": [
+        "Zac Garby",
+        "Andrew D. Gordon",
+        "David Sands"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "ids": {
+        "arxiv": "2602.20064"
+      },
+      "url": "https://arxiv.org/abs/2602.20064",
+      "verified_via": [
+        "arXiv API"
+      ]
+    },
+    {
+      "key": "sabelfeld2009",
+      "area": "D",
+      "type": "journal",
+      "title": "Declassification: Dimensions and principles",
+      "authors": [
+        "Andrei Sabelfeld",
+        "David Sands"
+      ],
+      "year": 2009,
+      "venue": "Journal of Computer Security 17(5): 517–548",
+      "ids": {
+        "doi": "10.3233/JCS-2009-0352"
+      },
+      "url": "https://doi.org/10.3233/JCS-2009-0352",
+      "verified_via": [
+        "Crossref 서지 검색",
+        "OpenAlex"
+      ],
+      "note": "초기 학회판: \"Dimensions and Principles of Declassification\", CSFW 2005: 255–269, DOI 10.1109/CSFW.2005.15."
+    },
+    {
+      "key": "pasquier2017",
+      "area": "D",
+      "type": "conference",
+      "title": "Practical whole-system provenance capture",
+      "authors": [
+        "Thomas Pasquier",
+        "Xueyuan Han",
+        "Mark Goldstein",
+        "Thomas Moyer",
+        "David Eyers",
+        "Margo Seltzer",
+        "Jean Bacon"
+      ],
+      "year": 2017,
+      "venue": "SoCC 2017: 405–418 (CamFlow)",
+      "ids": {
+        "doi": "10.1145/3127479.3129249"
+      },
+      "url": "https://doi.org/10.1145/3127479.3129249",
+      "verified_via": [
+        "Crossref DOI 조회"
+      ]
+    },
+    {
+      "key": "sequeira2026",
+      "area": "D",
+      "type": "preprint",
+      "title": "Agent-Sentry: Bounding LLM Agents via Execution Provenance",
+      "authors": [
+        "Rohan Sequeira",
+        "Stavros Damianakis",
+        "Umar Iqbal",
+        "Konstantinos Psounis"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "ids": {
+        "arxiv": "2603.22868"
+      },
+      "url": "https://arxiv.org/abs/2603.22868",
+      "verified_via": [
+        "arXiv API"
+      ]
+    },
+    {
+      "key": "shah2026",
+      "area": "D",
+      "type": "preprint",
+      "title": "Causal Agent Replay: Counterfactual Attribution for LLM-Agent Failures",
+      "authors": [
+        "Jaineet Shah"
+      ],
+      "year": 2026,
+      "venue": "arXiv",
+      "ids": {
+        "arxiv": "2606.08275"
+      },
+      "url": "https://arxiv.org/abs/2606.08275",
+      "verified_via": [
+        "arXiv API 검색 결과"
+      ]
+    },
+    {
+      "key": "perrin2018",
+      "area": "E",
+      "type": "spec",
+      "title": "The Noise Protocol Framework",
+      "authors": [
+        "Trevor Perrin"
+      ],
+      "year": 2018,
+      "venue": "Revision 34, 2018-07-11, official/unstable",
+      "ids": {},
+      "url": "https://noiseprotocol.org/noise.html",
+      "verified_via": [
+        "공식 페이지 확인(HTTP 200, 리비전·일자 확인)"
+      ]
+    },
+    {
+      "key": "perrin2025",
+      "area": "E",
+      "type": "spec",
+      "title": "The Double Ratchet Algorithm",
+      "authors": [
+        "Trevor Perrin (editor)",
+        "Moxie Marlinspike",
+        "Rolfe Schmidt (revision 3+)"
+      ],
+      "year": 2025,
+      "venue": "Signal Specifications, Revision 4, 2025-11-04",
+      "ids": {},
+      "url": "https://signal.org/docs/specifications/doubleratchet/",
+      "verified_via": [
+        "공식 페이지 확인(HTTP 200)"
+      ]
+    },
+    {
+      "key": "barnes2023",
+      "area": "E",
+      "type": "rfc",
+      "title": "The Messaging Layer Security (MLS) Protocol",
+      "authors": [
+        "R. Barnes",
+        "B. Beurdouche",
+        "R. Robert",
+        "J. Millican",
+        "E. Omara",
+        "K. Cohn-Gordon"
+      ],
+      "year": 2023,
+      "venue": "RFC 9420, Standards Track, 2023-07",
+      "ids": {
+        "rfc": "9420"
+      },
+      "url": "https://www.rfc-editor.org/rfc/rfc9420.html",
+      "verified_via": [
+        "RFC Editor 페이지 확인(HTTP 200)"
+      ]
+    },
+    {
+      "key": "fipa2002",
+      "area": "E",
+      "type": "spec",
+      "title": "FIPA ACL Message Structure Specification",
+      "authors": [
+        "Foundation for Intelligent Physical Agents (FIPA TC Communication)"
+      ],
+      "year": 2002,
+      "venue": "SC00061G, Standard, 2002-12-03",
+      "ids": {},
+      "url": "http://www.fipa.org/specs/fipa00061/SC00061G.html",
+      "archive_url": "https://web.archive.org/web/20250321040750/http://www.fipa.org/specs/fipa00061/SC00061G.html",
+      "verified_via": [
+        "원 서버 자동 요청 403 → Internet Archive 사본에서 문서번호·상태·일자 확인"
+      ]
+    },
+    {
+      "key": "finin1994",
+      "area": "E",
+      "type": "conference",
+      "title": "KQML as an agent communication language",
+      "authors": [
+        "Tim Finin",
+        "Richard Fritzson",
+        "Don McKay",
+        "Robin McEntire"
+      ],
+      "year": 1994,
+      "venue": "CIKM 1994: 456–463",
+      "ids": {
+        "doi": "10.1145/191246.191322"
+      },
+      "url": "https://doi.org/10.1145/191246.191322",
+      "verified_via": [
+        "Crossref DOI 조회",
+        "OpenAlex"
+      ]
+    },
+    {
+      "key": "labrou1999",
+      "area": "E",
+      "type": "journal",
+      "title": "Agent communication languages: the current landscape",
+      "authors": [
+        "Yannis Labrou",
+        "Tim Finin",
+        "Yun Peng"
+      ],
+      "year": 1999,
+      "venue": "IEEE Intelligent Systems 14(2): 45–52",
+      "ids": {
+        "doi": "10.1109/5254.757631"
+      },
+      "url": "https://doi.org/10.1109/5254.757631",
+      "verified_via": [
+        "Crossref DOI 조회",
+        "OpenAlex"
+      ]
+    },
+    {
+      "key": "mcp",
+      "area": "E",
+      "type": "spec",
+      "title": "Model Context Protocol Specification",
+      "authors": [
+        "Model Context Protocol contributors"
+      ],
+      "year": 2026,
+      "venue": "Version 2026-07-28 (latest, 조회 시점 2026-12-20)",
+      "ids": {
+        "repo": "https://github.com/modelcontextprotocol/modelcontextprotocol"
+      },
+      "url": "https://modelcontextprotocol.io/specification/latest",
+      "verified_via": [
+        "공식 사양 페이지 확인(HTTP 200, 버전 표기 확인)"
+      ]
+    },
+    {
+      "key": "a2a",
+      "area": "E",
+      "type": "spec",
+      "title": "Agent2Agent (A2A) Protocol Specification",
+      "authors": [
+        "A2A Project"
+      ],
+      "year": 2026,
+      "venue": "Latest Released Version 1.0.0 (조회 시점)",
+      "ids": {
+        "repo": "https://github.com/a2aproject/A2A"
+      },
+      "url": "https://a2a-protocol.org/latest/specification/",
+      "verified_via": [
+        "공식 사양 페이지 확인(HTTP 200, 버전 표기 확인)",
+        "GitHub a2aproject/A2A 저장소 설명 확인"
+      ],
+      "note": "페이지 하단 저작권 표기: The Linux Foundation."
+    },
+    {
+      "key": "didcomm",
+      "area": "E",
+      "type": "spec",
+      "title": "DIDComm Messaging Specification",
+      "authors": [
+        "Sam Curren",
+        "Tobias Looker",
+        "Oliver Terbu (editors)"
+      ],
+      "year": null,
+      "venue": "DIF Ratified Specification, Latest Stable v2.1",
+      "ids": {},
+      "url": "https://identity.foundation/didcomm-messaging/spec/",
+      "verified_via": [
+        "공식 페이지 확인(HTTP 200, 상태·버전 표기 확인)"
+      ],
+      "note": "연도 미확인 — 표기하지 않음."
+    },
+    {
+      "key": "anp",
+      "area": "E",
+      "type": "spec",
+      "title": "Agent Network Protocol (ANP) Specifications",
+      "authors": [
+        "ANP community"
+      ],
+      "year": null,
+      "venue": "ANP 1.2 (Latest; 조회 시점)",
+      "ids": {},
+      "url": "https://agent-network-protocol.com/",
+      "verified_via": [
+        "공식 사이트 확인(HTTP 200, 버전·구성 문서 목록 확인)"
+      ],
+      "note": "DID:WBA 방식, E2EE 메시징 프로파일 포함. 연도 미확인."
+    },
+    {
+      "key": "ehtesham2025",
+      "area": "E",
+      "type": "preprint",
+      "title": "A survey of agent interoperability protocols: Model Context Protocol (MCP), Agent Communication Protocol (ACP), Agent-to-Agent Protocol (A2A), and Agent Network Protocol (ANP)",
+      "authors": [
+        "Abul Ehtesham",
+        "Aditi Singh",
+        "Gaurav Kumar Gupta",
+        "Saket Kumar"
+      ],
+      "year": 2025,
+      "venue": "arXiv",
+      "ids": {
+        "arxiv": "2505.02279"
+      },
+      "url": "https://arxiv.org/abs/2505.02279",
+      "verified_via": [
+        "arXiv API"
+      ]
+    },
+    {
+      "key": "botark_i175",
+      "area": "F",
+      "type": "github-issue",
+      "title": "[Feature]: BotArk-to-BotArk (Account-to-Account) Messaging & Cross-Instance Agent Collaboration",
+      "authors": [
+        "qybaihe/botark (public repo, MIT)"
+      ],
+      "year": 2026,
+      "venue": "GitHub issue #175 — closed",
+      "ids": {
+        "github": 175
+      },
+      "url": "https://github.com/qybaihe/botark/issues/175",
+      "verified_via": [
+        "GitHub REST API 조회"
+      ]
+    },
+    {
+      "key": "botark_pr180",
+      "area": "F",
+      "type": "github-pull",
+      "title": "docs(peer-sync): add PeerSync RFC design draft (#175)",
+      "authors": [
+        "qybaihe/botark (public repo, MIT)"
+      ],
+      "year": 2026,
+      "venue": "GitHub pull #180 — merged 2026-12-19",
+      "ids": {
+        "github": 180
+      },
+      "url": "https://github.com/qybaihe/botark/pull/180",
+      "verified_via": [
+        "GitHub REST API 조회"
+      ]
+    },
+    {
+      "key": "botark_i195",
+      "area": "F",
+      "type": "github-issue",
+      "title": "PeerSync group rooms: design questions and the product direction I have in mind (multi-owner humans + bots in one room)",
+      "authors": [
+        "qybaihe/botark (public repo, MIT)"
+      ],
+      "year": 2026,
+      "venue": "GitHub issue #195 — closed",
+      "ids": {
+        "github": 195
+      },
+      "url": "https://github.com/qybaihe/botark/issues/195",
+      "verified_via": [
+        "GitHub REST API 조회"
+      ]
+    },
+    {
+      "key": "botark_pr212",
+      "area": "F",
+      "type": "github-pull",
+      "title": "refactor(crypto): move Muse Noise XX into src/main/crypto/noise",
+      "authors": [
+        "qybaihe/botark (public repo, MIT)"
+      ],
+      "year": 2026,
+      "venue": "GitHub pull #212 — merged 2026-12-20",
+      "ids": {
+        "github": 212
+      },
+      "url": "https://github.com/qybaihe/botark/pull/212",
+      "verified_via": [
+        "GitHub REST API 조회"
+      ]
+    },
+    {
+      "key": "botark_pr214",
+      "area": "F",
+      "type": "github-pull",
+      "title": "feat(crypto): add persistent static-key injection, destroy() zeroization, and nonce ceiling to Noise XX",
+      "authors": [
+        "qybaihe/botark (public repo, MIT)"
+      ],
+      "year": 2026,
+      "venue": "GitHub pull #214 — merged 2026-12-20",
+      "ids": {
+        "github": 214
+      },
+      "url": "https://github.com/qybaihe/botark/pull/214",
+      "verified_via": [
+        "GitHub REST API 조회"
+      ]
+    },
+    {
+      "key": "botark_pr217",
+      "area": "F",
+      "type": "github-pull",
+      "title": "feat(peersync): add local identity, invite pairing, and pinned peer store",
+      "authors": [
+        "qybaihe/botark (public repo, MIT)"
+      ],
+      "year": 2026,
+      "venue": "GitHub pull #217 — open (조회 시점 2026-12-20 17시대 KST)",
+      "ids": {
+        "github": 217
+      },
+      "url": "https://github.com/qybaihe/botark/pull/217",
+      "verified_via": [
+        "GitHub REST API 조회"
+      ]
+    },
+    {
+      "key": "botark_rfc",
+      "area": "F",
+      "type": "github-doc",
+      "title": "PeerSync: BotArk-to-BotArk messaging (design draft, docs/peer-sync/README.md)",
+      "authors": [
+        "qybaihe/botark"
+      ],
+      "year": 2026,
+      "venue": "main 브랜치 공개 문서",
+      "ids": {},
+      "url": "https://github.com/qybaihe/botark/blob/main/docs/peer-sync/README.md",
+      "verified_via": [
+        "raw.githubusercontent.com 원문 확인(HTTP 200)"
+      ]
+    },
+    {
+      "key": "ifcboundaries_v3",
+      "area": "F",
+      "type": "github-repo",
+      "title": "다중 주체 LLM 에이전트의 정보 흐름 통제: 공동 관찰을 고려한 공개 계획과 네 가지 집행 경계 (Enforcing Information Flow in Multi-Principal LLM Agents: Release Planning under Joint Observation), 심사 전 연구 원고 제3판",
+      "authors": [
+        "Kairose-master/agent-ifc-boundaries"
+      ],
+      "year": 2026,
+      "venue": "공개 GitHub 저장소 · 42쪽 PDF (paper/agent-ifc-boundaries.pdf, 원고 paper/manuscript.ko.md), 2026-12-20",
+      "ids": {
+        "commit": "493dce31c14fed94bbc4635a56e5108d44ebc8de",
+        "pdf": "https://github.com/Kairose-master/agent-ifc-boundaries/blob/main/paper/agent-ifc-boundaries.pdf"
+      },
+      "url": "https://github.com/Kairose-master/agent-ifc-boundaries",
+      "verified_via": [
+        "GitHub REST API 조회(visibility=public, 2026-12-20 KST)",
+        "저장소 shallow clone 후 README·원고·PDF 메타데이터(42쪽) 확인",
+        "raw.githubusercontent.com에서 원고·PDF HTTP 200 확인"
+      ],
+      "note": "심사 전 원고. 후속 최초성 검토(messagelab_novelty)는 명제 4의 독립된 수학적 최초성 주장을 철회함."
+    },
+    {
+      "key": "messagelab",
+      "area": "F",
+      "type": "github-repo",
+      "title": "Agent Message Lab: BotArk 기반 에이전트 인계·공동 공개·승인 재사용·출처 실험 작업대",
+      "authors": [
+        "Kairose-master/agent-message-lab"
+      ],
+      "year": 2026,
+      "venue": "공개 GitHub 저장소 · 단독 실행 HTML (standalone/Agent-Message-Lab.html), BotArk 고정 커밋 9bd34df 코드 재사용",
+      "ids": {
+        "commit": "ac5c41f8ff087068468b334407f0a0ae7a2a7cc3",
+        "standalone": "https://github.com/Kairose-master/agent-message-lab/blob/main/standalone/Agent-Message-Lab.html"
+      },
+      "url": "https://github.com/Kairose-master/agent-message-lab",
+      "verified_via": [
+        "GitHub REST API 조회(visibility=public, 2026-12-20 KST)",
+        "저장소 shallow clone 후 README·research 자료 확인",
+        "raw.githubusercontent.com에서 README·단독 HTML HTTP 200 확인"
+      ],
+      "note": "피어·승인·영수증은 모의 동작. 실제 사람의 동의, 원격 피어 교환, 실서비스 권한 집행은 범위 밖."
+    },
+    {
+      "key": "messagelab_novelty",
+      "area": "F",
+      "type": "github-doc",
+      "title": "에이전트 메시지의 공동 관찰과 발신자 선택: 학술적 최초성 검토 및 재현 연구 (Agent Message Lab)",
+      "authors": [
+        "Kairose-master/agent-message-lab"
+      ],
+      "year": 2026,
+      "venue": "공개 GitHub 저장소 문서 · 11쪽 PDF (research/agent-message-lab-novelty.pdf, 원고 research/novelty.ko.md), 2026-12-20",
+      "ids": {
+        "pdf": "https://github.com/Kairose-master/agent-message-lab/blob/main/research/agent-message-lab-novelty.pdf",
+        "manuscript": "https://github.com/Kairose-master/agent-message-lab/blob/main/research/novelty.ko.md"
+      },
+      "url": "https://github.com/Kairose-master/agent-message-lab/blob/main/research/novelty.ko.md",
+      "verified_via": [
+        "저장소 shallow clone 후 검토 원고 전문 확인",
+        "PDF 메타데이터(11쪽) 확인",
+        "raw.githubusercontent.com에서 원고·PDF HTTP 200 확인"
+      ],
+      "note": "공개 자료로 주장을 반박해 본 기술 검토이며 동료 심사 판정은 아니라고 스스로 밝힘."
+    },
+    {
+      "key": "universal_ai_gateway",
+      "area": "F",
+      "type": "github-repo",
+      "title": "Universal AI Gateway (범용 AI 게이트웨이): BLP/Biba 정보 흐름 통제·T2 소유자 승인·서명된 계획 IR·x402 결제 결속·로컬 mesh 노드를 구현한 공개 게이트웨이",
+      "authors": [
+        "Kairose-master/universal-ai-gateway (public repo, MIT)"
+      ],
+      "year": 2026,
+      "venue": "공개 GitHub 저장소 (MIT 라이선스), 2026-12-25 공개",
+      "ids": {
+        "commit": "07b0437"
+      },
+      "url": "https://github.com/Kairose-master/universal-ai-gateway",
+      "verified_via": [
+        "공개 GitHub 저장소 복제 후 gateway/·mesh/ 코드 및 pytest 테스트 직접 실행 확인 (2026-12-26 KST)"
+      ],
+      "note": "단일 게이트웨이·고정 3인 시연 범위의 공개 코드이며, Noise XX·동적 소유자 서명 로스터·다중 부모 인과 로그 DAG·공동 관찰 공개 계획은 범위 밖이다."
+    }
+  ]
 }
